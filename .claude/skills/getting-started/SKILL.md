@@ -359,7 +359,7 @@ You already saw this week's calendar snapshot during onboarding, so I won't repe
 **But I notice Granola isn't connected** - that's how I process meeting transcripts into action items and insights.
 
 Want help with:
-1. Connecting Granola — run `/granola-setup` to add your Granola API key (needs a Granola Business plan) for automatic meeting intelligence
+1. Connecting Granola – run `/granola-setup` to add your Granola API key (needs a Granola Business plan) for automatic meeting intelligence
 2. Connecting another meeting tool
 3. Or tell me what other tools you use - I'll build integrations
 
@@ -668,22 +668,22 @@ After completing the main pathway flow (A, B, or C) but before showing the compl
 
 ### How to Run
 
-Execute the integration concierge — it scans the vault for signals (mentions, links, email domains) of tools the user already works with and ranks them:
+Execute the integration concierge – it scans the vault for signals (mentions, links, email domains) of tools the user already works with and ranks them:
 
 ```bash
 node .claude/hooks/integration-concierge.cjs
 ```
 
-Parse the JSON output for the high_value and moderate_value tiers. Each entry includes `shortName`, `reason` (a ready-to-use plain-English signal — "installed on your Mac", "3 mentions in your notes", "already set up as a connector but not switched on yet"), `value`, `setupTime`, and `setup` (the setup skill to run). Prefer `reason` verbatim — it already names the strongest evidence (an installed app or configured connector outranks a passing mention).
+Parse the JSON output for the high_value and moderate_value tiers. Each entry includes `shortName`, `reason` (a ready-to-use plain-English signal – "installed on your Mac", "3 mentions in your notes", "already set up as a connector but not switched on yet"), `value`, `setupTime`, and `setup` (the setup skill to run). Prefer `reason` verbatim – it already names the strongest evidence (an installed app or configured connector outranks a passing mention).
 
 ### Presenting Recommendations
 
-**Only surface high_value items** (keep it light — this isn't onboarding, it's a nudge).
+**Only surface high_value items** (keep it light – this isn't onboarding, it's a nudge).
 
 For each high_value integration found:
 
 ```
-By the way — **[shortName]** ([reason]).
+By the way – **[shortName]** ([reason]).
 
 Connecting it would give you: [value proposition]
 
@@ -699,10 +699,10 @@ Want to connect any of these? Or run `/integrate-mcp` anytime later.
 
 **Rules:**
 - Maximum 2 integration suggestions (don't overwhelm)
-- Only mention high_value items (score >= 5) — skip moderate and available
+- Only mention high_value items (score >= 5) – skip moderate and available
 - If the user says yes, run the setup skill (its `setup` field, e.g. `/trello-setup`) inline, then return to the getting-started completion
 - If the user says no/skip/later, move on without pressure
-- Don't show this section if the user already went through integration setup during onboarding Step 10 — check the `.onboarding-complete` marker for an `integrations_offered` flag and skip if present
+- Don't show this section if the user already went through integration setup during onboarding Step 10 – check the `.onboarding-complete` marker for an `integrations_offered` flag and skip if present
 
 ---
 
@@ -722,7 +722,7 @@ After any pathway completes:
 • `/dex-level-up` - Find features you haven't tried
 • `/integrate-mcp` - Add more tools anytime
 • `/dex-doctor` - Anytime checkup: finds what's wrong, fixes what it can on its own, guides you through the rest: https://heydex.ai/help/updating-troubleshooting.html#health-dex-doctor
-• `/feedback` - Something misbehaving? Just say so in your own words — Dex writes the bug report for you and tells you when it's fixed. What a report can and can't contain: https://heydex.ai/help/feedback.html
+• `/feedback` - Something misbehaving? Just say so in your own words – Dex writes the bug report for you and tells you when it's fixed. What a report can and can't contain: https://heydex.ai/help/feedback.html
 • Smithery.ai - Browse MCP marketplace
 
 **Come back anytime:**

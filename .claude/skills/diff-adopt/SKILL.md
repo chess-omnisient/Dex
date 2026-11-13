@@ -1,11 +1,11 @@
 ---
 name: diff-adopt
-description: "Adopt one shared DexDiff methodology — reads a workflow description, adapts it to your role and vault, and walks you through setup. Use when the user says 'adopt this workflow', 'set me up like this doc'. Not for a full published profile by handle; use `diff-adopt-profile`."
+description: "Adopt one shared DexDiff methodology – reads a workflow description, adapts it to your role and vault, and walks you through setup. Use when the user says 'adopt this workflow', 'set me up like this doc'. Not for a full published profile by handle; use `diff-adopt-profile`."
 ---
 
 ## What This Command Does
 
-**In plain English:** Someone figured out a great way to use Dex for a specific job — like prepping for meetings, reviewing deals, or building performance evidence. This command reads their methodology and walks you through setting up a similar workflow in your vault. It adapts to your role, your tools, and your folder structure. Nothing is copied from their system — your Dex generates everything fresh, tailored to you.
+**In plain English:** Someone figured out a great way to use Dex for a specific job – like prepping for meetings, reviewing deals, or building performance evidence. This command reads their methodology and walks you through setting up a similar workflow in your vault. It adapts to your role, your tools, and your folder structure. Nothing is copied from their system – your Dex generates everything fresh, tailored to you.
 
 **When to use it:**
 - Dex suggested a workflow you might like
@@ -29,7 +29,7 @@ description: "Adopt one shared DexDiff methodology — reads a workflow descript
 - A page URL like `https://heydex.ai/diff/<handle>/<diff-id>` - parse out the handle and diff id, then make the same API call. Never WebFetch the page itself: heydex.ai pages are a React app shell and contain no methodology text. The API lives on `api.heydex.ai`; the website host has no `/api/*` routes.
 - A local path from the DexDiff draft area, usually under `DEXDIFF_DIFFS_DIR` (default `04-Projects/DexDiff/beta/diffs/meeting-prep.yaml`) (read directly)
 
-The argument is always an explicit location — never a bare name.
+The argument is always an explicit location – never a bare name.
 
 Fetch failures must stop the flow with a plain explanation, never silently:
 - HTTP 404 - "That workflow was not found. Check the handle and workflow id - the author may have unpublished it."
@@ -50,7 +50,7 @@ Examples:
 
 ## The Onboarding Flow
 
-This is a guided conversation, not a transaction. Walk the user through each phase. Be warm, clear, and educational. The user may not know what skills, hooks, or CLAUDE.md sections are — explain in plain language what each thing DOES, not what it IS.
+This is a guided conversation, not a transaction. Walk the user through each phase. Be warm, clear, and educational. The user may not know what skills, hooks, or CLAUDE.md sections are – explain in plain language what each thing DOES, not what it IS.
 
 ---
 
@@ -58,24 +58,23 @@ This is a guided conversation, not a transaction. Walk the user through each pha
 
 Read the YAML file and parse it. Confirm `dexdiff_schema: "2.0"`.
 
-Present the workflow by leading with the PROBLEM it solves and what it UNLOCKS — not technical details:
+Present the workflow by leading with the PROBLEM it solves and what it UNLOCKS – not technical details:
 
 ```
-[name] — by [author.display_name], [author.role]
+[name] – by [author.display_name], [author.role]
 
 THE PROBLEM
-[methodology.problem — full text, this is the hook]
+[methodology.problem – full text, this is the hook]
 
 WHAT PEOPLE SAY
-"[love_letter.text]"
-— [love_letter.author]
+"[love_letter.text]" – [love_letter.author]
 
 [love_letter.metrics as bullet points]
 
 WHAT THIS UNLOCKS
 After setup, you'll be able to:
-  /[command-1]  — [one-line description]
-  /[command-2]  — [one-line description]
+  /[command-1] – [one-line description]
+  /[command-2] – [one-line description]
 
 Want to set this up? [Yes, let's go] [Tell me more first]
 ```
@@ -88,14 +87,14 @@ Want to set this up? [Yes, let's go] [Tell me more first]
 
 ### Phase 2: Discover Together
 
-Scan the vault and EXPLAIN what you find to the user as you go. This is educational — the user learns about their own setup through the process.
+Scan the vault and EXPLAIN what you find to the user as you go. This is educational – the user learns about their own setup through the process.
 
 **2a. Understand the user's role**
 
 Check if `System/user-profile.yaml` exists and has a role. If it does, use it. If not, ask:
 
 ```
-Quick question — what's your role? This helps me tailor the workflow to what matters most to you.
+Quick question – what's your role? This helps me tailor the workflow to what matters most to you.
 
 [Show roles from methodology.roles if available, otherwise free text]
 ```
@@ -110,7 +109,7 @@ Let me look at your vault structure...
 [For each folder in methodology.vault_structure.folders:]
   ✓ [purpose]: Found at [actual path]
   OR
-  ○ [purpose]: Not found — I'll create [typical_path] (or suggest a location)
+  ○ [purpose]: Not found – I'll create [typical_path] (or suggest a location)
 ```
 
 **2c. Check integrations**
@@ -119,9 +118,9 @@ Let me look at your vault structure...
 Checking your connected tools...
 
 [For each integration in methodology.integrations:]
-  ✓ [name] — connected. [one-line value statement]
+  ✓ [name] – connected. [one-line value statement]
   OR
-  ○ [name] — not connected. [what the workflow does WITHOUT it]
+  ○ [name] – not connected. [what the workflow does WITHOUT it]
      (You can add this later with /integrate-mcp)
 ```
 
@@ -131,9 +130,9 @@ Checking your connected tools...
 Checking for existing workflows...
 
 [For each command in methodology.user_experience.commands:]
-  ○ /[name] — you don't have this yet, I'll create it
+  ○ /[name] – you don't have this yet, I'll create it
   OR
-  ⚡ /[name] — you already have this! [explain whether to skip, enhance, or replace]
+  ⚡ /[name] – you already have this! [explain whether to skip, enhance, or replace]
 ```
 
 **2e. Summarise the discovery**
@@ -141,7 +140,7 @@ Checking for existing workflows...
 ```
 Here's what I found:
 
-  Your role: [role] — I'll frame everything around [adaptation summary]
+  Your role: [role] – I'll frame everything around [adaptation summary]
   Your data: [list connected integrations]
   Missing (but optional): [list unconnected integrations]
   Your folders: [list matched folders with actual paths]
@@ -154,16 +153,16 @@ Ready to see the plan? [Yes] [I want to adjust something]
 
 ### Phase 3: Customise
 
-Ask the user targeted questions about how they want the workflow to work. Only ask questions where the methodology has genuine choices — don't ask about things that have obvious defaults.
+Ask the user targeted questions about how they want the workflow to work. Only ask questions where the methodology has genuine choices – don't ask about things that have obvious defaults.
 
 ```
 A few choices before I set things up:
 
-[For each folder that wasn't found — ask where to create it]
+[For each folder that wasn't found – ask where to create it]
   Where should [purpose] go? [[typical_path]]
 
 [For each behavior where automatic: true]
-  [description] — want this to happen automatically? [Yes/No]
+  [description] – want this to happen automatically? [Yes/No]
   (If yes, I'll set up a hook. If no, I'll add it as a reminder.)
 
 [For conflicting skills]
@@ -174,18 +173,18 @@ A few choices before I set things up:
 
 ### Phase 4: Preview and Explain
 
-Show what will be created. For each item, explain what it DOES — not just the file path. The user should understand the value of each component.
+Show what will be created. For each item, explain what it DOES – not just the file path. The user should understand the value of each component.
 
 ```
 Here's your setup plan:
 
 WORKFLOWS
-  /[command-1] — [what it does in plain English]
+  /[command-1] – [what it does in plain English]
     Uses: [list data sources it pulls from]
     Framed for: [role] ([adaptation summary])
     Location: .claude/skills/[name]/SKILL.md
 
-  /[command-2] — [what it does in plain English]
+  /[command-2] – [what it does in plain English]
     Uses: [list data sources]
     Location: .claude/skills/[name]/SKILL.md
 
@@ -199,11 +198,11 @@ GUIDANCE
 
 [If any folders need creating:]
 FOLDERS
-  + [path] — [purpose]
+  + [path] – [purpose]
 
 [If any templates needed:]
 TEMPLATES
-  + [path] — [purpose]
+  + [path] – [purpose]
 
 Ready? [Yes, set it up] [Let me adjust] [Show me the full skill content]
 ```
@@ -218,20 +217,20 @@ If "Let me adjust": ask what to change and update the plan.
 
 Once approved, create everything:
 
-1. **Create skill directories and SKILL.md files** — generate each skill tailored to this vault's paths, role adaptation, and available integrations. Every skill should:
+1. **Create skill directories and SKILL.md files** – generate each skill tailored to this vault's paths, role adaptation, and available integrations. Every skill should:
    - Use YAML frontmatter with name and description
    - Reference the user's actual folder paths (not methodology typical_paths)
    - Include only integrations that are actually connected
    - Gracefully skip unavailable integrations (check, skip silently)
    - Reflect the role adaptation from methodology.roles
 
-2. **Append CLAUDE.md section** — add a brief section describing the workflow, when to use each command, and any behavioral guidance
+2. **Append CLAUDE.md section** – add a brief section describing the workflow, when to use each command, and any behavioral guidance
 
 3. **Create folders** if needed
 
 4. **Create templates** if needed
 
-5. **Set up hooks** for approved automatic behaviors — create hook scripts in `.claude/hooks/` and register in `.claude/settings.json`
+5. **Set up hooks** for approved automatic behaviors – create hook scripts in `.claude/hooks/` and register in `.claude/settings.json`
 
 ---
 
@@ -276,17 +275,17 @@ Create `.dex/adoptions/` if it doesn't exist.
 
 ### Phase 7: Walk Through First Use
 
-Don't just confirm — teach the user how to use what was just created. Give them a concrete next action.
+Don't just confirm – teach the user how to use what was just created. Give them a concrete next action.
 
 ```
 All set! Here's how your new workflow works:
 
 [For each command created:]
-  /[command] — [when to use it, in one sentence]
+  /[command] – [when to use it, in one sentence]
   Example: /[command] [realistic example for their role]
 
 THE COMPOUND EFFECT
-[Explain how the workflow gets better over time — e.g. "Each meeting
+[Explain how the workflow gets better over time – e.g. "Each meeting
 builds context for the next one. After a month, your prep briefs
 will surface patterns you'd never notice manually."]
 
@@ -312,19 +311,19 @@ Run /integrate-mcp [name] when you're ready.
 ```
 [name] is already installed (adopted [date]).
 Would you like to reinstall it? This will regenerate all skills from
-the methodology — useful if you've changed your role or connected new tools.
+the methodology – useful if you've changed your role or connected new tools.
 Your data (meeting notes, people pages, etc.) won't be touched.
 ```
 
 **Conflicting skill names:** If a skill exists but wasn't created by DexDiff:
 ```
-You already have /[name] — it looks like [brief description of what it does].
-  [Enhance it] — I'll add the new capabilities to your existing skill
-  [Create separate] — I'll create /[name]-v2 alongside it
-  [Skip] — keep your existing one, don't create this
+You already have /[name] – it looks like [brief description of what it does].
+  [Enhance it] – I'll add the new capabilities to your existing skill
+  [Create separate] – I'll create /[name]-v2 alongside it
+  [Skip] – keep your existing one, don't create this
 ```
 
-**No matching folders:** New or empty vault — propose creating the full structure from methodology.vault_structure.typical_path values. Frame it positively: "Fresh start! I'll set up a clean folder structure for you."
+**No matching folders:** New or empty vault – propose creating the full structure from methodology.vault_structure.typical_path values. Frame it positively: "Fresh start! I'll set up a clean folder structure for you."
 
 **No role found:** If user-profile.yaml doesn't exist and the methodology has roles, ask. If the methodology has no roles section, skip role adaptation and generate a general-purpose implementation.
 

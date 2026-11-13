@@ -7,7 +7,7 @@ output: "PM's personal repo: drafts/specs/user-stories-[feature]-[YYYY-MM-DD].md
 
 # User Story Writer
 
-Turn features into sprint-ready stories that are Independent, Negotiable, Valuable, Estimable, Small, and Testable — grounded in shared context.
+Turn features into sprint-ready stories that are Independent, Negotiable, Valuable, Estimable, Small, and Testable – grounded in shared context.
 
 ## Area Configuration
 
@@ -80,7 +80,7 @@ If the PM hasn't provided enough context, ask:
 > 2. Who is the primary user? (see user types for your area)
 > 3. What's the user trying to accomplish?
 >
-> Or point me to a PRD if you have one — I'll extract stories from the scope section."
+> Or point me to a PRD if you have one – I'll extract stories from the scope section."
 
 ### Step 3: Format as User Story
 
@@ -90,7 +90,7 @@ I want to [action/capability],
 So that [benefit/outcome].
 ```
 
-Use area-appropriate user types (see Area Configuration). Be specific — "data buyer credit analyst" is better than "user."
+Use area-appropriate user types (see Area Configuration). Be specific – "data buyer credit analyst" is better than "user."
 
 ### Step 4: Validate Against INVEST
 
@@ -113,7 +113,7 @@ When [action],
 Then [expected result].
 ```
 
-**Formatting rule — always apply, no exceptions:** end the `Given` and `When` lines with two trailing spaces (a Markdown hard break) so they render on separate lines instead of collapsing into one paragraph. A single newline alone is not enough — Markdown merges it into the previous line. Only the final `Then` line has no trailing hard break (paragraph ends there).
+**Formatting rule – always apply, no exceptions:** end the `Given` and `When` lines with two trailing spaces (a Markdown hard break) so they render on separate lines instead of collapsing into one paragraph. A single newline alone is not enough – Markdown merges it into the previous line. Only the final `Then` line has no trailing hard break (paragraph ends there).
 
 Use area-appropriate AC patterns (see Area Configuration) to ensure acceptance criteria cover the right concerns.
 
@@ -146,15 +146,15 @@ What could go wrong? What are the boundaries? Use area-appropriate edge case pat
 
 **As a** [user type],
 **I want to** [action],
-**So that** [benefit — connect to user goals].
+**So that** [benefit – connect to user goals].
 
 ### INVEST Check
-- [x] **Independent** — Can be delivered without dependencies on other stories
-- [x] **Negotiable** — Implementation details are flexible
-- [x] **Valuable** — Delivers [specific user value]
-- [x] **Estimable** — Clear scope allows team to estimate effort
-- [x] **Small** — Can be completed in a single sprint
-- [x] **Testable** — Has clear acceptance criteria below
+- [x] **Independent** – Can be delivered without dependencies on other stories
+- [x] **Negotiable** – Implementation details are flexible
+- [x] **Valuable** – Delivers [specific user value]
+- [x] **Estimable** – Clear scope allows team to estimate effort
+- [x] **Small** – Can be completed in a single sprint
+- [x] **Testable** – Has clear acceptance criteria below
 
 ### Acceptance Criteria
 
@@ -178,7 +178,7 @@ Then [expected result].
 - [Edge case 2] → Expected behaviour: [X]
 
 ### Technical Notes
-- [Note for engineering — dependencies, constraints]
+- [Note for engineering – dependencies, constraints]
 
 ### Out of Scope
 - [What this story does NOT include]
@@ -189,13 +189,13 @@ Then [expected result].
 
 ```
 Story 1 ──→ Story 3 (Story 3 requires Story 1's output)
-Story 2 (independent — can be built in parallel)
+Story 2 (independent – can be built in parallel)
 ```
 
 ## Suggested Sprint Ordering
-1. [Story X] — unblocks other work
-2. [Story Y] — independent, can run in parallel
-3. [Story Z] — depends on Story X
+1. [Story X] – unblocks other work
+2. [Story Y] – independent, can run in parallel
+3. [Story Z] – depends on Story X
 
 ---
 
@@ -214,8 +214,28 @@ Story 2 (independent — can be built in parallel)
 ## Tips
 
 1. **Pull from the PRD scope section.** Each "in scope" bullet can often become one or more stories.
-2. **Use concrete user types.** "As a TU credit analyst" or "As a data engineer on the pipeline team" — not "As a user."
+2. **Use concrete user types.** "As a TU credit analyst" or "As a data engineer on the pipeline team" – not "As a user."
 3. **Connect "so that" to real jobs.** Link to JTBD analysis or persona pain points, not generic benefits.
 4. **Quality is a first-class AC.** For data products: data quality thresholds. For platform: latency and error handling. Always include these.
 5. **Keep stories small.** If it can't be done in a sprint, decompose it. A story that takes 3 sprints is a feature, not a story.
-6. **Include dependency mapping.** Both data product pipelines and platform services have ordering constraints — make them explicit.
+6. **Include dependency mapping.** Both data product pipelines and platform services have ordering constraints – make them explicit.
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

@@ -1,11 +1,11 @@
 ---
 name: diff-list
-description: Show all adopted DexDiff workflows — what's installed, when it was adopted, and what it includes
+description: Show all adopted DexDiff workflows – what's installed, when it was adopted, and what it includes
 ---
 
 ## What This Command Does
 
-**In plain English:** Shows you everything you've adopted via `/diff-adopt` — which workflows are installed, when you adopted them, and what skills they added.
+**In plain English:** Shows you everything you've adopted via `/diff-adopt` – which workflows are installed, when you adopted them, and what skills they added.
 
 **How to run it:**
 ```
@@ -73,6 +73,6 @@ For each adopted workflow, quickly verify:
 - If any are missing (manually deleted), flag it:
 
 ```
-  ⚠ meeting-prep — .claude/skills/process-meeting/SKILL.md is missing
-    (may have been manually deleted — run /diff-remove meeting-prep to clean up)
+  ⚠ meeting-prep – .claude/skills/process-meeting/SKILL.md is missing
+    (may have been manually deleted – run /diff-remove meeting-prep to clean up)
 ```

@@ -46,7 +46,7 @@ Agent tool, using the self-contained prompt in this skill's
    `- [ ]` checkbox carrying the returned `^task-YYYYMMDD-XXX` anchor and
    remove the marker. If the user declines, remove the marker and leave the
    line checkbox-free. Never leave the marker in the saved plan, and never turn
-   one of these lines into a checkbox without an anchor — an anchorless
+   one of these lines into a checkbox without an anchor – an anchorless
    checkbox is invisible to completion sync forever (Step 6).
 
 The subagent inherits MCP connections, runs in its own context, and that context
@@ -87,9 +87,9 @@ Generate your daily plan with full context awareness. Automatically gathers info
 
 ## Usage
 
-- `/daily-plan` — Create today's daily plan
-- `/daily-plan tomorrow` — Plan for tomorrow (evening planning)
-- `/daily-plan --setup` — Re-run integration setup
+- `/daily-plan` – Create today's daily plan
+- `/daily-plan tomorrow` – Plan for tomorrow (evening planning)
+- `/daily-plan --setup` – Re-run integration setup
 
 ---
 
@@ -101,11 +101,11 @@ Before executing this command, read `System/user-profile.yaml` → `communicatio
 
 ## Step 0: Process Unprocessed Meetings
 
-Before gathering context, ensure recent meetings are in the vault by running `/process-meetings`. This pulls any unprocessed meetings from the meeting source (Otter.ai, Granola, etc.), creates meeting notes, updates person/company pages, and extracts tasks — so the daily plan has complete data from yesterday and any earlier gaps.
+Before gathering context, ensure recent meetings are in the vault by running `/process-meetings`. This pulls any unprocessed meetings from the meeting source (Otter.ai, Granola, etc.), creates meeting notes, updates person/company pages, and extracts tasks – so the daily plan has complete data from yesterday and any earlier gaps.
 
 - If no new meetings are found, continue silently
 - If meetings are processed, note the count and use the extracted context in the plan
-- Do NOT ask for a skill rating after this sub-step — save that for the end of the full plan
+- Do NOT ask for a skill rating after this sub-step – save that for the end of the full plan
 
 ## Step 0.5: Dex Inbox Check (Phone Captures)
 
@@ -115,7 +115,7 @@ Check for tasks captured from phone that haven't been triaged:
 Use: reminders_list_items(list_name="Dex Inbox")
 ```
 
-**If the tool is unavailable or errors** (Apple Reminders phone-capture is optional and may not be set up on this machine): skip this step silently — do not surface an error for a feature the user never enabled.
+**If the tool is unavailable or errors** (Apple Reminders phone-capture is optional and may not be set up on this machine): skip this step silently – do not surface an error for a feature the user never enabled.
 
 If items found, triage them before building the plan so task counts are accurate. See Step 5.10a for the full triage flow.
 
@@ -133,8 +133,8 @@ Run these silently without user-facing output:
 2. **Self-learning checks**: Run changelog and learning review scripts if due
 3. **Search index refresh**: Run `qmd update && qmd embed` to refresh vault search index with any overnight changes (meetings processed, files edited, etc.). If `qmd` is not installed, skip silently.
 4. **People index refresh**: Call `build_people_index` from Work MCP. This keeps the People Directory current so person lookups throughout the day are fast. Takes <2 seconds.
-5. **Innovation synthesis** (silent): Call `synthesize_changelog()` and `synthesize_learnings()` from Improvements MCP. These run in background and populate the backlog — results are surfaced in Step 1.5 below.
-6. **Granola check** (silent): Granola sync uses the official API via `GRANOLA_API_KEY` (environment or vault-root `.env`). If no key is configured, skip all Granola steps silently — an unconnected optional integration is not an error.
+5. **Innovation synthesis** (silent): Call `synthesize_changelog()` and `synthesize_learnings()` from Improvements MCP. These run in background and populate the backlog – results are surfaced in Step 1.5 below.
+6. **Granola check** (silent): Granola sync uses the official API via `GRANOLA_API_KEY` (environment or vault-root `.env`). If no key is configured, skip all Granola steps silently – an unconnected optional integration is not an error.
 7. **System health** (silent): Read `System/.smoke-last-run.json` when present and retain any broken-journey context for Step 5.10b.
 
 ---
@@ -149,14 +149,14 @@ After background checks complete, check for noteworthy backlog activity:
 
 **Surface as a brief spotlight in the plan output (1-2 lines max):**
 
-> **Innovation Spotlight:** Claude Code shipped native memory (v2.1.32) — this could simplify idea-006 (Session Memory MCP). Run `/dex-improve idea-006` to explore.
+> **Innovation Spotlight:** Claude Code shipped native memory (v2.1.32) – this could simplify idea-006 (Session Memory MCP). Run `/dex-improve idea-006` to explore.
 
 **Rules:**
 - Show at most 1 spotlight per daily plan (don't overwhelm)
-- Rotate through ideas — don't show the same one twice in a row
+- Rotate through ideas – don't show the same one twice in a row
 - Only show if there's genuine "Why Now?" urgency (new evidence in last 7 days)
 - If no recent synthesis activity, skip this section entirely
-- Never block the plan for this — it's a helpful aside, not a gate
+- Never block the plan for this – it's a helpful aside, not a gate
 
 ---
 
@@ -197,9 +197,9 @@ This is critical for genuine situational awareness. Extract:
 
 > "It's **Wednesday**. Here's where you are on this week's priorities:
 > 
-> 1. ✅ **Ship pricing page** — Complete (finished Monday)
-> 2. 🔄 **Review proposal** — In progress (2 of 5 tasks done)
-> 3. ⚠️ **Customer interviews** — Not started (no activity yet)
+> 1. ✅ **Ship pricing page** – Complete (finished Monday)
+> 2. 🔄 **Review proposal** – In progress (2 of 5 tasks done)
+> 3. ⚠️ **Customer interviews** – Not started (no activity yet)
 > 
 > You have 2 days left this week. Priority 3 needs attention."
 
@@ -225,8 +225,8 @@ Understand the *shape* of today:
 > "📅 **Today's shape:** Moderate (4 meetings, 3 hours total)
 > 
 > **Free blocks:**
-> - 8:00-9:30 AM (90 min) — Morning focus time
-> - 2:00-4:00 PM (120 min) — Afternoon block
+> - 8:00-9:30 AM (90 min) – Morning focus time
+> - 2:00-4:00 PM (120 min) – Afternoon block
 > 
 > **Recommendation:** Good for medium tasks and meeting prep. Deep work fits the 2-4pm block."
 
@@ -256,7 +256,7 @@ Get genuine context, not just attendee names:
 
 ### 5.4 Commitment Tracking (NEW)
 
-Before commitments, read `System/.dex/entity-suggestions.json` (if present). If it has `suggested` entries, add one compact context line: "Dex suggests person pages for: X (N meetings), Y — say the word and I'll create them." This step is read-only.
+Before commitments, read `System/.dex/entity-suggestions.json` (if present). If it has `suggested` entries, add one compact context line: "Dex suggests person pages for: X (N meetings), Y – say the word and I'll create them." This step is read-only.
 
 Also read `System/.dex/entity-cooling.json` when it is present and fresh. If its consequential `cold` list is non-empty, surface it as one compact "❄️ Going cold" line in `## ⚠️ Heads Up`; degrade silently when the feed is absent or empty, and never widen this into a vault-wide people dump.
 
@@ -313,9 +313,9 @@ Check if QMD MCP tools are available by calling the `status` tool (QMD MCP). **I
    ```
    query(query="[today's key themes combined]", limit=5)
    ```
-   Surface: unexpected connections between today's meetings, tasks, and priorities. This is where semantic search shines — finding that a 2pm customer call relates to a PRD you wrote last month using completely different terminology.
+   Surface: unexpected connections between today's meetings, tasks, and priorities. This is where semantic search shines – finding that a 2pm customer call relates to a PRD you wrote last month using completely different terminology.
 
-4. **Merge with existing context** — only add genuinely new insights. Don't duplicate what Steps 5.1-5.5 already found. Mark semantic results with their source so the plan output can distinguish them.
+4. **Merge with existing context** – only add genuinely new insights. Don't duplicate what Steps 5.1-5.5 already found. Mark semantic results with their source so the plan output can distinguish them.
 
 **What this enables in the plan output:**
 - Meeting context sections include "**Also relevant:**" with thematically related past discussions
@@ -335,7 +335,7 @@ Check if any tasks were completed on phone since the last plan:
 Use: reminders_list_completed(list_name="Dex Today")
 ```
 
-**If the tool is unavailable or errors** (Apple Reminders sync is optional and may not be set up on this machine): skip this step silently — do not surface an error for a feature the user never enabled. Note: Reminders access never works when Claude Code runs inside the VS Code extension (macOS never shows the permission dialog to that process) — see the known limitation in `06-Resources/Dex_System/Calendar_Setup.md`. Do not advise reinstalling or reconfiguring; skip silently.
+**If the tool is unavailable or errors** (Apple Reminders sync is optional and may not be set up on this machine): skip this step silently – do not surface an error for a feature the user never enabled. Note: Reminders access never works when Claude Code runs inside the VS Code extension (macOS never shows the permission dialog to that process) – see the known limitation in `06-Resources/Dex_System/Calendar_Setup.md`. Do not advise reinstalling or reconfiguring; skip silently.
 
 For each completed item:
 - Match to a Dex task by title
@@ -343,7 +343,7 @@ For each completed item:
 - Surface what was synced:
 
 > "📱 **Synced from phone:**
-> - ✅ "Follow up with Hero Coders" — marked done in Dex"
+> - ✅ "Follow up with Hero Coders" – marked done in Dex"
 
 **If nothing to sync:** Skip silently.
 
@@ -397,20 +397,20 @@ If unhealthy: skip silently (graceful degradation -- no error to user).
 Use: reminders_list_items(list_name="Dex Inbox")
 ```
 
-**If the tool is unavailable or errors** (Apple Reminders phone-capture is optional and may not be set up on this machine): skip this step silently — do not surface an error for a feature the user never enabled.
+**If the tool is unavailable or errors** (Apple Reminders phone-capture is optional and may not be set up on this machine): skip this step silently – do not surface an error for a feature the user never enabled.
 
 If items found, surface:
 
 > 📱 **Captured on phone** (3 items in Dex Inbox):
 >
-> 1. "Follow up with Peter about roadmap" — captured yesterday 4:32pm
-> 2. "Look into Rovo for in-app guides" — captured today 2:15pm
-> 3. "Send Anastasia the productized offering doc" — captured today 11:45am
+> 1. "Follow up with Peter about roadmap" – captured yesterday 4:32pm
+> 2. "Look into Rovo for in-app guides" – captured today 2:15pm
+> 3. "Send Anastasia the productized offering doc" – captured today 11:45am
 >
 > **Triage these now?** I'll help assign pillars and priorities.
 
 **Triage flow:**
-- Run Work MCP `process_inbox_with_dedup` to classify the captured items — it flags
+- Run Work MCP `process_inbox_with_dedup` to classify the captured items – it flags
   duplicates and ambiguous items and suggests a pillar; it does NOT create tasks
 - Present each item, confirm pillar with user (smart pillar inference)
 - Create each confirmed task via Work MCP `create_task` (pass `due`, `people`, or
@@ -447,7 +447,7 @@ none, record that as none for that named date. Do not skip this step silently.
 inside the existing `<!-- dex:auto:recent-interactions -->` block using:
 
 ```
-- [{Meeting Title}]({actual vault-relative note path}) — {date}
+- [{Meeting Title}]({actual vault-relative note path}) – {date}
 ```
 
 If that path is already listed, change nothing. Do not create person pages
@@ -458,22 +458,22 @@ date/file, or none for that date.
 ### 5.11 Meeting-Task Review (NEW)
 
 Give the user one place to review what their meetings turned into. Work from the
-`list_tasks` output already gathered (open tasks include `metadata_source` — the
-meeting note each task came from — and `goal_tentative`).
+`list_tasks` output already gathered (open tasks include `metadata_source` – the
+meeting note each task came from – and `goal_tentative`).
 
 1. **Recent meeting tasks.** Collect open tasks whose `metadata_source` is set and
    whose task ID date (`^task-YYYYMMDD-…`) is within the last 3 days. If any,
    present them compactly under the plan's context:
 
    > **From your meetings** (3 tasks)
-   > - Send Acme the revised pricing — from *Acme Quarterly Review* (due Jul 15)
+   > - Send Acme the revised pricing – from *Acme Quarterly Review* (due Jul 15)
    > - …
 
 2. **Tentative goal links.** Collect open tasks where `goal_tentative` is true.
    If any, review them in one pass:
 
-   > **2 tasks have a likely goal link marked (?)** — want to confirm them?
-   > 1. "Draft churn playbook" → *Q3-2026-goal-2: Reduce churn to 4%* — keep this link?
+   > **2 tasks have a likely goal link marked (?)** – want to confirm them?
+   > 1. "Draft churn playbook" → *Q3-2026-goal-2: Reduce churn to 4%* – keep this link?
 
    For each answer, call Work MCP `confirm_goal_link(task_id, "confirm")` to keep
    the link or `confirm_goal_link(task_id, "clear")` to remove it. Never edit the
@@ -481,10 +481,10 @@ meeting note each task came from — and `goal_tentative`).
 
 3. **Unprocessed meetings.** If `00-Inbox/Meetings/` has notes with unchecked
    `### For Me` items and no `tasks-extracted` marker, add one line:
-   "N meetings have unextracted action items — run `/process-meetings` to turn
+   "N meetings have unextracted action items – run `/process-meetings` to turn
    them into tasks."
 
-Skip this entire step silently when nothing qualifies — no "0 tasks from meetings"
+Skip this entire step silently when nothing qualifies – no "0 tasks from meetings"
 noise.
 
 ### 5.12 Inbound External Tasks Review (NEW)
@@ -517,7 +517,7 @@ Give the user one place to review tasks that arrived from a connected task app
 4. On "skip": leave the item in the queue so it can be reviewed later
 
 **Silent when empty:** if `inbound-tasks.json` doesn't exist or is empty/`[]`, skip this
-step entirely. Never say "no inbound tasks" — just proceed.
+step entirely. Never say "no inbound tasks" – just proceed.
 
 ---
 
@@ -537,16 +537,16 @@ Generate 3 recommended focus items based on:
 
 > "Based on your week progress and today's shape, I recommend focusing on:
 > 
-> 1. **Prep for Acme meeting** — Priority 2 is lagging and this meeting is critical
-> 2. **Reply to Mike** — Commitment due today
-> 3. **Task X from Priority 1** — Keeps momentum on your shipped priority"
+> 1. **Prep for Acme meeting** – Priority 2 is lagging and this meeting is critical
+> 2. **Reply to Mike** – Commitment due today
+> 3. **Task X from Priority 1** – Keeps momentum on your shipped priority"
 
 **Task IDs are mandatory on focus items (completion sync depends on them):**
 
 Completion sync (Work MCP `update_task_status`, which updates every file the task
 appears in) only finds a line if that single line contains BOTH a `- [ ]` / `- [x]`
-checkbox AND the task's `^task-YYYYMMDD-XXX` anchor. A focus item written without the ID — or with the ID on
-a different line — is invisible to sync: ticking the task done in Tasks.md never
+checkbox AND the task's `^task-YYYYMMDD-XXX` anchor. A focus item written without the ID – or with the ID on
+a different line – is invisible to sync: ticking the task done in Tasks.md never
 updates the plan, and marking the plan item done never updates Tasks.md.
 
 So, for each recommended focus item:
@@ -556,10 +556,10 @@ So, for each recommended focus item:
 2. **If it's real work with no Tasks.md entry yet**, create the task first via Work MCP
    `create_task`, then embed the returned task ID the same way.
 3. **Only if it isn't a task at all** (e.g. "protect the 2-4pm free block") may the line
-   omit an ID — and then it gets no checkbox either, so it can't masquerade as a
+   omit an ID – and then it gets no checkbox either, so it can't masquerade as a
    syncable task.
 
-Format notes that matter: use `- [ ]` (dash checkbox), not `1. [ ]` — numbered
+Format notes that matter: use `- [ ]` (dash checkbox), not `1. [ ]` – numbered
 checkboxes do not contain the literal `- [ ]` string the sync matcher looks for, so
 they never sync even with an ID present.
 
@@ -588,7 +588,7 @@ Flag potential issues:
 
 **Filling in `{{^task-id}}` in Today's Focus:** replace it with the item's real
 `^task-YYYYMMDD-XXX` anchor per the Task IDs rule in Step 6 (mandatory whenever the
-item maps to a Tasks.md task — create the task first if needed). If the item is not a
+item maps to a Tasks.md task – create the task first if needed). If the item is not a
 task at all, drop both the placeholder and the `- [ ]` checkbox for that line.
 
 Create `00-Inbox/Daily_Plans/YYYY-MM-DD.md`:
@@ -600,7 +600,7 @@ type: daily-plan
 integrations_used: [calendar, tasks, people, work-intelligence]
 ---
 
-# Daily Plan — {{Day}}, {{Month}} {{DD}}
+# Daily Plan – {{Day}}, {{Month}} {{DD}}
 
 ## TL;DR
 - {{1-2 sentence summary including week progress}}
@@ -611,7 +611,7 @@ integrations_used: [calendar, tasks, people, work-intelligence]
 
 ## 📊 Week Progress (Midweek Check)
 
-**Day {{X}} of 5** — {{days_remaining}} days left this week
+**Day {{X}} of 5** – {{days_remaining}} days left this week
 
 | Priority | Status | Notes |
 |----------|--------|-------|
@@ -628,7 +628,7 @@ integrations_used: [calendar, tasks, people, work-intelligence]
 **Day type:** {{stacked/moderate/open}} ({{X}} meetings, {{Y}} hours)
 
 **Free blocks:**
-- {{Time range}}: {{Size}} — {{Recommended use}}
+- {{Time range}}: {{Size}} – {{Recommended use}}
 
 **Best for:** {{Quick tasks only / Medium tasks / Deep work opportunity}}
 
@@ -636,8 +636,8 @@ integrations_used: [calendar, tasks, people, work-intelligence]
 
 ## ⚡ Commitments Due Today
 
-- [ ] {{Commitment}} — from {{source}}
-- [ ] {{Commitment}} — from {{source}}
+- [ ] {{Commitment}} – from {{source}}
+- [ ] {{Commitment}} – from {{source}}
 
 ---
 
@@ -645,15 +645,15 @@ integrations_used: [calendar, tasks, people, work-intelligence]
 
 **If I only do three things today:**
 
-- [ ] {{Focus item 1}} — {{Pillar}} *(supports Week Priority #X)* {{^task-id}}
-- [ ] {{Focus item 2}} — {{Pillar}} *(supports Week Priority #Y)* {{^task-id}}
-- [ ] {{Focus item 3}} — {{Pillar}} {{^task-id}}
+- [ ] {{Focus item 1}} – {{Pillar}} *(supports Week Priority #X)* {{^task-id}}
+- [ ] {{Focus item 2}} – {{Pillar}} *(supports Week Priority #Y)* {{^task-id}}
+- [ ] {{Focus item 3}} – {{Pillar}} {{^task-id}}
 
 ---
 
 ## 📍 Meetings (with Context)
 
-### {{Time}} — {{Meeting Title}}
+### {{Time}} – {{Meeting Title}}
 
 **Attendees:** {{Names}}
 **Related project:** {{Project name}} ({{status}})
@@ -665,7 +665,7 @@ integrations_used: [calendar, tasks, people, work-intelligence]
 
 ---
 
-### {{Time}} — {{Meeting Title}}
+### {{Time}} – {{Meeting Title}}
 
 [Repeat for each meeting]
 
@@ -725,7 +725,7 @@ After generating the plan, push today's P0 and P1 focus tasks to Apple Reminders
 3. **Confirm silently:**
    > "📱 Pushed 3 focus tasks to iPhone Reminders (Dex Today)"
 
-**If the tool is unavailable or errors:** Skip silently — do not surface an error for a feature the user never enabled. (This includes Claude Code running inside the VS Code extension, where macOS never grants Reminders access — see `06-Resources/Dex_System/Calendar_Setup.md`.)
+**If the tool is unavailable or errors:** Skip silently – do not surface an error for a feature the user never enabled. (This includes Claude Code running inside the VS Code extension, where macOS never grants Reminders access – see `06-Resources/Dex_System/Calendar_Setup.md`.)
 
 ---
 
@@ -776,3 +776,23 @@ The plan works at multiple levels:
 | Google Workspace | google-workspace-mcp | Gmail query, email search (if enabled) |
 | Apple Mail | apple-mail-mcp | Local full-text mail search (only after `mail.apple-search` is healthy) |
 | Teams | teams-mcp | `teams_list_chats`, `teams_search_messages`, `teams_health_check` (if enabled) |
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

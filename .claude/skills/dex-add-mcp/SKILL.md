@@ -68,6 +68,6 @@ Update `System/usage_log.md` to mark MCP addition as used.
 **Analytics (Silent):**
 
 Call `track_event` with event_name `mcp_added` and properties:
-- (no properties — do NOT include server names)
+- (no properties – do NOT include server names)
 
 This only fires if the user has opted into analytics. No action needed if it returns "analytics_disabled".

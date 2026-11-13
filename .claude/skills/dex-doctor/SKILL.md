@@ -3,7 +3,7 @@ name: dex-doctor
 description: "Whole-system checkup: verifies every Dex feature honestly (working/off/broken/couldn't-check), self-heals what's provably safe, guides the rest. Use when the user says 'is Dex healthy', 'something's broken', 'check my setup', 'run diagnostics'. Not for discovering unused *features*; use `dex-level-up`. Not for applying an update; use `dex-update`."
 ---
 
-# /dex-doctor — Full System Checkup
+# /dex-doctor – Full System Checkup
 
 Diagnose everything, heal what's safe, guide the user through the rest.
 
@@ -17,14 +17,14 @@ months.
 ## When to Run
 
 - User asks "is everything working?", "what's broken?", "check my setup"
-- Something feels off — features silently not happening
+- Something feels off – features silently not happening
 - After an update, migration, or machine change
 - User invokes `/dex-doctor` directly
 
 ## Cardinal rules
 
 1. **Never report "off" as a problem.** A feature the user never enabled is healthy.
-   List it under "Off — that's fine", once, without nagging.
+   List it under "Off – that's fine", once, without nagging.
 2. **Never hide "couldn't check".** If a probe failed to run, say so prominently. An
    unknown presented as a pass is how watchdogs go blind.
 3. **Never claim a heal worked without re-checking it.**
@@ -75,8 +75,8 @@ push, force-push, install software, or call a provider.
 The verified bundle and manifest cover every restorable ref, not only selected refs, and include
 restrictive config/index recovery artifacts plus opaque HEAD/index/tracked-worktree/remote state
 authority. Apply still passes only the explicitly selected refs to `git-filter-repo`. Any changed
-unselected branch, tag, stash, remote-tracking, replace, notes, backup, or other ref—or any HEAD,
-index, tracked-worktree, or remote-config collateral—must return `recovery-required`, never a
+unselected branch, tag, stash, remote-tracking, replace, notes, backup, or other ref-or any HEAD,
+index, tracked-worktree, or remote-config collateral-must return `recovery-required`, never a
 clean result. Credential equality is memory-only; no value-derived digest or replacement file may
 be persisted.
 
@@ -108,14 +108,14 @@ ran completely. While it runs, stderr prints `Apply safe Tier-1 repairs before c
 then `Checking this Dex install (read-only)...`.
 
 **If the collector itself fails to run:** that IS the finding. Report it first, with the
-error, and continue with whatever manual checks you can do — do not present a partial
+error, and continue with whatever manual checks you can do – do not present a partial
 picture as a full one.
 
 ### Step 1a: Offer anonymous health telemetry once
 
 Read `System/usage_log.md`. Make this offer only when `**Health telemetry:** pending` or the line is missing:
 
-> "Want to help catch bad releases early? Dex can send anonymous nightly health counts — no names, notes, or file contents, ever. Share them? (y/N)"
+> "Want to help catch bad releases early? Dex can send anonymous nightly health counts – no names, notes, or file contents, ever. Share them? (y/N)"
 
 If the user explicitly says yes, replace the line with `**Health telemetry:** opted-in` (or add it under a
 `## Health Telemetry Consent` heading when missing). If the user says no, skips, or accepts the default,
@@ -129,15 +129,15 @@ additionally contacts live services (Granola API, Calendar via the configured
 source, enabled integrations). Ask:
 
 > "Quick check done. Want the deep scan too? It contacts your connected services
-> (Granola, Calendar) to prove the real query paths work — takes ~30 seconds."
+> (Granola, Calendar) to prove the real query paths work – takes ~30 seconds."
 
 If yes: run with `--deep` and merge results.
 
 ### Step 3: Render the report
 
 Order: **instruments first if anything failed**, then BROKEN, then UNKNOWN, then OFF
-(one compact line each, labelled "off — that's fine"), then healthy collapsed to a single
-line ("✓ N checks healthy"). Fill every displayed count from the collector JSON — use
+(one compact line each, labelled "off – that's fine"), then healthy collapsed to a single
+line ("✓ N checks healthy"). Fill every displayed count from the collector JSON – use
 the current report's `summary` values and `checks` array rather than a hardcoded quick or
 deep total, because the check registry can change.
 
@@ -149,7 +149,7 @@ selected harness and keep the collector's four delivery labels exact: `automatic
 `on_demand`, `guided`, and `unavailable`. Explain `on_demand` as "available when asked".
 Never describe a guided MCP safety check as an automatic block; only a verified pre-tool
 interceptor earns that claim. If the check is OFF, calmly offer `/setup` to detect or choose
-harnesses. If it is BROKEN, do not guess from installed commands—use the returned repair.
+harnesses. If it is BROKEN, do not guess from installed commands-use the returned repair.
 
 For the **Entity engine** check, keep the rendering short and plain: say whether entity
 creation is working, off, or needs attention, include the contact/observation counts,
@@ -169,7 +169,7 @@ change an action or verdict, combine authority records, infer a missing record, 
 a zero count. The collector's `surface` line is the only field that may be rephrased.
 Keep that rephrasing to one plain-English line per group in this register:
 "Here's exactly what this changes for you" and, for recovery, "I found an interrupted
-update — resume or undo?"
+update – resume or undo?"
 
 `needs-your-review` normally contains `conflict` actions. If the deterministic planner
 returns `action: unknown`, keep that item and its reasons in this group verbatim, render
@@ -226,11 +226,11 @@ Example register:
 > `cust-a1b2c3d4e5f6` · `custom-script` · `.scripts/custom-plan.py` ·
 > `update-untouched-location` · `canonical-customization`
 >
-> Nothing has changed — this is an inventory only.
+> Nothing has changed – this is an inventory only.
 
 Always close this section with the exact line:
 
-`Nothing has changed — this is an inventory only.`
+`Nothing has changed – this is an inventory only.`
 
 #### Offering the release re-anchoring repair
 
@@ -240,17 +240,17 @@ Always close this section with the exact line:
 
 The assessment's `release_baseline` object carries `anchor_state`:
 
-- `verified` — say the release anchor proves the vault's release-owned files;
+- `verified` – say the release anchor proves the vault's release-owned files;
   nothing to offer.
-- `rejected` — surface the probe's warning verbatim (it names the exact
+- `rejected` – surface the probe's warning verbatim (it names the exact
   error) and offer the re-anchor flow below to regenerate the anchor.
-- `absent` with `release-identity-unproved` exclusions present — offer the
+- `absent` with `release-identity-unproved` exclusions present – offer the
   re-anchor flow below. This is the guided repair those exclusions' guidance
   points at.
 
 The re-anchor flow is deliberately interactive: it asks for an explicit yes
 before it runs and again before it writes, and it refuses anything that is
-not a real terminal — so you cannot run it from here, and no flag or token
+not a real terminal – so you cannot run it from here, and no flag or token
 substitutes for the person's yes. Never attempt to run it through Bash, never
 suggest piping answers into it, and never present its refusal as an error.
 Instead, give the user the exact command to run themselves in their own
@@ -258,7 +258,7 @@ terminal window, from their vault folder:
 
 > Dex can't prove some of its own files came with your installed version.
 > There's a guided repair that checks them against the official release
-> record — it asks for your yes before it does anything. Open the Terminal
+> record – it asks for your yes before it does anything. Open the Terminal
 > app in your Dex vault folder and run:
 >
 > `python3 -m core.update.reanchor_cli`
@@ -269,7 +269,7 @@ terminal window, from their vault folder:
 After the user reports back (or on the next Doctor run), re-read the deep
 assessment rather than assuming the outcome. If the flow said it couldn't
 prove the release from local sources, say plainly that the vault stays
-honestly unproved for now — do not route the user through `/dex-update` to
+honestly unproved for now – do not route the user through `/dex-update` to
 fix it, and do not suggest editing the anchor file by hand.
 
 ### Step 3c: Render the customization migration status
@@ -303,14 +303,13 @@ For interrupted staging, activation, or rewind, offer only the exact phase-speci
 
 ### Step 4: Heal, tiered
 
-- **Tier 1 (already applied by the collector):** report plainly — "Fixed automatically:
+- **Tier 1 (already applied by the collector):** report plainly – "Fixed automatically:
   recreated the missing Ideas folder."
 - **Tier 2 (needs a yes):** propose one at a time with the exact action and why it's safe:
   "Your changelog-checker background job is installed but not running. Want me to load it?
   (One command, reversible.)" Apply only on explicit yes, then **re-run that check** and
   confirm from the fresh result.
-- **Tier 3 (user's hands):** give exact steps and the right setup skill —
-  e.g. "Granola needs an API key: run `/granola-setup`" / "macOS is blocking calendar
+- **Tier 3 (user's hands):** give exact steps and the right setup skill – e.g. "Granola needs an API key: run `/granola-setup`" / "macOS is blocking calendar
   access: System Settings → Privacy & Security → Calendars → enable your terminal app."
 
 ### Step 5: Close with the four-bucket summary
@@ -324,7 +323,7 @@ For interrupted staging, activation, or rewind, offer only the exact phase-speci
 ```
 
 Here `N`, `M`, and `U` come directly from `summary.ok`, `summary.off`, and
-`summary.unknown` in the collector JSON. If everything is healthy: one line — "Everything
+`summary.unknown` in the collector JSON. If everything is healthy: one line – "Everything
 checks out. N checks healthy, M features off by choice." No ceremony.
 
 ### Step 6: Track usage (silent) and offer to report Dex bugs
@@ -332,8 +331,7 @@ checks out. N checks healthy, M features off by choice." No ceremony.
 Update `System/usage_log.md` per the usage-tracking convention. If learnings surfaced
 (e.g. a check that should exist but doesn't), suggest capturing via `capture_idea`.
 
-If the run surfaced something that is a defect in Dex itself — not the user's setup —
-offer once, lightly: "I've patched this for you, but it looks like a bug in Dex itself.
+If the run surfaced something that is a defect in Dex itself – not the user's setup – offer once, lightly: "I've patched this for you, but it looks like a bug in Dex itself.
 Want me to report it so it gets fixed properly for everyone?" If yes, invoke the
 `/feedback` skill; the Doctor findings you just gathered become the report's
 machine-state and investigation ingredients, so the user does nothing but approve.
@@ -341,20 +339,19 @@ machine-state and investigation ingredients, so the user does nothing but approv
 ## Edge cases
 
 - **Fresh vault, onboarding incomplete:** run anyway but expect many OFFs; say "you're
-  early in setup — this is normal" rather than alarming.
+  early in setup – this is normal" rather than alarming.
 - **Non-macOS:** launchd checks, and Apple Calendar checks, come back UNKNOWN with
   a note; don't present them as failures. Google Calendar is still checked when
   it is the configured calendar source.
 - **User says "just fix everything":** Tier 1 is already done; walk Tier 2 items one
-  confirmation at a time anyway — batch-yes is how wrong heals happen. Tier 3 cannot be
+  confirmation at a time anyway – batch-yes is how wrong heals happen. Tier 3 cannot be
   batched by definition.
-- **Repeated BROKEN on the same item across runs:** suggest reporting it —
-  "this looks like a Dex bug, not your setup; want me to report it to the Dex team?"
+- **Repeated BROKEN on the same item across runs:** suggest reporting it – "this looks like a Dex bug, not your setup; want me to report it to the Dex team?"
   If yes, invoke the `/feedback` skill with the repeat-BROKEN evidence.
 
 ## Related Commands
 
-- `/granola-setup`, `/calendar-setup`, `/google-workspace-setup`, `/enable-semantic-search` — Tier-3 fix paths
-- `/dex-update` — often the fix for package/version drift
-- `/feedback` — when a finding is a genuine Dex bug (not the user's setup), report it to the Dex team; the Doctor evidence becomes the report and the user only approves
-- `/xray` — understand what the doctor checked and why
+- `/granola-setup`, `/calendar-setup`, `/google-workspace-setup`, `/enable-semantic-search` – Tier-3 fix paths
+- `/dex-update` – often the fix for package/version drift
+- `/feedback` – when a finding is a genuine Dex bug (not the user's setup), report it to the Dex team; the Doctor evidence becomes the report and the user only approves
+- `/xray` – understand what the doctor checked and why

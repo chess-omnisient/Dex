@@ -7,7 +7,7 @@ output: "PM's personal repo: drafts/research/jtbd-[persona]-[YYYY-MM-DD].md"
 
 # JTBD Extractor
 
-Turn raw research into Jobs-to-be-Done statements showing what users are really trying to accomplish — reframing feature requests as underlying needs and uncovering opportunities.
+Turn raw research into Jobs-to-be-Done statements showing what users are really trying to accomplish – reframing feature requests as underlying needs and uncovering opportunities.
 
 ## Area Configuration
 
@@ -18,7 +18,7 @@ This skill works across both product areas. Determine the area from the PM's req
 | **Context files** | `context/product-data.md`, `context/strategy-data.md`, `context/goals-data.md` | `context/product-platform.md`, `context/strategy-platform.md`, `context/goals-platform.md` |
 | **User types** | Data buyer, data seller, end user, internal analyst | PM, engineer, internal ops, platform user, partner developer |
 | **Output path** | `output/data-product/{client}/jtbd-[persona]-[YYYY-MM-DD].md` | `output/platform/jtbd-[persona]-[YYYY-MM-DD].md` |
-| **Multi-sided framing** | Supply side (seller) vs demand side (buyer) — jobs differ by marketplace role | Producer (team building on platform) vs consumer (team using platform capabilities) — jobs differ by integration direction |
+| **Multi-sided framing** | Supply side (seller) vs demand side (buyer) – jobs differ by marketplace role | Producer (team building on platform) vs consumer (team using platform capabilities) – jobs differ by integration direction |
 | **Domain examples** | "I need to assess credit risk" not "Give me a credit score" | "I need to onboard a new data source quickly" not "Build an ingestion wizard" |
 | **Functional job examples** | Get a credit score to my underwriter; know which attributes are available for my segment | Deploy a new pipeline without waiting on another team; see why a job failed without reading logs |
 | **Emotional job examples** | Confident in the data; in control of risk | Confident the platform won't break my product; in control of my release schedule |
@@ -58,9 +58,9 @@ Read the PM's context files silently:
 
 > **Data product example:**
 > "I loaded context for this JTBD extraction:
-> - Product-data.md shows CICTR is in Phase 1 build for TransUnion — I'll look for jobs related to credit intelligence
-> - No personas.md exists yet — I'll flag if this research warrants creating one
-> - Strategy-data.md shows TU Suite targets credit bureaus globally — I'll frame jobs in that market context"
+> - Product-data.md shows CICTR is in Phase 1 build for TransUnion – I'll look for jobs related to credit intelligence
+> - No personas.md exists yet – I'll flag if this research warrants creating one
+> - Strategy-data.md shows TU Suite targets credit bureaus globally – I'll frame jobs in that market context"
 
 > **Platform example:**
 > "I loaded context for this JTBD extraction:
@@ -87,7 +87,7 @@ Do not generate placeholder output without actual data.
 Extract statements that reveal what users are trying to accomplish:
 - Listen for "I need to...", "I'm trying to...", "I want to..."
 - Look beyond the literal request to the underlying goal
-- Pay attention to multi-sided dynamics — different user types often have different jobs for the same product or capability
+- Pay attention to multi-sided dynamics – different user types often have different jobs for the same product or capability
 
 ### Step 4: Format as JTBD
 
@@ -226,6 +226,26 @@ Be honest about confidence. If inferring scores from limited data:
 
 1. **Multi-sided products have multi-sided jobs.** For data products: seller, buyer, and end user. For platform: producer teams and consumer teams. Extract jobs for each side.
 2. **Focus on jobs, not features.** "I need a hole" not "Hire a drill." This applies equally to data products ("assess credit risk" not "credit score") and platform ("deploy without waiting" not "CI/CD pipeline").
-3. **Emotional and social jobs often drive decisions.** "I want to feel confident recommending this to my board" (data product) or "I want to be seen as the team that ships fast" (platform) — these are more actionable than feature requests.
+3. **Emotional and social jobs often drive decisions.** "I want to feel confident recommending this to my board" (data product) or "I want to be seen as the team that ships fast" (platform) – these are more actionable than feature requests.
 4. **Flag confidence levels.** Low-confidence scores need validation before prioritising.
 5. **Connect to existing context.** The more current your context files are, the better the comparison to existing understanding.
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

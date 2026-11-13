@@ -1,6 +1,6 @@
 ---
 name: scrape
-description: "Scrape web pages via Scrapling — stealth fetching, anti-bot bypass, CSS selectors, no API key. Use when the user says 'scrape', 'pull data from this URL', 'extract from this site'. Not for meaning-based search of the user's own vault; use `enable-semantic-search`."
+description: "Scrape web pages via Scrapling – stealth fetching, anti-bot bypass, CSS selectors, no API key. Use when the user says 'scrape', 'pull data from this URL', 'extract from this site'. Not for meaning-based search of the user's own vault; use `enable-semantic-search`."
 ---
 
 # scrape
@@ -31,7 +31,7 @@ Extract data from any website using Scrapling's MCP tools. Bypasses Cloudflare, 
 
 Determine from the user's request:
 - **URL(s)** to scrape
-- **CSS selector** (if specified — e.g., `.main-content`, `#article`, `table.data`)
+- **CSS selector** (if specified – e.g., `.main-content`, `#article`, `table.data`)
 - **Stealth needed?** (Cloudflare sites, login-protected, anti-bot mentions)
 - **Bulk?** (multiple URLs)
 
@@ -39,7 +39,7 @@ Determine from the user's request:
 
 **Default path (try in order, escalate on failure):**
 
-1. Start with `scrapling_get` — fast HTTP, handles most sites
+1. Start with `scrapling_get` – fast HTTP, handles most sites
 2. If content is empty/blocked → escalate to `scrapling_fetch` (real browser)
 3. If still blocked → escalate to `scrapling_stealthy_fetch` (stealth mode)
 
@@ -51,7 +51,7 @@ Determine from the user's request:
 
 Use the Scrapling MCP server tools. All tools accept:
 - `url` (required): The URL to scrape
-- `css_selector` (optional): CSS selector to extract specific elements — **always use this when possible to reduce token consumption**
+- `css_selector` (optional): CSS selector to extract specific elements – **always use this when possible to reduce token consumption**
 
 **Single page:**
 ```
@@ -139,3 +139,23 @@ The `scrapling` MCP server must be configured in `.mcp.json`.
 - **Firecrawl MCP:** Cloud-based, requires API key, good for crawling entire sites. Use when you need recursive crawl.
 - **Scrapling:** Local, free, stealthy, selector-based. **Default choice for single-page or small-batch scraping.**
 - **Apify:** Marketplace of specialized scrapers. Use for platform-specific extraction (LinkedIn, Twitter, etc.)
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

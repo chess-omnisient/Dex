@@ -5,7 +5,7 @@ description: "Surface Dex features the user isn't using yet, based on their usag
 
 ## Purpose
 
-Discover Dex capabilities you haven't used yet. No FOMO — this is your concierge showing you what's available so you can get full value from the system without missing features.
+Discover Dex capabilities you haven't used yet. No FOMO – this is your concierge showing you what's available so you can get full value from the system without missing features.
 
 ---
 
@@ -128,11 +128,11 @@ When the user says "install [skill]" or "install all", keep acting as a concierg
 
 1. Ask `build_inventory_and_plan` for the verified catalog plan. A dormant role skill is eligible only when its exact item id appears in that official plan. A skill from `.claude/skills-custom/`, another user-created location, or an unregistered source is not an official catalog item and must not be adopted through this route.
 2. Render the catalog result in the same five-group order used by Dex Doctor and Dex Update, even when a group is empty:
-   1. **New and safe to adopt** — action `adopt`
-   2. **Needs your review** — action `conflict`; name the files Dex preserved
-   3. **Held back by you** — action `skip-held-back`
-   4. **Could not be proved** — action `unknown`; say no change will be made
-   5. **Already yours** — action `already-adopted`, with its receipt-backed state
+   1. **New and safe to adopt** – action `adopt`
+   2. **Needs your review** – action `conflict`; name the files Dex preserved
+   3. **Held back by you** – action `skip-held-back`
+   4. **Could not be proved** – action `unknown`; say no change will be made
+   5. **Already yours** – action `already-adopted`, with its receipt-backed state
 3. For the selected official item ids, ask `build_and_preview_adoption` for the exact preview and approval token. For "install all", request only the eligible official items the user was shown; a held-back or unproved item never changes the others.
 4. Show the item name and version, every proposed file, whether each file is new or refreshed, and that vault-owned user files are outside the write set. Explain that the complete approved set will be one crash-safe transaction with a receipt that can support an exact rewind.
 5. Ask one direct confirmation: “Adopt this exact capability preview?” An earlier request to install is not approval of a later concrete file list. If the preview or evidence changes, render the refusal and request a fresh preview instead of working around it.
@@ -154,7 +154,7 @@ Read `System/integrations/config.yaml` and check each enabled integration for un
 **For each enabled integration, check if all capabilities are active:**
 
 - **Gmail connected** but `email_followup: false`?
-  → "You have Gmail connected but haven't enabled follow-up detection. It flags emails waiting for replies — useful in `/daily-plan`."
+  → "You have Gmail connected but haven't enabled follow-up detection. It flags emails waiting for replies – useful in `/daily-plan`."
 
 - **Gmail connected** but `newsletter_digest: false`?
   → "Gmail is connected but newsletter digests aren't enabled. It summarizes your morning newsletters so you can skim instead of read."
@@ -166,7 +166,7 @@ Read `System/integrations/config.yaml` and check each enabled integration for un
   → "Jira is connected but sprint tracking isn't active. It would pull sprint items into your `/daily-plan`."
 
 - **Zoom connected** but Granola also active?
-  → "You have both Zoom and Granola — Granola already captures meetings. Zoom's main added value is scheduling. Working as expected?"
+  → "You have both Zoom and Granola – Granola already captures meetings. Zoom's main added value is scheduling. Working as expected?"
 
 Present any findings as a section:
 
@@ -175,10 +175,10 @@ Present any findings as a section:
 
 You have [X] integrations connected. Here are features you haven't turned on yet:
 
-- **Gmail follow-up detection** — Surfaces emails waiting for replies in your daily plan.
+- **Gmail follow-up detection** – Surfaces emails waiting for replies in your daily plan.
   → Enable: Edit `System/integrations/config.yaml` → `google-workspace.email_followup: true`
 
-- **[Other unused feature]** — [Brief value prop].
+- **[Other unused feature]** – [Brief value prop].
   → Enable: [Specific instruction]
 ```
 
@@ -186,21 +186,21 @@ If all features of all connected integrations are active, skip this section.
 
 ### Missing Integrations (Not Connected)
 
-Run the integration concierge to find tools the user already works with but hasn't connected — it scans the vault for signals (mentions, links, email domains) and ranks them:
+Run the integration concierge to find tools the user already works with but hasn't connected – it scans the vault for signals (mentions, links, email domains) and ranks them:
 
 ```bash
 node .claude/hooks/integration-concierge.cjs
 ```
 
-Parse the JSON output — the high_value tier holds items scoring 5 or higher, moderate_value holds the rest with any signal. Each entry carries a `reason` field naming the strongest evidence ("installed on your Mac", "already set up as an MCP server but not connected yet", or a mention count). Surface up to two, named specifically, using that reason:
+Parse the JSON output – the high_value tier holds items scoring 5 or higher, moderate_value holds the rest with any signal. Each entry carries a `reason` field naming the strongest evidence ("installed on your Mac", "already set up as an MCP server but not connected yet", or a mention count). Surface up to two, named specifically, using that reason:
 
 ```markdown
 ## Tools You Could Connect
 
-- **[shortName]** — [reason]. [value proposition]. Connect with `[setup]` ([setupTime]).
+- **[shortName]** – [reason]. [value proposition]. Connect with `[setup]` ([setupTime]).
 ```
 
-Lead with the high_value items; fall back to a single role-fit moderate_value suggestion only if there are no high_value hits. If nothing scores, don't force it — a generic "run `/integrate-mcp` to connect calendar, email, task apps (Todoist/Things/Trello), and more" line is enough. Keep it to high-signal suggestions only — don't overwhelm.
+Lead with the high_value items; fall back to a single role-fit moderate_value suggestion only if there are no high_value hits. If nothing scores, don't force it – a generic "run `/integrate-mcp` to connect calendar, email, task apps (Todoist/Things/Trello), and more" line is enough. Keep it to high-signal suggestions only – don't overwhelm.
 
 ---
 
@@ -325,7 +325,7 @@ Based on your usage, here are **3 ways to get more value** from Dex:
 
 **What you're missing:** You've been crushing daily plans (42 days straight! 🔥), but you're planning day-to-day without a weekly view. Weekly planning helps you think bigger than today's tasks.
 
-**Why it's relevant:** Consistent daily planning shows you value structure. Weekly planning is the natural next step — it makes your daily plans even better because you're working toward clear weekly outcomes.
+**Why it's relevant:** Consistent daily planning shows you value structure. Weekly planning is the natural next step – it makes your daily plans even better because you're working toward clear weekly outcomes.
 
 **How to start:** Run `/week-plan` on Monday morning (or Friday evening). Set your Top 3 priorities for the week. Then when you run `/daily-plan`, I'll show how today's work connects to those weekly goals.
 
@@ -335,7 +335,7 @@ Based on your usage, here are **3 ways to get more value** from Dex:
 
 ## 2. Person Pages - Never Walk Into Meetings Cold
 
-**What you're missing:** You mention people in your notes, but you don't have person pages yet. Person pages aggregate everything about someone — meeting history, open items, context — so you're never scrambling before calls.
+**What you're missing:** You mention people in your notes, but you don't have person pages yet. Person pages aggregate everything about someone – meeting history, open items, context – so you're never scrambling before calls.
 
 **Why it's relevant:** You have 12 meetings this week. Right now, you're probably trying to remember what you discussed last time. With person pages, I can show you that context automatically in `/daily-plan` and `/meeting-prep`.
 
@@ -420,7 +420,7 @@ Then show the essentials:
 > At this point, consider:
 > - Building custom MCPs for your specific workflow
 > - Running `/dex-improve` to suggest system enhancements
-> - Sharing what you've learned — your setup could help others"
+> - Sharing what you've learned – your setup could help others"
 
 ### If User Says "Show Me Everything"
 
@@ -471,7 +471,7 @@ If user hasn't run `/dex-level-up` in 7+ days and has unused features, add a gen
 
 At the end of `/setup`, mention:
 
-> "One more thing: run `/dex-level-up` anytime to discover features you haven't tried yet. No FOMO — just helpful guidance on what's available."
+> "One more thing: run `/dex-level-up` anytime to discover features you haven't tried yet. No FOMO – just helpful guidance on what's available."
 
 ---
 
@@ -489,7 +489,7 @@ This only fires if the user has opted into analytics. No action needed if it ret
 
 ## Philosophy
 
-This command exists to reduce **feature blindness** — when users don't know what they don't know.
+This command exists to reduce **feature blindness** – when users don't know what they don't know.
 
 **Not pushy:** Only suggest 2-3 things at a time
 **Contextual:** Based on their actual usage patterns

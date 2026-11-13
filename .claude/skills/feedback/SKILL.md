@@ -1,9 +1,9 @@
 ---
 name: feedback
-description: Report a Dex bug to the Dex team with zero homework — Dex investigates locally, builds a privacy-safe report, shows it to you (or auto-sends if you've chosen that), and tracks the ticket until it's fixed. Use when the user says "report this", "send this to the Dex team", "file feedback", "/feedback", asks "what happened to my bug report", or accepts Doctor's offer to report a Dex bug. Also use when the user describes something in Dex misbehaving in their own words, without asking for a report at all — "the meeting sync is doing something weird", "this keeps breaking", "X stopped working", "that's not what I asked for" — investigate first, then offer. Not for capturing ideas about your own vault or workflow; use the improvements backlog for those. Not for trouble in the user's own notes, calendar or projects, which is never a Dex defect.
+description: Report a Dex bug to the Dex team with zero homework – Dex investigates locally, builds a privacy-safe report, shows it to you (or auto-sends if you've chosen that), and tracks the ticket until it's fixed. Use when the user says "report this", "send this to the Dex team", "file feedback", "/feedback", asks "what happened to my bug report", or accepts Doctor's offer to report a Dex bug. Also use when the user describes something in Dex misbehaving in their own words, without asking for a report at all – "the meeting sync is doing something weird", "this keeps breaking", "X stopped working", "that's not what I asked for" – investigate first, then offer. Not for capturing ideas about your own vault or workflow; use the improvements backlog for those. Not for trouble in the user's own notes, calendar or projects, which is never a Dex defect.
 ---
 
-# /feedback — concierge bug reporting
+# /feedback – concierge bug reporting
 
 Turn "something in Dex is broken" into a high-quality report on the Dex team's desk,
 with the user doing nothing but approving. Contract: `docs/feedback-loop-contract.md`.
@@ -13,13 +13,13 @@ with the user doing nothing but approving. Contract: `docs/feedback-loop-contrac
 1. **The conversation is never a source.** A report may contain ONLY the allowed
    ingredients: Dex version, feature/skill name, what happened vs what was expected
    (phrased as Dex mechanics), error text and stack traces (Dex's own code paths),
-   machine-state facts (OS, host app, feature health — never config values or file
+   machine-state facts (OS, host app, feature health – never config values or file
    contents), investigation findings as mechanisms and counts ("checked 5 lines,
-   0 had task identity" — never the lines themselves), and a note the user types.
-   Nothing about the user's work, people, meetings, or personal life — even if it
+   0 had task identity" – never the lines themselves), and a note the user types.
+   Nothing about the user's work, people, meetings, or personal life – even if it
    feels relevant. If a fact can't be phrased without private content, leave it out.
 2. **File paths:** Dex's own code paths (like `core/utils/doctor.py`) are fine.
-   Paths to the user's notes are not — describe the folder role instead
+   Paths to the user's notes are not – describe the folder role instead
    ("a person page under the People folder").
 3. **Show-before-send is governed by the trust dial** (`feedback` →
    `review_mode` in `System/user-profile.yaml`):
@@ -47,7 +47,7 @@ with the user doing nothing but approving. Contract: `docs/feedback-loop-contrac
 
 ## Filing a report
 
-0. **Preflight the connection first** — before investigating or drafting anything:
+0. **Preflight the connection first** – before investigating or drafting anything:
 
    ```bash
    "$FEEDBACK_PYTHON" .claude/skills/feedback/scripts/feedback_client.py check --vault "$VAULT_PATH"
@@ -57,10 +57,9 @@ with the user doing nothing but approving. Contract: `docs/feedback-loop-contrac
    - Exit 2 (CONNECTION NEEDED): tell the user now, not after drafting: "One-time
      setup first (~30 seconds): open the connect page, sign in, create a code, and
      I'll link this terminal." Show the script's instructions, then run the
-     `link` subcommand with their code using the same `"$FEEDBACK_PYTHON"` —
-     do not switch to bare `python3` even if the printed example uses it.
+     `link` subcommand with their code using the same `"$FEEDBACK_PYTHON"` – do not switch to bare `python3` even if the printed example uses it.
      If they'd rather not link right now, offer to draft the report anyway and
-     save it locally so nothing is lost — but never let them discover the
+     save it locally so nothing is lost – but never let them discover the
      missing link only after approving a draft.
 1. **Establish the facts.** From the conversation and quick local checks:
    - Dex version: read `version` from `package.json` at the vault root.
@@ -71,13 +70,13 @@ with the user doing nothing but approving. Contract: `docs/feedback-loop-contrac
 2. **Investigate locally before sending** (this is what makes reports actionable).
    Debug like an engineer with full local access, then send the *mechanism*, not
    the data. Examples of good investigation findings:
-   - "Focus items in the daily plan are missing task identity — checked 5 lines, 0 had it."
+   - "Focus items in the daily plan are missing task identity – checked 5 lines, 0 had it."
    - "The sync automation is installed but not loaded; last successful run July 30."
    - "The person index exists but has not been rebuilt since the folder was renamed."
    Keep it to what you verified, with counts. Never quote vault content.
 3. **Machine state.** Assemble a small `machine_state` object from cheap facts:
-   `os` (from `uname -s`, lowercased), `host_app` (e.g. claude-code), and — when
-   `System/.dex/smoke-last-run.json` or a recent Doctor report exists — a
+   `os` (from `uname -s`, lowercased), `host_app` (e.g. claude-code), and – when
+   `System/.dex/smoke-last-run.json` or a recent Doctor report exists – a
    `features` map of health states (values like ok/off/broken only). Skip
    anything you can't check cheaply; an empty machine_state is fine.
 4. **Write the draft** to a temp file (e.g. `/tmp/dex-feedback-draft.json`):
@@ -97,8 +96,7 @@ with the user doing nothing but approving. Contract: `docs/feedback-loop-contrac
 
    The script adds the timestamp and failure fingerprint itself.
 5. **Apply the trust dial** (cardinal rule 3). For review: show the draft's
-   fields exactly as they will be sent, in a readable form, and ask once —
-   "Send it? You can edit anything first." Apply any edits to the draft file.
+   fields exactly as they will be sent, in a readable form, and ask once – "Send it? You can edit anything first." Apply any edits to the draft file.
 6. **Send:**
 
    ```bash
@@ -106,9 +104,9 @@ with the user doing nothing but approving. Contract: `docs/feedback-loop-contrac
    ```
 
    - Exit 0: confirm with the ticket reference the script printed, e.g.
-     "Sent — reference DEX-142. I'll tell you when there's news."
+     "Sent – reference DEX-142. I'll tell you when there's news."
    - Exit 2 (CONNECTION NEEDED): the terminal isn't linked yet. Show the
-     script's instructions — the user opens the connect page, signs in, creates
+     script's instructions – the user opens the connect page, signs in, creates
      a code, and you run the `link` subcommand with `"$FEEDBACK_PYTHON"` (not
      bare `python3`). This is a one-time, ~30-second step; after linking, send
      the report without re-asking.
@@ -128,7 +126,7 @@ When the user asks about their reports (or after filing):
 ```
 
 Relay the script's list plainly. Statuses mean: RECEIVED (on the team's desk),
-INVESTIGATING (being worked), NEEDS INFO (a question is waiting — offer to answer
+INVESTIGATING (being worked), NEEDS INFO (a question is waiting – offer to answer
 it), FIXED in vX (suggest /dex-update if their version is older), CAN'T FIX
 (give the reason from the comment, honestly).
 
@@ -137,11 +135,11 @@ it), FIXED in vX (suggest /dex-update if their version is older), CAN'T FIX
 When a ticket is NEEDS INFO (surfaced by the session-start sweep or status):
 
 1. Read the question aloud to the user and ask if they'd like you to look into it:
-   "I can check and answer that myself — you'll see exactly what goes back."
-2. Investigate locally under the same cardinal rules — mechanisms and counts,
+   "I can check and answer that myself – you'll see exactly what goes back."
+2. Investigate locally under the same cardinal rules – mechanisms and counts,
    never content.
 3. **Always show the drafted answer and wait for a yes** (even for auto-send
-   users — answering means you looked inside their vault).
+   users – answering means you looked inside their vault).
 4. Send:
 
    ```bash
@@ -161,9 +159,29 @@ status whenever they're ready.
 
 - **No sign-in and user declines linking:** respect it. Offer to save the draft
   locally instead (keep the temp file path visible) and mention they can run
-  /feedback later — never send anything without a linked account.
+  /feedback later – never send anything without a linked account.
 - **Multiple bugs in one session:** one report per distinct failure; shared
   context can repeat across drafts.
 - **The bug is in the user's own configuration**, not Dex: say so honestly and
-  fix it locally instead — /feedback is for defects in Dex itself. When unsure,
+  fix it locally instead – /feedback is for defects in Dex itself. When unsure,
   file it; triage would rather see a false alarm than miss a real defect.
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

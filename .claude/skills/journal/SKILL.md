@@ -9,12 +9,12 @@ Toggle journaling on/off, or start a journal entry.
 
 ## Usage
 
-- `/journal on` — Enable daily journaling prompts
-- `/journal off` — Disable journaling (daily planning works without it)
-- `/journal` — Start today's journal (morning or evening based on time)
-- `/journal morning` — Start morning journal
-- `/journal evening` — Start evening journal
-- `/journal week` — Start weekly journal
+- `/journal on` – Enable daily journaling prompts
+- `/journal off` – Disable journaling (daily planning works without it)
+- `/journal` – Start today's journal (morning or evening based on time)
+- `/journal morning` – Start morning journal
+- `/journal evening` – Start evening journal
+- `/journal week` – Start weekly journal
 
 ---
 
@@ -113,7 +113,7 @@ When explaining to users during onboarding or `/journal on`:
 >
 > **Weekly journaling** (15 min) reveals patterns you can't see day-to-day. Energy cycles, recurring frustrations, what's actually getting your time vs. what matters.
 >
-> Research shows: Regular reflection improves decision-making, reduces stress, and increases goal achievement. It's not about writing perfectly — it's about paying attention to your own experience.
+> Research shows: Regular reflection improves decision-making, reduces stress, and increases goal achievement. It's not about writing perfectly – it's about paying attention to your own experience.
 
 ---
 
@@ -136,7 +136,7 @@ Check this file to determine which journal types are enabled for the user.
 
 When guiding journal entries:
 - Ask one question at a time
-- Don't overwhelm — templates are comprehensive, but conversation can be lighter
+- Don't overwhelm – templates are comprehensive, but conversation can be lighter
 - Accept short answers
 - Reflect back patterns when you notice them
 - Be warm but not saccharine
@@ -181,3 +181,23 @@ Call `track_event` with event_name `journal_entry_created` and properties:
 - type (morning/evening/weekly)
 
 This only fires if the user has opted into analytics. No action needed if it returns "analytics_disabled".
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

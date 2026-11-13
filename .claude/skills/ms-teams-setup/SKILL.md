@@ -8,7 +8,7 @@ integration:
   auth: oauth2
   enhances:
     - skill: daily-plan
-      capability: "Teams digest alongside Slack — unread chats, mentions, and priority channel activity"
+      capability: "Teams digest alongside Slack – unread chats, mentions, and priority channel activity"
     - skill: meeting-prep
       capability: "Teams conversation context with attendees, recent threads, and channel decisions"
   new_capabilities:

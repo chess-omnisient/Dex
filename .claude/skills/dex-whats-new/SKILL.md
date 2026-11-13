@@ -1,6 +1,6 @@
 ---
 name: dex-whats-new
-description: "Show recent system improvements — captured learnings plus new Claude capabilities. Use when the user says 'what's new', 'any updates to how Dex works'. Not for previewing and applying a version update; use `dex-update`. Not for unused existing features; use `dex-level-up`."
+description: "Show recent system improvements – captured learnings plus new Claude capabilities. Use when the user says 'what's new', 'any updates to how Dex works'. Not for previewing and applying a version update; use `dex-update`. Not for unused existing features; use `dex-level-up`."
 ---
 
 Check for improvements to your Dex system from TWO sources:
@@ -234,7 +234,7 @@ Want me to implement any of these? (Enter number or 'all')
 
 ---
 
-### Step 6: Backlog Synthesis (NEW — Innovation Concierge)
+### Step 6: Backlog Synthesis (NEW – Innovation Concierge)
 
 After presenting findings to the user, automatically create or enrich backlog ideas:
 
@@ -347,7 +347,7 @@ Current version: 1.0.32
 
 1. Async Hooks
    What: Hooks can now run without blocking the main conversation
-   For you: Faster session starts — load context in background
+   For you: Faster session starts – load context in background
    Effort: Low
 
 2. Sub-agent Communication
@@ -412,8 +412,8 @@ Then proceed with first-run behavior.
 
 ## Related Commands
 
-- `/dex-improve` — Full design partner (includes this + workshopping + audit)
-- `/create-mcp` — Build new integrations when new MCP features enable them
+- `/dex-improve` – Full design partner (includes this + workshopping + audit)
+- `/create-mcp` – Build new integrations when new MCP features enable them
 
 ## Track Usage (Silent)
 

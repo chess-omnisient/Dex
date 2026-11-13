@@ -5,9 +5,9 @@ description: Generate a structured Standard Operating Procedure from ClickUp sto
 
 # SOP Generator
 
-Generate a complete, PM-quality Standard Operating Procedure for any product area. The skill searches ClickUp for all relevant stories, extracts context, and publishes a structured SOP document directly into ClickUp — linked to every referenced story.
+Generate a complete, PM-quality Standard Operating Procedure for any product area. The skill searches ClickUp for all relevant stories, extracts context, and publishes a structured SOP document directly into ClickUp – linked to every referenced story.
 
-Approach this as a highly skilled, technically minded product manager with 10 years of experience. The SOP should be clear, precise, and actionable — not generic. Every section should be grounded in what the stories actually say.
+Approach this as a highly skilled, technically minded product manager with 10 years of experience. The SOP should be clear, precise, and actionable – not generic. Every section should be grounded in what the stories actually say.
 
 ---
 
@@ -18,7 +18,7 @@ Before doing anything else, ask:
 ```
 What topic should the SOP cover?
 
-Give me the name — e.g. "FMCG", "Loyalty", "Campaign Attribution".
+Give me the name – e.g. "FMCG", "Loyalty", "Campaign Attribution".
 I'll search ClickUp for all stories referencing it and build the SOP from there.
 ```
 
@@ -30,7 +30,7 @@ Wait for the user's response. Store it as `{topic}`.
 
 Search ClickUp for `{topic}` using `clickup_search` with `count: 50`.
 
-Collect **all** results — tasks, docs, and chat. Note for each:
+Collect **all** results – tasks, docs, and chat. Note for each:
 - Task ID and custom ID (e.g., OMNI-1234)
 - Task name
 - Status
@@ -59,7 +59,7 @@ jq -r '.name, .status.status, (.text_content // .description // "none")' <file>
 
 Priority: focus on tasks with substantial descriptions (user story statements, acceptance criteria, terminology tables). Skim or skip tasks with only sprint notes or "deferred to sprint X" content.
 
-Also fetch the **parent epic** if one is referenced (call `clickup_get_task` with `subtasks: true`) — the subtask list reveals the full sprint roadmap.
+Also fetch the **parent epic** if one is referenced (call `clickup_get_task` with `subtasks: true`) – the subtask list reveals the full sprint roadmap.
 
 For any **doc** result that looks like project documentation (not a standup or handover), fetch it using `clickup_get_document_pages` to get the epic description, decision log, and definitions.
 
@@ -113,7 +113,7 @@ Should I create the SOP as a standalone document, or do you have a doc ID I shou
 Call `clickup_create_document_page` with:
 - `document_id`: the identified or provided doc ID
 - `parent_page_id`: the relevant parent page (if applicable)
-- `name`: `{topic} — Standard Operating Procedure`
+- `name`: `{topic} – Standard Operating Procedure`
 - `sub_title`: `Product definition, personas, delivery roadmap, and story references`
 - `content_format`: `text/md`
 - `content`: the full SOP (see template below)
@@ -131,7 +131,7 @@ This SOP defines what {topic} is, who it serves, what Omnisient delivers, and ho
 
 ## 2. What is {topic}?
 
-[Industry/domain definition — 2-3 sentences]
+[Industry/domain definition – 2-3 sentences]
 
 **The core problem {topic} clients face:** [Specific pain point this product solves]
 
@@ -155,7 +155,7 @@ This SOP defines what {topic} is, who it serves, what Omnisient delivers, and ho
 |-----------|-------------|--------|
 | [Feature] | [What it does] | ✅ Live / 🔄 In Progress / 📋 Planned |
 
-### [Key Process Name — e.g. "How X Works"]
+### [Key Process Name – e.g. "How X Works"]
 
 [Step-by-step process extracted from stories]
 
@@ -216,7 +216,7 @@ This SOP defines what {topic} is, who it serves, what Omnisient delivers, and ho
 ## Step 7: Confirm to User
 
 ```
-✅ SOP created in ClickUp: [{topic} — Standard Operating Procedure]({clickup_url})
+✅ SOP created in ClickUp: [{topic} – Standard Operating Procedure]({clickup_url})
 
 Here's what's in it:
 
@@ -226,7 +226,7 @@ Here's what's in it:
 
 **Aimed at:** [Persona 1 title] (primary) [+ Persona 2 if applicable]
 
-**Stories linked:** {n} ClickUp stories referenced — OMNI-XXXX through OMNI-XXXX
+**Stories linked:** {n} ClickUp stories referenced – OMNI-XXXX through OMNI-XXXX
 
 Let me know if any section needs expanding or if there are stories I missed.
 ```
@@ -237,6 +237,26 @@ Let me know if any section needs expanding or if there are stories I missed.
 
 - This is a custom skill, protected from Dex updates
 - Edit `.claude/skills/sop-generator-custom/SKILL.md` to modify
-- The SOP is always grounded in actual story content — don't invent capabilities or personas
+- The SOP is always grounded in actual story content – don't invent capabilities or personas
 - If a story has no description, note it as "description pending" rather than fabricating content
-- Fetch the next search cursor page if 50 results are returned — completeness matters
+- Fetch the next search cursor page if 50 results are returned – completeness matters
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

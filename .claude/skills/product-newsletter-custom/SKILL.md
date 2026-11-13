@@ -34,7 +34,7 @@ their own outputs; this one only makes the email.
 
 ## How Newsletter Items Are Marked
 
-A news piece is **the parent of a `Newsletter Section` subtask** — never the subtask, never the
+A news piece is **the parent of a `Newsletter Section` subtask** – never the subtask, never the
 `[Month] Release [Year]` container, and never a `Newsletter` subtask (which is a "send the
 newsletter" checklist item with no copy). `references/newsletter-copy-and-layout.md` §12 has the
 full rule and the 2 traps that catch this: blank board-template scaffolding, and tickets marked for
@@ -44,9 +44,9 @@ a future window.
 
 Ask these two up front, in one message, before any ClickUp call:
 
-1. **Sprint window** — the `Release Window` value exactly as it reads on the board, e.g.
+1. **Sprint window** – the `Release Window` value exactly as it reads on the board, e.g.
    "September 2026". Offer the board's current options if they're unsure.
-2. **Release comms window** — the month the newsletter goes out, e.g. "October 2026". Normally the
+2. **Release comms window** – the month the newsletter goes out, e.g. "October 2026". Normally the
    month after the sprint window; confirm rather than assume, since skipped months happen.
 
 Ask these only when they come up:
@@ -58,11 +58,11 @@ Ask these only when they come up:
 
 Always ask, once the pieces are selected (Step 4):
 
-- **The Intercom article link for each news piece** — the "Learn more →" target. Ask for all of them
+- **The Intercom article link for each news piece** – the "Learn more →" target. Ask for all of them
   in one message, listing each piece by headline, and show the ticket's
   `#### Knowledge Base Resource` beside it as a suggestion where it holds a real URL. The field is
   frequently "None" or "TBC", so the user's answer is the source of truth and overrides it.
-- **The release notes article link** — the "Read the full release notes →" target in the intro.
+- **The release notes article link** – the "Read the full release notes →" target in the intro.
 
 A piece with no link is allowed: say so, and render it with the "Learn more →" line removed rather
 than a dead or guessed link.
@@ -93,7 +93,7 @@ Always run both. Shipped work is closed work, so closed tickets are in scope.
 From the merged set:
 
 1. Find every subtask named `Newsletter Section`.
-2. For each, take its `parent` — that's the candidate news piece.
+2. For each, take its `parent` – that's the candidate news piece.
 3. Fetch each parent with `include: ["custom_fields", "description"]`. Map each dropdown's stored
    index through its `type_config.options`; never hardcode index to name.
 4. Keep it when `Release Window` matches the sprint window and it has no tags. Drop tagged tickets
@@ -101,7 +101,7 @@ From the merged set:
 
 **When nothing is marked:** say so plainly, then list the window's untagged **Major and Minor**
 tickets as candidates (ID, name, Release Type) and ask which to include. Don't auto-include them, and
-don't stop the run — an ungroomed board is the normal case, not an error.
+don't stop the run – an ungroomed board is the normal case, not an error.
 
 Note per kept ticket: ID, name, URL, Release Type, the text under `### Release Comms Description`
 (or `MISSING`), and the text under `#### Knowledge Base Resource` (or `None`).
@@ -120,10 +120,10 @@ article URL, plus the release notes article URL for the intro. Where the ticket'
 
 Verify each URL the user gives with `get_article` on its article ID:
 
-- **Found and published** — use it as the "Learn more" target.
-- **Found but draft** — customers can't open it. Tell the user it's still a draft and ask whether to
+- **Found and published** – use it as the "Learn more" target.
+- **Found but draft** – customers can't open it. Tell the user it's still a draft and ask whether to
   publish it first or drop the link for now.
-- **Not found** — say so and ask again; never guess a replacement or fall back to the ticket's field
+- **Not found** – say so and ask again; never guess a replacement or fall back to the ticket's field
   after the user has given an answer.
 
 ### Step 5: Write The Copy
@@ -143,15 +143,15 @@ the pieces so it reflects what's actually in them.
 
 Start from `references/template.html` and fill its `{{TOKENS}}`; don't rebuild email-safe markup from
 scratch. `references/newsletter-copy-and-layout.md` §7 explains why the layout is shaped that way, and
-what changes with 1 or 3 pieces instead of 2. Table-based layout, inline styles, 800px — email
+what changes with 1 or 3 pieces instead of 2. Table-based layout, inline styles, 800px – email
 clients, not browsers.
 
 Every image is a **labelled placeholder** `<div>`, never a generated graphic and never an empty box.
 Each placeholder states exactly what belongs there and at what size, so the user can swap it without
 reopening the skill:
 
-- **Header graphic** — the gradient banner carrying the comms month, e.g. "What's new in October 2026".
-- **One per news piece** — a product screenshot of the feature described.
+- **Header graphic** – the gradient banner carrying the comms month, e.g. "What's new in October 2026".
+- **One per news piece** – a product screenshot of the feature described.
 
 Keep each placeholder's `id` stable (`img-header`, `img-piece-1`, …) so a later pass can find it.
 
@@ -200,3 +200,23 @@ they need to act. Two pieces, 35–55 words each, every claim traceable to a tic
   quiet and ask whether to send at all.
 - **Silently pairing the wrong windows.** The sprint window and the comms month differ by design;
   confirm the pairing rather than deriving it (Step 1).
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

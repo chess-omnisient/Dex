@@ -85,19 +85,19 @@ find . -type f -name "*.md" -newermt "$TODAY 00:00:00" ! -newermt "$TODAY 23:59:
 ```
 
 **Critical rules:**
-1. No truncation — list all modified files
-2. Today only — use date-based filtering
-3. Verify with user — "These are the files I found. What did you actually work on?"
+1. No truncation – list all modified files
+2. Today only – use date-based filtering
+3. Verify with user – "These are the files I found. What did you actually work on?"
 
 ---
 
 ## Step 1.5: Process Today's Meetings
 
-Before gathering context, ensure today's meetings are in the vault by running `/process-meetings today`. This pulls any unprocessed meetings from the meeting source (Otter.ai, Granola, etc.), creates meeting notes, updates person/company pages, and extracts tasks — so the rest of the review has complete data.
+Before gathering context, ensure today's meetings are in the vault by running `/process-meetings today`. This pulls any unprocessed meetings from the meeting source (Otter.ai, Granola, etc.), creates meeting notes, updates person/company pages, and extracts tasks – so the rest of the review has complete data.
 
 - If no new meetings are found, continue silently
 - If meetings are processed, note the count for the review summary
-- Do NOT ask for a skill rating after this sub-step — save that for the end of the full review
+- Do NOT ask for a skill rating after this sub-step – save that for the end of the full review
 
 ---
 
@@ -127,7 +127,7 @@ Check `00-Inbox/Meetings/` for meeting notes from today (should now include anyt
    ```
    qmd query "task description here" --limit 3
    ```
-   Look for connections to quarterly goals or weekly priorities that keyword matching would miss. Example: completing "finalize stakeholder deck" might connect to a goal about "executive engagement strategy" — same concept, different words.
+   Look for connections to quarterly goals or weekly priorities that keyword matching would miss. Example: completing "finalize stakeholder deck" might connect to a goal about "executive engagement strategy" – same concept, different words.
 
 2. **Enrich meeting follow-ups:** For each meeting today, search for related past discussions:
    ```
@@ -143,10 +143,10 @@ Check `00-Inbox/Meetings/` for meeting notes from today (should now include anyt
 
 ### How to use results:
 
-- **Only surface genuinely new connections** — if a task was already linked to a goal, don't repeat it
+- **Only surface genuinely new connections** – if a task was already linked to a goal, don't repeat it
 - Merge insights into the Plan vs. Reality section: "Task X also advanced Goal Y (semantic match)"
 - Add to the Weekly Priorities Progress section if semantic search reveals hidden progress
-- If QMD is not available, skip this step silently — the review works fine without it
+- If QMD is not available, skip this step silently – the review works fine without it
 
 ---
 
@@ -158,7 +158,7 @@ Check for tasks added from phone during the day that weren't triaged in the morn
 Use: reminders_list_items(list_name="Dex Inbox")
 ```
 
-**If the tool is unavailable or errors** (Apple Reminders phone-capture is optional and may not be set up on this machine): skip this step silently — do not surface an error for a feature the user never enabled. Note: Reminders access never works when Claude Code runs inside the VS Code extension (macOS never shows the permission dialog to that process) — see the known limitation in `06-Resources/Dex_System/Calendar_Setup.md`. Do not advise reinstalling or reconfiguring; skip silently.
+**If the tool is unavailable or errors** (Apple Reminders phone-capture is optional and may not be set up on this machine): skip this step silently – do not surface an error for a feature the user never enabled. Note: Reminders access never works when Claude Code runs inside the VS Code extension (macOS never shows the permission dialog to that process) – see the known limitation in `06-Resources/Dex_System/Calendar_Setup.md`. Do not advise reinstalling or reconfiguring; skip silently.
 
 If items found:
 - Surface them: "📱 **Phone captures not yet triaged** (X items in Dex Inbox)"
@@ -179,7 +179,7 @@ Check if tasks were completed on phone since the morning plan:
 Use: reminders_list_completed(list_name="Dex Today")
 ```
 
-**If the tool is unavailable or errors** (Apple Reminders sync is optional and may not be set up on this machine): skip this step silently — do not surface an error for a feature the user never enabled. Note: Reminders access never works when Claude Code runs inside the VS Code extension (macOS never shows the permission dialog to that process) — see the known limitation in `06-Resources/Dex_System/Calendar_Setup.md`. Do not advise reinstalling or reconfiguring; skip silently.
+**If the tool is unavailable or errors** (Apple Reminders sync is optional and may not be set up on this machine): skip this step silently – do not surface an error for a feature the user never enabled. Note: Reminders access never works when Claude Code runs inside the VS Code extension (macOS never shows the permission dialog to that process) – see the known limitation in `06-Resources/Dex_System/Calendar_Setup.md`. Do not advise reinstalling or reconfiguring; skip silently.
 
 For each completed item:
 - Match to a Dex task by title
@@ -187,7 +187,7 @@ For each completed item:
 - Surface what was synced:
 
 > "📱 **Synced from phone:**
-> - ✅ "Follow up with Hero Coders" — marked done in Dex"
+> - ✅ "Follow up with Hero Coders" – marked done in Dex"
 
 Also check for tasks completed in Dex today that still have active Reminders:
 
@@ -230,9 +230,9 @@ For each planned focus item:
 > 
 > You planned 3 focus items this morning:
 > 
-> 1. ✅ **Prep for Acme meeting** — Complete
-> 2. 🔄 **Write pricing proposal** — In progress (about 60% done)
-> 3. ❌ **Reply to Mike** — Didn't get to it
+> 1. ✅ **Prep for Acme meeting** – Complete
+> 2. 🔄 **Write pricing proposal** – In progress (about 60% done)
+> 3. ❌ **Reply to Mike** – Didn't get to it
 > 
 > **Completion rate today:** 1 of 3 (33%)
 > 
@@ -273,12 +273,11 @@ Then prompt:
 
 ### 4.3 Create Follow-Up Tasks
 
-For any follow-ups mentioned, create each one via Work MCP `create_task` — never by
+For any follow-ups mentioned, create each one via Work MCP `create_task` – never by
 writing checkboxes into Tasks.md directly (hand-written tasks get no task ID, so
 completion sync, dedup, and goal rollups can't track them). Pass:
 - `pillar` (inferred per the Task Creation flow, confirmed with the user) and `priority`
-- `people`: the page path(s) of who you met (e.g. `05-Areas/People/External/Sarah_Chen.md`)
-  — this keeps the person page's Related Tasks table in sync automatically
+- `people`: the page path(s) of who you met (e.g. `05-Areas/People/External/Sarah_Chen.md`) – this keeps the person page's Related Tasks table in sync automatically
 - `account` if the meeting was with a company you track
 - `due` (YYYY-MM-DD) if a date was mentioned
 - `weekly_priority_id` / `goal` if the follow-up clearly serves one
@@ -318,10 +317,10 @@ Show how today's work moved weekly priorities:
 
 Scan today's conversation for learnings:
 
-1. **Mistakes or corrections** — Did something not work as expected?
-2. **Preferences mentioned** — Did you express how you like to work?
-3. **Documentation gaps** — Were there questions about how the system works?
-4. **Workflow inefficiencies** — Did any task take longer than it should?
+1. **Mistakes or corrections** – Did something not work as expected?
+2. **Preferences mentioned** – Did you express how you like to work?
+3. **Documentation gaps** – Were there questions about how the system works?
+4. **Workflow inefficiencies** – Did any task take longer than it should?
 
 Write to `System/Session_Learnings/YYYY-MM-DD.md`.
 
@@ -351,9 +350,9 @@ Suggest 3 focus items for tomorrow:
 
 > "**Suggested focus for tomorrow (Thursday):**
 > 
-> 1. **Priority 3** — It's been untouched all week and you have 2 days left
-> 2. **Finish pricing proposal** — 40% left, should be quick to complete
-> 3. **Reply to Mike** — Carried from today
+> 1. **Priority 3** – It's been untouched all week and you have 2 days left
+> 2. **Finish pricing proposal** – 40% left, should be quick to complete
+> 3. **Reply to Mike** – Carried from today
 > 
 > Tomorrow's shape: Moderate (4 meetings). You have a 2-hour block in the afternoon.
 > 
@@ -372,12 +371,12 @@ At the end of the review, check if there's a relevant backlog idea to surface:
    - Is there a "Why Now?" idea with fresh evidence?
 3. If a relevant match exists, surface it briefly:
 
-> **Retrospective Insight:** Today's meeting processing struggles connect to idea-027 (RAG-Powered Vault Search) — semantic search could make finding meeting context much faster. Worth exploring? Run `/dex-improve idea-027`.
+> **Retrospective Insight:** Today's meeting processing struggles connect to idea-027 (RAG-Powered Vault Search) – semantic search could make finding meeting context much faster. Worth exploring? Run `/dex-improve idea-027`.
 
 **Rules:**
 - Show at most 1 insight per review
 - Only show if genuinely connected to today's work (not random)
-- Frame as retrospective — "based on what you just did, here's what could help"
+- Frame as retrospective – "based on what you just did, here's what could help"
 - If no connection, skip entirely
 - Keep it to 1-2 lines max
 
@@ -402,18 +401,18 @@ This only fires if the user has opted into analytics. No action needed if it ret
 Check `System/user-profile.yaml` → `journaling.evening`.
 
 **If `journaling.evening: true`, run the actual `/journal evening` flow** from
-`.claude/skills/journal/SKILL.md` — do not just mention reflection and move on, and do
+`.claude/skills/journal/SKILL.md` – do not just mention reflection and move on, and do
 not substitute a single ad-hoc question. The real flow:
 
 1. Check if today's evening journal exists in `00-Inbox/Journals/`
    - If yes: acknowledge it ("You already journaled this evening") and skip to Step 12
    - If no: create it from the template
 2. Pull in this morning's journal intention (if one exists) for reflection
-3. Guide the user through the evening prompts conversationally — one question at a
+3. Guide the user through the evening prompts conversationally – one question at a
    time, per the journal skill's Prompting Style
 4. Save the entry, then continue the review
 
-Offer it plainly: "You have evening journaling enabled — want to do a quick reflection
+Offer it plainly: "You have evening journaling enabled – want to do a quick reflection
 before we close the day?" If the user declines, skip without pushing back and continue
 to Step 12.
 
@@ -432,14 +431,14 @@ type: daily-review
 plan_completion_rate: X%
 ---
 
-# Daily Review — [Day], [Month] [DD], [YYYY]
+# Daily Review – [Day], [Month] [DD], [YYYY]
 
 ## 📊 Plan vs. Reality
 
 **Planned focus:**
-1. [x] [Planned item 1] — ✅ Complete
-2. [ ] [Planned item 2] — 🔄 In progress (X%)
-3. [ ] [Planned item 3] — ❌ Didn't start
+1. [x] [Planned item 1] – ✅ Complete
+2. [ ] [Planned item 2] – 🔄 In progress (X%)
+3. [ ] [Planned item 3] – ❌ Didn't start
 
 **Completion rate:** X of 3 (X%)
 
@@ -466,9 +465,9 @@ plan_completion_rate: X%
 ## 📊 Weekly Priorities Progress
 
 After today:
-- **Priority 1:** [Status/progress] — [emoji]
-- **Priority 2:** [Status/progress] — [emoji]
-- **Priority 3:** [Status/progress] — [emoji]
+- **Priority 1:** [Status/progress] – [emoji]
+- **Priority 2:** [Status/progress] – [emoji]
+- **Priority 3:** [Status/progress] – [emoji]
 
 **Days remaining this week:** [X]
 
@@ -477,7 +476,7 @@ After today:
 ## 📍 Meeting Follow-Ups
 
 ### From [Meeting Name]
-- [ ] [Follow-up action] — due [date]
+- [ ] [Follow-up action] – due [date]
 - [ ] [Follow-up action]
 
 ---
@@ -508,7 +507,7 @@ After today:
 
 Based on weekly priorities and today's carryover:
 
-1. [Priority 1 — tied to weekly focus]
+1. [Priority 1 – tied to weekly focus]
 2. [Priority 2]
 3. [Priority 3]
 
@@ -553,3 +552,23 @@ Add one line at the end of the review output:
 | Work | work-mcp | `list_tasks`, `get_week_progress`, `get_commitments_due`, `analyze_calendar_capacity` |
 | Calendar | calendar-mcp | `calendar_get_today` |
 | Reminders | calendar-mcp | `reminders_list_completed`, `reminders_find_and_complete`, `reminders_clear_completed`, `reminders_list_items` |
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

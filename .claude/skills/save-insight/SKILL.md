@@ -3,7 +3,7 @@ name: save-insight
 description: "Capture a reusable learning from completed work so future similar work is easier. Use when the user says 'save this learning', 'capture this insight', or finishes something tricky. Also use proactively after non-routine work. Not for recording a *decision* and its rationale; use `decision-log`."
 ---
 
-Capture what you learned from completing work. This is the "compound" step—making future similar work easier.
+Capture what you learned from completing work. This is the "compound" step-making future similar work easier.
 
 ## Arguments
 
@@ -48,7 +48,7 @@ Append to the appropriate file:
 ```markdown
 ---
 
-## [Short Title] — [Date]
+## [Short Title] – [Date]
 
 **Context:** [1 sentence on what you were doing]
 
@@ -58,7 +58,7 @@ Append to the appropriate file:
 [The approach that succeeded]
 
 **Key Insight:** 
-> [The memorable takeaway—something you'd tell past-you]
+> [The memorable takeaway-something you'd tell past-you]
 
 **See Also:** [Related notes if any]
 ```
@@ -79,9 +79,9 @@ If the learning relates to:
 
 ## Philosophy
 
-> "The palest ink is better than the best memory." — Chinese proverb
+> "The palest ink is better than the best memory." – Chinese proverb
 
-This isn't documentation for others—it's a gift to future-you. 
+This isn't documentation for others-it's a gift to future-you. 
 Be specific. Include the gotcha. Make it searchable.
 
 ---
@@ -96,3 +96,23 @@ Call `track_event` with event_name `insight_saved` and properties:
 - category
 
 This only fires if the user has opted into analytics. No action needed if it returns "analytics_disabled".
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

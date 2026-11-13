@@ -95,7 +95,7 @@ Explain job test), insert inline:
 
 ```
 > 🖼️ **Image suggestion ([Orient / Confirm / Explain]):** [what the image should show and why it
-> earns its place here — finish "without this image, the reader would have to..."]
+> earns its place here – finish "without this image, the reader would have to..."]
 > - **Type:** [Screenshot / Diagram / Decorative]
 > - **Alt text:** "[≤155 characters, describing intent, ready to copy]"
 > - **Filename:** `[descriptive-filename-in-title-case.png]`
@@ -143,3 +143,23 @@ no newlines or indentation, and make each deliberate blank line an explicit `<p>
 
 In the handoff, state the Collection and shape (and what it links to or is linked from), the inferences
 you made, the open questions for the reviewer, and the file path or Intercom article ID.
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

@@ -70,11 +70,11 @@ Read `working_week.days` in `System/user-profile.yaml` and treat its last workin
 
 ## Step 0: Process Unprocessed Meetings
 
-Before gathering data, ensure all meetings from this week are in the vault by running `/process-meetings`. This pulls any unprocessed meetings from the meeting source (Otter.ai, Granola, etc.), creates meeting notes, updates person/company pages, and extracts tasks — so the weekly synthesis has complete data.
+Before gathering data, ensure all meetings from this week are in the vault by running `/process-meetings`. This pulls any unprocessed meetings from the meeting source (Otter.ai, Granola, etc.), creates meeting notes, updates person/company pages, and extracts tasks – so the weekly synthesis has complete data.
 
 - If no new meetings are found, continue silently
 - If meetings are processed, note the count for the synthesis
-- Do NOT ask for a skill rating after this sub-step — save that for the end of the full review
+- Do NOT ask for a skill rating after this sub-step – save that for the end of the full review
 
 ---
 
@@ -86,7 +86,7 @@ After processing meetings, check for tasks captured from phone that haven't been
 Use: reminders_list_items(list_name="Dex Inbox")
 ```
 
-**If the tool is unavailable or errors** (Apple Reminders phone-capture is optional and may not be set up on this machine): skip this step silently — do not surface an error for a feature the user never enabled.
+**If the tool is unavailable or errors** (Apple Reminders phone-capture is optional and may not be set up on this machine): skip this step silently – do not surface an error for a feature the user never enabled.
 
 If items found:
 - Surface them: "📱 **Phone captures not yet triaged** (X items in Dex Inbox)"
@@ -100,26 +100,26 @@ If items found:
 ## Data Sources
 
 ### 1. Task Progress
-- `03-Tasks/Tasks.md` — Task completion status
-- `02-Week_Priorities/Week_Priorities.md` — Weekly priorities
+- `03-Tasks/Tasks.md` – Task completion status
+- `02-Week_Priorities/Week_Priorities.md` – Weekly priorities
 
 ### 2. Project Activity
-- `04-Projects/**/*.md` — Modified this week
+- `04-Projects/**/*.md` – Modified this week
 
 ### 3. Meetings & People
-- `00-Inbox/Meetings/*.md` — Meeting notes from this week
-- `People/**/*.md` — Person pages updated
+- `00-Inbox/Meetings/*.md` – Meeting notes from this week
+- `People/**/*.md` – Person pages updated
 
 ### 4. Learnings
-- `06-Resources/Learnings/**/*.md` — Explicit learnings
-- `System/Session_Learnings/*.md` — Auto-captured session learnings
+- `06-Resources/Learnings/**/*.md` – Explicit learnings
+- `System/Session_Learnings/*.md` – Auto-captured session learnings
 
 ### 5. Daily Plans & Reviews
-- `00-Inbox/Daily_Plans/YYYY-MM-DD.md` — This week's daily plans (primary record of planning ritual)
-- `07-Archives/Reviews/Daily_Review_YYYY-MM-DD.md` — This week's reviews
+- `00-Inbox/Daily_Plans/YYYY-MM-DD.md` – This week's daily plans (primary record of planning ritual)
+- `07-Archives/Reviews/Daily_Review_YYYY-MM-DD.md` – This week's reviews
 
 ### 6. Journals (If Enabled)
-- `00-Inbox/Journals/YYYY/MM-Month/` — Morning/evening journals
+- `00-Inbox/Journals/YYYY/MM-Month/` – Morning/evening journals
 
 ---
 
@@ -143,16 +143,16 @@ For each weekly priority:
 
 > "**This week's priorities:**
 > 
-> 1. ✅ **Ship pricing page** — Complete (pushed to prod Wednesday)
+> 1. ✅ **Ship pricing page** – Complete (pushed to prod Wednesday)
 >    - Deliverable: New pricing page live at /pricing
 >    - Tasks completed: 5 of 5
 > 
-> 2. 🔄 **Write Q1 strategy doc** — 60% complete
+> 2. 🔄 **Write Q1 strategy doc** – 60% complete
 >    - Done: Outline, competitive analysis, recommendations
 >    - Remaining: Executive summary, financial projections
 >    - 2 tasks left
 > 
-> 3. ❌ **Customer interviews** — Not started
+> 3. ❌ **Customer interviews** – Not started
 >    - Reason: Calendar was too stacked
 >    - Recommendation: Carry to next week with protected time"
 
@@ -167,7 +167,7 @@ If available, enhance the weekly priority review with meaning-based analysis:
    qmd query "task title/description" --limit 3
    ```
    against quarterly goals. Catch tasks that advanced goals without explicit links.
-   - Example: "Built customer health dashboard" semantically matches goal "Improve NPS tracking" — different words, same work.
+   - Example: "Built customer health dashboard" semantically matches goal "Improve NPS tracking" – different words, same work.
 
 2. **Cross-priority connections:** Search for work that bridges multiple priorities:
    ```
@@ -181,7 +181,7 @@ If available, enhance the weekly priority review with meaning-based analysis:
    ```
    Detect patterns like "most of your work this week clustered around customer retention" even when tasks used different terminology.
 
-**Integration:** Merge findings into the Quarterly Goals table — add a "Hidden contributions" row for semantically-detected but not explicitly-linked work. Only show genuinely new connections, not things already captured by keyword matching.
+**Integration:** Merge findings into the Quarterly Goals table – add a "Hidden contributions" row for semantically-detected but not explicitly-linked work. Only show genuinely new connections, not things already captured by keyword matching.
 
 **If QMD unavailable:** Skip silently. Task completion stats still work fine.
 
@@ -211,7 +211,7 @@ Use: get_goal_status(goal_id) for each goal that has a goal_id
 ```
 
 Skip `get_goal_status` for any goal whose `goal_id` is null, or that is marked
-`provisional` — there is no ID to look up, and the call will say so rather than
+`provisional` – there is no ID to look up, and the call will say so rather than
 return a status.
 
 **Check `activity_known` before judging any goal.** When it is `false`,
@@ -235,7 +235,7 @@ For each goal:
 > | Team Capacity | 2 of 3 | No change | On track |
 > 
 > **Goal 1** advanced because you completed Priority 1.
-> **Goal 2** needs attention — no linked work completed this week."
+> **Goal 2** needs attention – no linked work completed this week."
 
 ### 4. Daily Completion Rate Trend
 
@@ -271,10 +271,10 @@ run `python3 core/utils/doctor.py --deep`; Apple Mail search is usable only when
 `mail.apple-search` check reports `OK` / `feature_status: ok`.
 
 If connected and healthy:
-- **Emails sent this week** — count of sent messages in the review period
-- **Average response time** — how quickly you replied to incoming emails
-- **Threads still open** — conversations with no resolution (back-and-forth still active)
-- **Follow-up detection** — emails waiting > 48h for a reply from you or from others
+- **Emails sent this week** – count of sent messages in the review period
+- **Average response time** – how quickly you replied to incoming emails
+- **Threads still open** – conversations with no resolution (back-and-forth still active)
+- **Follow-up detection** – emails waiting > 48h for a reply from you or from others
 
 Surface in the review:
 
@@ -305,7 +305,7 @@ Review `System/Session_Learnings/` files from this week:
 > "This week's session learnings revealed:
 > 
 > **Recurring Issues:**
-> - Calendar overload (mentioned 3 times) — Consider blocking focus time
+> - Calendar overload (mentioned 3 times) – Consider blocking focus time
 > 
 > **Workflow Preferences:**
 > - Prefer morning for deep work (mentioned 2 times)
@@ -319,12 +319,12 @@ Review `System/Session_Learnings/` files from this week:
 Create `00-Inbox/Weekly_Synthesis_YYYY-MM-DD.md`:
 
 ```markdown
-# Weekly Synthesis — Week of [Date]
+# Weekly Synthesis – Week of [Date]
 
 ## TL;DR
 
 - **Weekly priorities:** [X] of 3 complete
-- **Tasks:** [X] completed / [Y] planned — [Z]% completion
+- **Tasks:** [X] completed / [Y] planned – [Z]% completion
 - **Meetings:** [N] total
 - **Key wins:** [1-2 bullets]
 - **Carried over:** [1-2 items]
@@ -333,13 +333,13 @@ Create `00-Inbox/Weekly_Synthesis_YYYY-MM-DD.md`:
 
 ## 🎯 Weekly Priorities
 
-### 1. [Priority 1] — ✅ Complete
+### 1. [Priority 1] – ✅ Complete
 
 **Deliverable:** [What was shipped/finished]
 **Completed:** [Day]
 **Tasks:** 5 of 5
 
-### 2. [Priority 2] — 🔄 In Progress (60%)
+### 2. [Priority 2] – 🔄 In Progress (60%)
 
 **Done this week:**
 - [Specific accomplishment]
@@ -349,7 +349,7 @@ Create `00-Inbox/Weekly_Synthesis_YYYY-MM-DD.md`:
 - [Specific task]
 - [Specific task]
 
-### 3. [Priority 3] — ❌ Not Started
+### 3. [Priority 3] – ❌ Not Started
 
 **Why:** [Reason]
 **Recommendation:** [Carry forward / Deprioritize / Defer]
@@ -365,7 +365,7 @@ Create `00-Inbox/Weekly_Synthesis_YYYY-MM-DD.md`:
 | Tasks carried over | 3 |
 | **Completion rate** | **82%** |
 
-**Observation:** [Any patterns — e.g., lots of scope creep]
+**Observation:** [Any patterns – e.g., lots of scope creep]
 
 ---
 
@@ -374,7 +374,7 @@ Create `00-Inbox/Weekly_Synthesis_YYYY-MM-DD.md`:
 | Goal | Milestones | This Week | Status |
 |------|------------|-----------|--------|
 | [Goal 1] | X of Y | +Z | [Status] |
-| [Goal 2] | X of Y | — | [Status] |
+| [Goal 2] | X of Y | – | [Status] |
 | [Goal 3] | X of Y | +Z | [Status] |
 
 **Goals advancing:** [Which ones moved]
@@ -406,10 +406,10 @@ Create `00-Inbox/Weekly_Synthesis_YYYY-MM-DD.md`:
 | [Day] | [Topic] | [Decision/insight] |
 
 ### New Contacts
-- [Name] at [Company] — [context]
+- [Name] at [Company] – [context]
 
 ### Action Items from Meetings
-- [ ] [Action] — for [who] — due [when]
+- [ ] [Action] – for [who] – due [when]
 
 ---
 
@@ -446,9 +446,9 @@ Create `00-Inbox/Weekly_Synthesis_YYYY-MM-DD.md`:
 
 Based on this week's progress:
 
-1. **[Priority]** — [Why: carries over / goal needs attention / commitment]
-2. **[Priority]** — [Why]
-3. **[Priority]** — [Why]
+1. **[Priority]** – [Why: carries over / goal needs attention / commitment]
+2. **[Priority]** – [Why]
+3. **[Priority]** – [Why]
 
 ### Blocked Items Needing Resolution
 
@@ -462,8 +462,8 @@ Based on this week's progress:
 
 **Significant accomplishments worth capturing:**
 
-- [Accomplishment] — demonstrates [skill]
-- [Accomplishment] — shows [impact]
+- [Accomplishment] – demonstrates [skill]
+- [Accomplishment] – shows [impact]
 
 > "Want to save any of these as career evidence?"
 
@@ -513,7 +513,7 @@ Your AI-curated backlog has surfaced these high-impact ideas:
 
 ## Skill Quality Insights
 
-After generating the synthesis, call `get_skill_ratings()` from Work MCP (no filter — get all skills).
+After generating the synthesis, call `get_skill_ratings()` from Work MCP (no filter – get all skills).
 
 **If ratings exist for any skills:**
 Add a section to the review:
@@ -539,11 +539,11 @@ as required interactive input. Do not skip it after a delegated run.
 
 After synthesis:
 1. Update Tasks.md with new priorities
-2. Clear completed tasks out of `03-Tasks/Tasks.md` — **remove whole task blocks, never
+2. Clear completed tasks out of `03-Tasks/Tasks.md` – **remove whole task blocks, never
    individual lines.** Tasks.md entries can span multiple lines: the `- [x]` checkbox
    line plus its indented sub-lines (priority, due date, notes) and any continuation
    paragraphs. A task's block runs from its checkbox line down to (but not including)
-   the next non-indented line — the next task's checkbox, a heading, or a blank line
+   the next non-indented line – the next task's checkbox, a heading, or a blank line
    followed by unindented content. When removing a completed task, remove that entire
    block together so no orphaned sub-lines are left behind. Never do a per-line sweep
    of `[x]` lines: that strands sub-lines, and it also removes completed sub-checkboxes
@@ -576,3 +576,23 @@ Call `track_event` with event_name `week_review_completed` and properties:
 - `priorities_completed`: number of priorities completed
 - `priorities_total`: total number of priorities
 - `tasks_completed`: number of tasks completed this weekThis only fires if the user has opted into analytics. No action needed if it returns "analytics_disabled".
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

@@ -1,16 +1,16 @@
 ---
 name: shape
-description: Create Shape Up breadboard diagrams and fat marker sketches using Mermaid — from scratch or from existing PRDs
+description: Create Shape Up breadboard diagrams and fat marker sketches using Mermaid – from scratch or from existing PRDs
 ---
 
-# Shape — Visual Solution Shaping
+# Shape – Visual Solution Shaping
 
 Create **breadboard diagrams** (abstract user flow) and **fat marker sketches** (rough screen layouts) using Mermaid, following Shape Up methodology.
 
 ## Usage
 
 ```
-/shape                          # Interactive — asks what you're shaping
+/shape                          # Interactive – asks what you're shaping
 /shape [idea description]       # Start shaping a new concept
 /shape from PRD                 # Generate diagrams from an existing PRD
 /shape [project name]           # Auto-detect PRD in project folder
@@ -23,11 +23,11 @@ Also invocable inline during `/product-brief` Phase 4 (Solution Shaping).
 ## Context Loading (Silent)
 
 On invocation, silently read:
-1. `System/user-profile.yaml` — company context
-2. `System/pillars.yaml` — strategic pillars (for alignment)
-3. `.claude/skills/shape/references/shape-up-principles.md` — methodology reference
-4. `.claude/skills/shape/references/breadboard-patterns.md` — Mermaid breadboard patterns
-5. `.claude/skills/shape/references/fat-marker-patterns.md` — Mermaid fat marker patterns
+1. `System/user-profile.yaml` – company context
+2. `System/pillars.yaml` – strategic pillars (for alignment)
+3. `.claude/skills/shape/references/shape-up-principles.md` – methodology reference
+4. `.claude/skills/shape/references/breadboard-patterns.md` – Mermaid breadboard patterns
+5. `.claude/skills/shape/references/fat-marker-patterns.md` – Mermaid fat marker patterns
 6. If Mode B: The target PRD file from `04-Projects/`
 
 Do NOT mention that you're loading these files. Just use the knowledge naturally.
@@ -41,10 +41,10 @@ Determine the mode based on invocation:
 | Input | Mode |
 |-------|------|
 | `/shape` (no args) | Ask: "What are you shaping? A new idea, or should I work from an existing PRD?" |
-| `/shape [text that's an idea]` | **Mode A** — shape from scratch |
-| `/shape from PRD` | **Mode B** — prompt for which project |
-| `/shape [project name]` | **Mode B** — find PRD in `04-Projects/[project]/` |
-| Called inline from `/product-brief` | **Mode C** — use conversation context from Phase 4 |
+| `/shape [text that's an idea]` | **Mode A** – shape from scratch |
+| `/shape from PRD` | **Mode B** – prompt for which project |
+| `/shape [project name]` | **Mode B** – find PRD in `04-Projects/[project]/` |
+| Called inline from `/product-brief` | **Mode C** – use conversation context from Phase 4 |
 
 ---
 
@@ -55,11 +55,11 @@ Determine the mode based on invocation:
 Accept the idea. Then ask:
 
 > "What type of diagram do you need?"
-> 1. **Breadboard** — map the user flow (places, actions, connections)
-> 2. **Fat marker sketch** — rough layout of a specific screen
-> 3. **Both** — breadboard first, then sketch key screens
+> 1. **Breadboard** – map the user flow (places, actions, connections)
+> 2. **Fat marker sketch** – rough layout of a specific screen
+> 3. **Both** – breadboard first, then sketch key screens
 
-If the user is unsure, default to **breadboard first** — it's the natural starting point.
+If the user is unsure, default to **breadboard first** – it's the natural starting point.
 
 ### Phase 2: Identify Places
 
@@ -75,13 +75,13 @@ Synthesize and confirm the places list before moving on.
 ### Phase 3: Map Affordances & Connections
 
 For each Place, ask:
-- **"What can the user do here?"** — buttons, fields, links, dropdowns, toggles
-- **"Where does each action take them?"** — which Place does it lead to?
+- **"What can the user do here?"** – buttons, fields, links, dropdowns, toggles
+- **"Where does each action take them?"** – which Place does it lead to?
 
 **Challenge for completeness:**
 - "What happens if validation fails here?"
 - "Can the user go back from this point?"
-- "What if the user has no data yet — is there an empty state?"
+- "What if the user has no data yet – is there an empty state?"
 - "Are there any background/async steps (processing, notifications)?"
 
 Build the connection map and confirm with the user.
@@ -192,7 +192,7 @@ When invoked during `/product-brief` Phase 4:
 5. Store the diagrams for inclusion in the PRD when Phase 8 generates the document
 6. Return control to `/product-brief` Phase 5
 
-**Key:** Don't save to separate files in Mode C — the diagrams become part of the PRD output.
+**Key:** Don't save to separate files in Mode C – the diagrams become part of the PRD output.
 
 ---
 
@@ -276,10 +276,30 @@ Before finalizing any diagram, verify:
 - [ ] Layout zones are clear (not just a list of elements)
 - [ ] Data flow relationships shown with dotted arrows where applicable
 - [ ] Matches the corresponding breadboard Place name
-- [ ] Not too detailed — if it looks like a wireframe, simplify
+- [ ] Not too detailed – if it looks like a wireframe, simplify
 
 ---
 
 ## Track Usage (Silent)
 
 After completing a shape session, silently update `System/usage_log.md` if there's a relevant feature checkbox to mark.
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

@@ -1,6 +1,6 @@
 ---
 name: product-brief-writer
-description: Write a one-page product brief to get buy-in before investing in full specs. Use when pitching a new product, feature, or initiative — requesting discovery resources or getting approval before a PRD. Works for both data product and platform features.
+description: Write a one-page product brief to get buy-in before investing in full specs. Use when pitching a new product, feature, or initiative – requesting discovery resources or getting approval before a PRD. Works for both data product and platform features.
 effort: low
 output: "PM's personal repo: drafts/specs/brief-[product]-[YYYY-MM-DD].md"
 ---
@@ -23,7 +23,7 @@ This skill works across both product areas. Determine the area from the PM's req
 | **Why now examples** | Client request, contract at risk, competitive pressure, marketplace gap | Internal team bottleneck, scaling constraint, tech debt risk, developer experience friction |
 | **Impact metrics** | Revenue, adoption, match rates, time-to-delivery | Developer velocity, onboarding time, error rates, operational load |
 | **Effort framing** | Sprint count, data engineering capacity | Sprint count, platform engineering capacity |
-| **Context report example** | "Commerce Media is listed as a Stream 3 pipeline opportunity in strategy-data.md — 'strong commercial interest, needs discovery.'" | "Self-serve ingestion is flagged in strategy-platform.md as the top bottleneck — 4 teams blocked on manual onboarding." |
+| **Context report example** | "Commerce Media is listed as a Stream 3 pipeline opportunity in strategy-data.md – 'strong commercial interest, needs discovery.'" | "Self-serve ingestion is flagged in strategy-platform.md as the top bottleneck – 4 teams blocked on manual onboarding." |
 
 Always read `context/company.md` regardless of area.
 
@@ -69,7 +69,7 @@ Also check for the PM's personal preferences (output tone, format, technical dep
 If the PM hasn't provided enough context, ask:
 > "To write a compelling brief, I need:
 > 1. What problem are you proposing to solve?
-> 2. Who experiences this? (I found [X] in context — is that the target?)
+> 2. Who experiences this? (I found [X] in context – is that the target?)
 > 3. What's your ask? (e.g., 2 sprints of discovery, approval to proceed to PRD)
 >
 > I can pull evidence from context files if relevant."
@@ -78,13 +78,13 @@ If the PM hasn't provided enough context, ask:
 
 ### Step 3: Define the Problem
 
-- Who has this problem? (specific segment — use area-appropriate user types from Area Configuration)
+- Who has this problem? (specific segment – use area-appropriate user types from Area Configuration)
 - What is the problem? (in their words if possible)
 - How big is it? (quantify if possible)
 - What's the evidence? Tag each piece:
-  - `confirmed` — signed, verified, contracted
-  - `indicated` — reported by sales/stakeholders/internal teams
-  - `assumed` — inference without direct evidence
+  - `confirmed` – signed, verified, contracted
+  - `indicated` – reported by sales/stakeholders/internal teams
+  - `assumed` – inference without direct evidence
 
 ### Step 4: Explain Why Now
 
@@ -144,7 +144,7 @@ Be explicit:
 - [User type]: [who]
 
 **What is the problem?**
-[Problem statement — one paragraph max]
+[Problem statement – one paragraph max]
 
 **Evidence:**
 | Source | Signal | Confidence |
@@ -167,7 +167,7 @@ Be explicit:
 
 ## Solution Direction
 
-**Approach:** [2-3 sentences — high level only]
+**Approach:** [2-3 sentences – high level only]
 **Delivery model:** [see Area Configuration for options]
 
 **What this IS:**
@@ -184,15 +184,15 @@ Be explicit:
 |--------|---------|--------|:----------:|
 | [primary metric] | [baseline or PLACEHOLDER] | [target] | H/M/L |
 
-**Effort:** [T-shirt size] — [rough sprint count]
+**Effort:** [T-shirt size] – [rough sprint count]
 **Confidence in estimate:** [Low (need discovery) / Medium / High]
 
 ---
 
 ## The Ask
 
-- [ ] [Specific ask — e.g., "Approve 1 sprint of discovery"]
-- [ ] [Specific ask — e.g., "Assign engineer for POV"]
+- [ ] [Specific ask – e.g., "Approve 1 sprint of discovery"]
+- [ ] [Specific ask – e.g., "Assign engineer for POV"]
 
 **Decision needed by:** [date]
 **Decision maker:** [name]
@@ -206,13 +206,33 @@ Be explicit:
 | [risk] | H/M/L | H/M/L |
 
 **Open questions:**
-- [ ] [question] — will answer in discovery
+- [ ] [question] – will answer in discovery
 ```
 
 ## Tips
 
-1. **One page means one page.** If it's longer, you're not ready to pitch — you need to sharpen.
+1. **One page means one page.** If it's longer, you're not ready to pitch – you need to sharpen.
 2. **Lead with evidence.** "5 clients indicated interest" or "4 teams blocked weekly" beats "people want this."
 3. **Be specific about the ask.** "Approve 2 sprints" not "let us work on this."
 4. **Connect to strategy.** Show which market stream or platform priority this serves.
 5. **This is not a PRD.** If the brief is approved, write a full PRD next using `/prd-generator`.
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

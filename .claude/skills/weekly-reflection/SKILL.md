@@ -1,6 +1,6 @@
 ---
 name: weekly-reflection
-description: "A short guided reflection on what energized you, what drained you, and one change for next week. Use when the user wants to reflect on how work *felt*, not what got done — 'reflect on my week', 'what's draining me'. Not for progress-and-goals tracking; use `week-review`."
+description: "A short guided reflection on what energized you, what drained you, and one change for next week. Use when the user wants to reflect on how work *felt*, not what got done – 'reflect on my week', 'what's draining me'. Not for progress-and-goals tracking; use `week-review`."
 ---
 
 ## Execution mode
@@ -85,7 +85,7 @@ If they prefer not to save it, leave the reflection in the conversation only.
 Use this structure:
 
 ```markdown
-## Week YYYY-Www — ending YYYY-MM-DD
+## Week YYYY-Www – ending YYYY-MM-DD
 
 **Energized by:**
 [User's answer]
@@ -115,3 +115,23 @@ If the chosen change needs a reminder or task, offer to add it through the norma
 - Keep the reflection short unless the user wants to go deeper
 - Use absolute dates in the saved entry
 - Append to journal files; never overwrite the user's earlier writing
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

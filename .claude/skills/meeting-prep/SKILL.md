@@ -243,7 +243,7 @@ Check if QMD MCP tools are available by calling the `status` tool (QMD MCP). **I
    ```
    query(query="$MEETING", limit=5)
    ```
-   Look for: related past discussions, relevant decisions, thematic connections — content that shares meaning with the meeting topic but uses different words.
+   Look for: related past discussions, relevant decisions, thematic connections – content that shares meaning with the meeting topic but uses different words.
 
 2. **Semantic search for each attendee (beyond their person page):**
    ```
@@ -251,7 +251,7 @@ Check if QMD MCP tools are available by calling the `status` tool (QMD MCP). **I
    ```
    Look for: contextual references where this person is mentioned by role/title/team (e.g., "the VP of Sales asked about..."), not just by name.
 
-3. **Cross-reference results** with what Steps 1-3 already found. **Only surface NEW insights** — content that the keyword-based person page lookup and meeting folder grep in earlier steps missed.
+3. **Cross-reference results** with what Steps 1-3 already found. **Only surface NEW insights** – content that the keyword-based person page lookup and meeting folder grep in earlier steps missed.
 
 **Add to the prep brief under a "Semantic Connections" heading:**
 - Past discussions thematically related to this meeting (even if different keywords were used)
@@ -332,9 +332,9 @@ Search for Google Docs related to:
 - Shared documents with attendees
 
 Include in prep:
-- Recent email exchanges (last 7 days) — key threads summarized
-- Shared documents — Google Docs, Sheets, or Slides linked in emails
-- Outstanding requests/follow-ups — emails waiting > 48h for reply
+- Recent email exchanges (last 7 days) – key threads summarized
+- Shared documents – Google Docs, Sheets, or Slides linked in emails
+- Outstanding requests/follow-ups – emails waiting > 48h for reply
 ```
 
 **Graceful Degradation:**
@@ -465,3 +465,23 @@ This only fires if the user has opted into analytics. No action needed if it ret
 - Run this 15-30 minutes before the meeting
 - Create person pages for new contacts after meetings
 - Update this context regularly for accurate prep
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

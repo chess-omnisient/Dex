@@ -5,7 +5,7 @@ description: "Turn on local AI-powered semantic (meaning-based) search over the 
 
 # Enable Semantic Search
 
-Set up local AI-powered semantic search for your vault. This is a **concierge experience** — it analyzes your vault, discovers what collections make sense, and creates a tailored search setup.
+Set up local AI-powered semantic search for your vault. This is a **concierge experience** – it analyzes your vault, discovers what collections make sense, and creates a tailored search setup.
 
 ## What You're Enabling
 
@@ -47,7 +47,7 @@ Present this to the user:
 What is this?
 ─────────────
 Right now, finding notes requires knowing the exact words used.
-Search "product-led growth" — won't find notes saying "PLG" or
+Search "product-led growth" – won't find notes saying "PLG" or
 "self-serve motion".
 
 Semantic search understands meaning, not just keywords. It finds
@@ -56,7 +56,7 @@ conceptually related content even when terminology differs.
 
 How does it work?
 ─────────────────
-Your notes get converted to "embeddings" — mathematical
+Your notes get converted to "embeddings" – mathematical
 representations of meaning. When you search, your query becomes
 an embedding too. The system finds notes whose meaning is close
 to your query's meaning.
@@ -88,7 +88,7 @@ Three small AI models run locally on your machine:
 
 Privacy & Security
 ──────────────────
-- Everything runs locally — your notes never leave your machine
+- Everything runs locally – your notes never leave your machine
 - No API keys required
 - No cloud services
 - Models downloaded from HuggingFace (open source)
@@ -99,19 +99,19 @@ What changes in your workflow?
 ──────────────────────────────
 Enabling semantic search silently upgrades these skills:
 
-  /daily-plan    — Enriches meeting prep with thematically
+  /daily-plan – Enriches meeting prep with thematically
                    related past discussions
 
-  /meeting-prep  — Discovers past discussions related by
+  /meeting-prep – Discovers past discussions related by
                    meaning, not just name matching
 
-  /triage        — Matches inbox items to goals by meaning,
+  /triage – Matches inbox items to goals by meaning,
                    catches semantic duplicates
 
-  Person Lookup  — Finds "the VP of Sales mentioned..." even
+  Person Lookup – Finds "the VP of Sales mentioned..." even
                    without a name
 
-  Search & Recall — All vault searches use hybrid retrieval
+  Search & Recall – All vault searches use hybrid retrieval
                     (BM25 + vectors + LLM reranking)
 
 
@@ -157,9 +157,9 @@ echo "Downloading AI models (~2GB)..."
 echo "This happens once. Future searches are instant."
 echo ""
 echo "Models downloading:"
-echo "  EmbeddingGemma-300M  — Converts text to meaning vectors"
-echo "  Qwen3-Reranker-0.6b  — Improves result relevance"
-echo "  QMD-Query-Expansion   — Expands searches with related terms"
+echo "  EmbeddingGemma-300M – Converts text to meaning vectors"
+echo "  Qwen3-Reranker-0.6b – Improves result relevance"
+echo "  QMD-Query-Expansion – Expands searches with related terms"
 echo ""
 
 # Trigger model download with a simple embed operation
@@ -168,7 +168,7 @@ cd "$VAULT_PATH" && qmd embed --help 2>/dev/null || true
 
 ## Step 4.5: Register the QMD MCP Server
 
-qmd is intentionally NOT pre-registered in `.mcp.json` — a registered server whose binary
+qmd is intentionally NOT pre-registered in `.mcp.json` – a registered server whose binary
 is missing shows the user a failing MCP server every session. Now that qmd is installed,
 add the registration to the vault's `.mcp.json`:
 
@@ -266,9 +266,9 @@ I scanned your vault and found candidates for [N] smart collections:
                          in past priority choices.
 
   Skipped (not enough content yet):
-  - accounts  — No company pages found (create some first)
-  - content   — No content files yet
-  - career    — Career folder not set up (run /career-setup)
+  - accounts – No company pages found (create some first)
+  - content – No content files yet
+  - career – Career folder not set up (run /career-setup)
 
   Create all [N] collections? [Y]
   Pick specific ones?         [P]
@@ -322,7 +322,7 @@ echo "Creating embeddings for all collections..."
 qmd embed
 ```
 
-Show progress to the user — this may take a few minutes for larger vaults.
+Show progress to the user – this may take a few minutes for larger vaults.
 
 ## Step 6: Configure MCP Server
 
@@ -379,11 +379,11 @@ Try it:
   qmd search "meeting with Sarah" -c meetings
 
 What's different now:
-  /daily-plan    — meeting context enriched with thematic connections
-  /meeting-prep  — attendee lookup finds role/title references
-  /triage        — semantic routing with goal-aware matching
-  Person Lookup  — finds "the VP of Sales" without needing the name
-  Search & Recall — hybrid retrieval (BM25 + vectors + reranking)
+  /daily-plan – meeting context enriched with thematic connections
+  /meeting-prep – attendee lookup finds role/title references
+  /triage – semantic routing with goal-aware matching
+  Person Lookup – finds "the VP of Sales" without needing the name
+  Search & Recall – hybrid retrieval (BM25 + vectors + reranking)
 
 Index updates automatically when you run: qmd update
 To check status anytime:                  qmd status
@@ -534,7 +534,7 @@ If setup fails:
 2. **SQLite missing (macOS)**: Run `brew install sqlite`
 3. **Model download fails**: Check internet, retry with `qmd embed -f`
 4. **Index takes too long**: Large vaults (5000+ files) may take 10+ minutes first time
-5. **Collections empty**: Check paths match your vault structure — run the scanner to verify
+5. **Collections empty**: Check paths match your vault structure – run the scanner to verify
 6. **MCP not connecting**: Restart your editor after adding the config
 
 ---
@@ -550,7 +550,7 @@ qmd cleanup
 # Remove the qmd binary
 bun remove -g qmd
 
-# Remove MCP config (manual — delete the "qmd" entry from your config)
+# Remove MCP config (manual – delete the "qmd" entry from your config)
 ```
 
-Your vault files are never modified — removing qmd just removes the search index.
+Your vault files are never modified – removing qmd just removes the search index.

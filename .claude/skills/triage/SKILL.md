@@ -212,7 +212,7 @@ Extract uncompleted tasks from notes and route them appropriately.
 
    For each task, check against `03-Tasks/Tasks.md`. Flag items with >60% similarity
    to existing tasks. (The Work MCP `create_task` tool runs its own similarity gate at
-   creation time — this pre-check is so you can show duplicates to the user before
+   creation time – this pre-check is so you can show duplicates to the user before
    proposing a route, not a replacement for the tool's gate.)
 
 5. **Ambiguity Detection**
@@ -241,7 +241,7 @@ Extract uncompleted tasks from notes and route them appropriately.
 
 7. **Route with Confirmation**
    - **Actionable task → Work MCP `create_task`.** Never append task checkboxes to
-     files by hand — hand-written tasks get no task ID, so completion sync, dedup,
+     files by hand – hand-written tasks get no task ID, so completion sync, dedup,
      and goal rollups can't see them. Pass what triage learned: `pillar` (confirmed
      with the user), `priority`, `due` if a date was mentioned, `weekly_priority_id`
      if it supports a weekly priority, `people`/`account` page paths for anyone
@@ -257,10 +257,9 @@ Extract uncompleted tasks from notes and route them appropriately.
 
    After routing, for each created task that landed under a goal: call
    `get_goal_backlog(goal_id)` once. If that goal's tasks carry a groomed
-   `next_up` order, ask in a single line whether the new item jumps the queue —
-   "This lands under Goal X, which has a groomed order — should it go first?"
+   `next_up` order, ask in a single line whether the new item jumps the queue – "This lands under Goal X, which has a groomed order – should it go first?"
    If yes, call `set_task_next_up(task_id, next_up=1)` (or the position they
-   name). If the goal has no next-up order, say nothing — grooming belongs to
+   name). If the goal has no next-up order, say nothing – grooming belongs to
    `/goal-backlog`, not triage.
 
 ---
@@ -410,3 +409,23 @@ Call `track_event` with event_name `triage_completed` and properties:
 - files_routed
 
 This only fires if the user has opted into analytics. No action needed if it returns "analytics_disabled".
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

@@ -1,6 +1,6 @@
 ---
 name: integrate-mcp
-description: "Install and wire up an existing MCP server from Smithery.ai or a GitHub repo. Use when the user names a tool that already has a server — 'add the Notion MCP', 'install this Smithery server'. Not for building a new integration from nothing; use `create-mcp`. Not for adding one already-known server safely; use `dex-add-mcp`."
+description: "Install and wire up an existing MCP server from Smithery.ai or a GitHub repo. Use when the user names a tool that already has a server – 'add the Notion MCP', 'install this Smithery server'. Not for building a new integration from nothing; use `create-mcp`. Not for adding one already-known server safely; use `dex-add-mcp`."
 ---
 
 ## Purpose
@@ -21,8 +21,8 @@ Say:
 ```
 **Want to connect more tools to Dex?**
 
-Some tools have a built-in, guided setup — no marketplace hunting needed:
-• **Task apps:** Todoist (`/todoist-setup`), Things 3 (`/things-setup`), Trello (`/trello-setup`) — two-way task sync
+Some tools have a built-in, guided setup – no marketplace hunting needed:
+• **Task apps:** Todoist (`/todoist-setup`), Things 3 (`/things-setup`), Trello (`/trello-setup`) – two-way task sync
 • **Email & calendar:** Google Workspace (`/google-workspace-setup`), Microsoft Teams (`/ms-teams-setup`)
 • **Meetings:** Granola (`/granola-setup`), Zoom (`/zoom-setup`)
 • **Work tracking:** Jira + Confluence (`/atlassian-setup`)
@@ -202,7 +202,7 @@ ENVVAR_1=value1
 ENV_VAR_2=value2
 ```
 
-After writing, make the file owner-only (`chmod 600 .env`) — create it with that mode if it's new, and tighten it if an existing `.env` was left readable by other users.
+After writing, make the file owner-only (`chmod 600 .env`) – create it with that mode if it's new, and tighten it if an existing `.env` was left readable by other users.
 
 ### Step 5: Update MCP Config
 
@@ -382,6 +382,6 @@ Update `System/usage_log.md` to mark MCP integration as used.
 **Analytics (Silent):**
 
 Call `track_event` with event_name `mcp_integrated` and properties:
-- (no properties — do NOT include server names)
+- (no properties – do NOT include server names)
 
 This only fires if the user has opted into analytics. No action needed if it returns "analytics_disabled".

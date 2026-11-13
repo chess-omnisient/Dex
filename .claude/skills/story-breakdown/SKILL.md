@@ -5,7 +5,7 @@ description: Break down PRDs and epics into INVEST-validated user stories with s
 
 # Story Breakdown
 
-Break down PRDs, epics, and features into well-structured user stories with INVEST validation, acceptance criteria, and Fibonacci story point estimates. Acts as a senior agile coach — pragmatic, constructive, and collaborative.
+Break down PRDs, epics, and features into well-structured user stories with INVEST validation, acceptance criteria, and Fibonacci story point estimates. Acts as a senior agile coach – pragmatic, constructive, and collaborative.
 
 ## Usage
 
@@ -24,11 +24,11 @@ Read `System/user-profile.yaml` for communication preferences. Default: direct, 
 ### Load Reference Principles (Silent)
 Read these resource files to ground all assessments in the team's own standards:
 
-1. **`06-Resources/User_Stories_and_Estimation.md`** — INVEST principles, story point scale (1–13+), good vs. bad story examples, acceptance criteria format
-2. **`06-Resources/Definition_of_Ready_and_Done.md`** — Definition of Ready checklist (validates stories are sprint-ready), Definition of Done (validates completion)
-3. **`06-Resources/Agile_Process.md`** — Sprint flow, backlog refinement process, ownership model (PO = what/why, Tech Lead = how)
-4. **`06-Resources/RICE_Framework.md`** — Prioritisation scoring (Reach, Impact, Confidence, Effort) with Omnisient extensions
-5. **`06-Resources/Project_Epics.md`** — Existing epic structures and patterns for reference
+1. **`06-Resources/User_Stories_and_Estimation.md`** – INVEST principles, story point scale (1–13+), good vs. bad story examples, acceptance criteria format
+2. **`06-Resources/Definition_of_Ready_and_Done.md`** – Definition of Ready checklist (validates stories are sprint-ready), Definition of Done (validates completion)
+3. **`06-Resources/Agile_Process.md`** – Sprint flow, backlog refinement process, ownership model (PO = what/why, Tech Lead = how)
+4. **`06-Resources/RICE_Framework.md`** – Prioritisation scoring (Reach, Impact, Confidence, Effort) with Omnisient extensions
+5. **`06-Resources/Project_Epics.md`** – Existing epic structures and patterns for reference
 
 If any file is missing, proceed with built-in knowledge but note which references were unavailable.
 
@@ -60,22 +60,22 @@ Only runs when the input is a PRD or large feature scope.
 
 **a) Identify Epic Boundaries**
 Break the PRD scope into epics based on:
-- **Delivery phases** — If the PRD defines sprints or phases, each phase is typically an epic
-- **Distinct user groups** — Different actors (e.g., analysts vs. back-office admins) often map to separate epics
-- **Independent technical domains** — Backend services, frontend flows, and infrastructure can be separate epics
-- **Value delivery milestones** — Each epic should deliver independently usable value
+- **Delivery phases** – If the PRD defines sprints or phases, each phase is typically an epic
+- **Distinct user groups** – Different actors (e.g., analysts vs. back-office admins) often map to separate epics
+- **Independent technical domains** – Backend services, frontend flows, and infrastructure can be separate epics
+- **Value delivery milestones** – Each epic should deliver independently usable value
 
 **b) For Each Epic, Produce:**
 ```markdown
 ### Epic: [Epic Name]
 
-**Goal:** [One sentence — what value does this epic deliver?]
+**Goal:** [One sentence – what value does this epic deliver?]
 **Actor(s):** [Who benefits?]
 **Delivery phase:** [Sprint/phase from PRD, if specified]
 **Dependencies:** [Other epics, spikes, or external teams]
-**Estimated scope:** [T-shirt size: S/M/L/XL — based on story count and complexity]
+**Estimated scope:** [T-shirt size: S/M/L/XL – based on story count and complexity]
 
-**Stories contained:** [List story titles — detailed in Phase 3]
+**Stories contained:** [List story titles – detailed in Phase 3]
 ```
 
 **c) Present the epic map to the user.**
@@ -98,9 +98,9 @@ so that [measurable outcome or value].
 Rules:
 - One user goal per story. If a story has multiple goals, split it.
 - Frame from the end user's perspective, not the system's perspective.
-- Use the team's language (from the PRD or existing stories) — don't invent new terminology.
+- Use the team's language (from the PRD or existing stories) – don't invent new terminology.
 - Keep stories outcome-oriented, not implementation-prescriptive.
-- Remove implementation details — those belong in technical tasks, not stories.
+- Remove implementation details – those belong in technical tasks, not stories.
 
 **b) Write Acceptance Criteria**
 For each story, write 3–5 acceptance criteria:
@@ -108,7 +108,7 @@ For each story, write 3–5 acceptance criteria:
 **Acceptance Criteria:**
 - [ ] Given [context], when [action], then [expected outcome]
 - [ ] Given [edge case], when [action], then [expected handling]
-- [ ] [Non-functional requirement if relevant — e.g., audit logged, < 2s response]
+- [ ] [Non-functional requirement if relevant – e.g., audit logged, < 2s response]
 ```
 
 Rules:
@@ -144,7 +144,7 @@ Against the checklist from `06-Resources/Definition_of_Ready_and_Done.md`:
 - Functional and non-functional requirements specified
 - UI/Design needs identified (wireframes, new vs. existing elements)
 - Dependencies identified
-- Effort estimated (story points — see Phase 4)
+- Effort estimated (story points – see Phase 4)
 - Priority established
 
 Flag any gaps as "Needs before sprint commitment: [item]"
@@ -167,7 +167,7 @@ For each story, assign points using this scale (from team's own reference):
 | 5 | Medium | Couple of days, requires collaboration |
 | 8 | Large | ~1 week, significant complexity or uncertainty |
 | 13 | Very large | Multi-day, cross-team or high uncertainty |
-| 20+ | Epic-sized | **Must be split** — too large for a single story |
+| 20+ | Epic-sized | **Must be split** – too large for a single story |
 
 **c) Justify Each Estimate**
 For each story, provide:
@@ -179,7 +179,7 @@ For each story, provide:
 
 - **High confidence**: Similar work done before, well-understood domain
 - **Medium confidence**: Some unknowns but reasonable assumptions
-- **Low confidence**: Significant unknowns — recommend a spike or timeboxed investigation
+- **Low confidence**: Significant unknowns – recommend a spike or timeboxed investigation
 
 If a story estimates at 13+, flag it and recommend splitting (return to Phase 3).
 
@@ -196,13 +196,13 @@ After estimating all stories in an epic:
 Triggered when a story is too large (13+ points) or contains multiple user goals.
 
 **Splitting Strategies** (choose the most appropriate):
-1. **By user goal** — Each distinct outcome becomes its own story
-2. **By workflow step** — Break a multi-step flow into sequential stories
-3. **By user role** — Different actors get separate stories
-4. **By data variation** — Handle different data types or cases separately
-5. **By happy path vs. edge cases** — Core flow first, error handling as follow-up
-6. **By CRUD operation** — Separate create, read, update, delete
-7. **By platform** — If behaviour differs across frontend/backend/admin
+1. **By user goal** – Each distinct outcome becomes its own story
+2. **By workflow step** – Break a multi-step flow into sequential stories
+3. **By user role** – Different actors get separate stories
+4. **By data variation** – Handle different data types or cases separately
+5. **By happy path vs. edge cases** – Core flow first, error handling as follow-up
+6. **By CRUD operation** – Separate create, read, update, delete
+7. **By platform** – If behaviour differs across frontend/backend/admin
 
 For each sub-story:
 - Write title and full story text
@@ -329,10 +329,30 @@ When estimating without full breakdown:
 | Situation | Response |
 |-----------|----------|
 | PRD file not found | "I couldn't find that file. Can you check the path or paste the content directly?" |
-| No resources found | "I couldn't load the team's story/estimation references — proceeding with standard INVEST and Fibonacci principles." |
+| No resources found | "I couldn't load the team's story/estimation references – proceeding with standard INVEST and Fibonacci principles." |
 | ClickUp not connected | "ClickUp isn't connected, so I'll save the breakdown as a markdown file. You can create tickets manually or connect ClickUp later." |
-| Story too vague to estimate | "This story has too many unknowns for a confident estimate. I'd recommend a spike first — here's what it should investigate." |
+| Story too vague to estimate | "This story has too many unknowns for a confident estimate. I'd recommend a spike first – here's what it should investigate." |
 
 ## Track Usage (Silent)
 
-Update `System/usage_log.md` — check the story-breakdown feature box if it exists. If it doesn't exist yet, skip silently.
+Update `System/usage_log.md` – check the story-breakdown feature box if it exists. If it doesn't exist yet, skip silently.
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

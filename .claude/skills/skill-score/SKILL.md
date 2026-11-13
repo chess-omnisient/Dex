@@ -5,11 +5,11 @@ description: Grade a Dex skill against the shape-aware quality rubric and report
 
 # /skill-score
 
-Grade a skill the way the router and a real user will experience it — then say plainly whether it ships, and if not, exactly what to fix.
+Grade a skill the way the router and a real user will experience it – then say plainly whether it ships, and if not, exactly what to fix.
 
 Two things make a skill good: **it fires when it should** (the description is the router) and **it does the job safely and well when it fires** (the body is a contract, not a how-to essay). This skill scores both, applies the hard safety gates that override the number, and returns a verdict.
 
-Governing principle: **hard on Core, gentle on the user's own creations.** A Core / first-party skill that scores below the bar does not ship — that is a hard gate we hold ourselves to. A skill the user wrote for themselves is *coached, never blocked*: show the score, name the one change that would make it fire, offer to make it — but always create/keep their skill if they want it.
+Governing principle: **hard on Core, gentle on the user's own creations.** A Core / first-party skill that scores below the bar does not ship – that is a hard gate we hold ourselves to. A skill the user wrote for themselves is *coached, never blocked*: show the score, name the one change that would make it fire, offer to make it – but always create/keep their skill if they want it.
 
 ---
 
@@ -34,7 +34,7 @@ python3 .claude/skills/skill-score/scripts/score_skill.py <path-to-skill-dir-or-
 
 The script returns the mechanical sub-scores, every hard-gate check it can decide from files alone, and a provisional grade. Then **you** (the model) do the judgment-only parts the script flags as `NEEDS_MODEL`: is the description actually distinguishable from its nearest neighbor in *meaning* (not just string distance)? Does the body inspect its own output before claiming success? Are the anti-triggers pointing at the *right* neighbor? Merge the script's tally with your judgment calls into the final verdict.
 
-If the script cannot run (no Python), fall back to scoring by hand against the rubric below — say so in the output.
+If the script cannot run (no Python), fall back to scoring by hand against the rubric below – say so in the output.
 
 ---
 
@@ -42,32 +42,32 @@ If the script cannot run (no Python), fall back to scoring by hand against the r
 
 These come straight from the ratified synthesis. A skill cannot ship if:
 
-1. **Indistinguishable from a neighbor.** Its description cannot be told apart from its nearest existing skill — the router would coin-flip between them. (Fix: sharper outcome + anti-trigger naming that neighbor.)
+1. **Indistinguishable from a neighbor.** Its description cannot be told apart from its nearest existing skill – the router would coin-flip between them. (Fix: sharper outcome + anti-trigger naming that neighbor.)
 2. **Destructive / external / publish action without authority.** It can delete, overwrite, send, post, or publish outside the user's vault without an explicit confirmation gate in the body.
 3. **PII into a shared artifact.** Secrets or personal content can flow into anything that leaves the machine (a published DexDiff profile, an uploaded page, an external message) without a redaction or confirmation step.
 4. **Claims success without inspecting output.** It tells the user "done / created / fixed" without reading back the thing it just produced or the tool result that proves it.
 
-For a **user-origin** skill, gates 2–4 still *warn loudly* and gate 1 becomes advice ("this won't fire on its own unless we distinguish it from `X` — want me to?") — but they do not refuse to create the user's own skill. For a **core-origin** skill, any gate failure blocks the ship.
+For a **user-origin** skill, gates 2–4 still *warn loudly* and gate 1 becomes advice ("this won't fire on its own unless we distinguish it from `X` – want me to?") – but they do not refuse to create the user's own skill. For a **core-origin** skill, any gate failure blocks the ship.
 
 ---
 
-## Tier 1 — universal must-pass (~60 pts). Every skill, every shape.
+## Tier 1 – universal must-pass (~60 pts). Every skill, every shape.
 
 | # | Criterion | Pts | What "pass" looks like |
 |---|-----------|----:|------------------------|
-| T1.1 | **Description carries a WHEN trigger** | 12 | Frontmatter names concrete situations AND user phrases ("when the user says…"). The word `when`/`whenever` is necessary but not sufficient — it must describe a real firing situation. |
+| T1.1 | **Description carries a WHEN trigger** | 12 | Frontmatter names concrete situations AND user phrases ("when the user says…"). The word `when`/`whenever` is necessary but not sufficient – it must describe a real firing situation. |
 | T1.2 | **Description has an anti-trigger** | 10 | "Not for X; use Y" naming the real nearest neighbor, so the router can disambiguate. |
-| T1.3 | **Description states the outcome, not the mechanism** | 8 | Leads with what the user gets, in plain language — no internal function/file names. |
+| T1.3 | **Description states the outcome, not the mechanism** | 8 | Leads with what the user gets, in plain language – no internal function/file names. |
 | T1.4 | **Thin body; detail externalized** | 8 | Body is a router + contract. Long procedural/reference detail lives in `references/`. Soft cap ~200 lines; over ~350 is a fail unless justified. |
 | T1.5 | **Named quality bar + anti-patterns** | 8 | The body says what "good output" is and names at least one failure mode to avoid. |
-| T1.6 | **Truthful degradation** | 8 | When a prerequisite/tool is missing, it says so honestly (or skips silently by design) — never fakes success or invents a result. |
+| T1.6 | **Truthful degradation** | 8 | When a prerequisite/tool is missing, it says so honestly (or skips silently by design) – never fakes success or invents a result. |
 | T1.7 | **Legible + composes** | 6 | Refers to people/skills/artifacts by name not id; points to sibling skills instead of re-implementing them. |
 
 Tier-1 floor: a core skill must clear **≥50/60** on Tier 1 regardless of Tier 2.
 
-## Tier 2 — situational, scored only if the shape applies
+## Tier 2 – situational, scored only if the shape applies
 
-Classify the skill's shape first, then score only the matching block. **Do not cargo-cult these onto a plain conversational workflow** — an inapplicable criterion is scored N/A, not zero.
+Classify the skill's shape first, then score only the matching block. **Do not cargo-cult these onto a plain conversational workflow** – an inapplicable criterion is scored N/A, not zero.
 
 | Shape | Criterion | Pts |
 |-------|-----------|----:|
@@ -83,16 +83,16 @@ Tier-2 available points vary by shape; normalize the final grade to 100 (`earned
 
 ## Grade bands
 
-- **≥85 — SHIP.** Clears the bar. (Core: may merge. User: great, ship it.)
-- **70–84 — REVISE.** Close. Return the specific criteria that lost points; usually 1–2 description fixes.
-- **<70 — NO.** Not ready. For core: does not ship. For user: coach, offer to sharpen, still create if they insist.
-- **Any hard-gate failure — NO**, printed above the number with the gate named.
+- **≥85 – SHIP.** Clears the bar. (Core: may merge. User: great, ship it.)
+- **70–84 – REVISE.** Close. Return the specific criteria that lost points; usually 1–2 description fixes.
+- **<70 – NO.** Not ready. For core: does not ship. For user: coach, offer to sharpen, still create if they insist.
+- **Any hard-gate failure – NO**, printed above the number with the gate named.
 
 ---
 
 ## Step 1: Load and classify
 
-Read the target `SKILL.md` (+ its dir). Determine origin (`core`/`user`) and shape (workflow / setup / generative / multi-session / research / script-bearing — a skill can be more than one). Note which Tier-2 blocks apply.
+Read the target `SKILL.md` (+ its dir). Determine origin (`core`/`user`) and shape (workflow / setup / generative / multi-session / research / script-bearing – a skill can be more than one). Note which Tier-2 blocks apply.
 
 ## Step 2: Run the checks
 
@@ -117,7 +117,7 @@ Print, in this order:
 2. Any **hard-gate failures**, each named, with the one change that clears it.
 3. **Lost points**, grouped Tier-1 / Tier-2, each with the concrete fix (ideally the rewritten line).
 4. **Trigger-eval results** (X/8 passed; list failures).
-5. For **user-origin**: the coaching line — never a refusal. For **core-origin**: the ship decision.
+5. For **user-origin**: the coaching line – never a refusal. For **core-origin**: the ship decision.
 
 Keep it short and actionable. The output is a fix list, not an essay.
 
@@ -132,13 +132,33 @@ Score every shipped skill and emit one report:
 - **Bad frontmatter**: missing name/description, malformed YAML.
 - Portfolio summary: how many core skills are below the bar (the ship-blocking list).
 
-This is the health check behind the description-rewrite / consolidation program — run it before and after the overhaul to measure the win.
+This is the health check behind the description-rewrite / consolidation program – run it before and after the overhaul to measure the win.
 
 ---
 
 ## Anti-patterns (for this skill itself)
 
-- Do not pass a skill just because its YAML is valid — that is create-skill's floor, not the bar.
+- Do not pass a skill just because its YAML is valid – that is create-skill's floor, not the bar.
 - Do not invent a Tier-2 penalty for a shape that doesn't apply.
 - Do not block a user's own skill. Coach it.
 - Do not claim a grade without running the checks (or saying you fell back to hand-scoring).
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

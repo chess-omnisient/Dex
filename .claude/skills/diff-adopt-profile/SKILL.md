@@ -43,8 +43,8 @@ Critical: the profile-adoption API lives on the DexDiff Convex deployment, `gall
 Expected contract:
 - `contractVersion: "2026-04-10"`
 - `profile`
-- `workflows` — ordered list, each with `diffId`, `name`, `description`, `methodology`, `tags`, `roles`, `integrations`
-- `loveLetter` — optional
+- `workflows` – ordered list, each with `diffId`, `name`, `description`, `methodology`, `tags`, `roles`, `integrations`
+- `loveLetter` – optional
 
 Do **not** use the normal public profile page payload for this command. The whole point is to pull the dedicated runtime bundle.
 
@@ -81,7 +81,7 @@ If `python3` is not available on the machine, fall back to fetching `https://gal
 Lead with what makes the profile useful:
 
 ```text
-[displayName] — [role], [company]
+[displayName] – [role], [company]
 
 This profile contains [N] published workflows:
   1. [workflow name]
@@ -184,6 +184,6 @@ deterministic halves instead of `scripts/adopt_profile.py`:
   writes atomically, never overwrites, and records the adoption server-side
   on completion.
 
-The conversational halves — preview against the user's real vault, consent,
-adaptation, education — stay with this skill, unchanged. If neither tool is
+The conversational halves – preview against the user's real vault, consent,
+adaptation, education – stay with this skill, unchanged. If neither tool is
 available (plain terminal), use the bundled script exactly as documented above.

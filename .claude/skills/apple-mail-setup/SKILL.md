@@ -3,9 +3,9 @@ name: apple-mail-setup
 description: "Set up and verify Apple Mail search on macOS, including the search index that silently returns nothing when it was never built. Use when the user says 'connect Apple Mail', 'set up mail search', 'Dex can't find my emails', 'mail search returns nothing'. Not for Gmail or Google Workspace; use `google-workspace-setup`."
 ---
 
-# Apple Mail Setup — Make Mail Search Actually Work
+# Apple Mail Setup – Make Mail Search Actually Work
 
-**Purpose:** Connect a community Apple Mail MCP server and — critically — build and verify its
+**Purpose:** Connect a community Apple Mail MCP server and – critically – build and verify its
 search index, so mail search reports honestly instead of failing silently.
 
 **When to run:**
@@ -23,8 +23,8 @@ announces failure:
 
 | Path | Needs | What happens when it's missing |
 |---|---|---|
-| List / read messages | Automation permission | Prompts you — you notice |
-| **Search** | A pre-built local index (default `~/.apple-mail-mcp/index.db`), which requires **Full Disk Access** to build *and* to keep current | **Looks empty — or worse, returns subject/sender hits labelled as body matches.** |
+| List / read messages | Automation permission | Prompts you – you notice |
+| **Search** | A pre-built local index (default `~/.apple-mail-mcp/index.db`), which requires **Full Disk Access** to build *and* to keep current | **Looks empty – or worse, returns subject/sender hits labelled as body matches.** |
 
 Because list and read keep working, the integration *looks* healthy. On older server
 versions, search returned nothing. On the current supported release (0.4.3), a missing
@@ -69,12 +69,12 @@ Dex requires an explicit scope (a hook enforces this). Register it for the user:
 claude mcp add --scope user apple-mail -- apple-mail-mcp serve
 ```
 
-### 4. Grant Full Disk Access to two apps — the terminal *and* the app that launches Mail search
+### 4. Grant Full Disk Access to two apps – the terminal *and* the app that launches Mail search
 
 This is the step people skip, and skipping it is what produces the silent (or worse,
 plausible-looking) failure. Building the index reads `~/Library/Mail` directly, which
 macOS protects. Keeping the index current does the same read from whatever process
-launches the Mail server — that is Dex, Claude, or Cursor, not the terminal that ran
+launches the Mail server – that is Dex, Claude, or Cursor, not the terminal that ran
 `index`.
 
 Those are two different grants. The one you would naturally test (Terminal) is not the
@@ -94,12 +94,12 @@ Walk the user through it for each app:
 3. Click "Full Disk Access"
 4. Click "+" and add the app
 5. Toggle it ON
-6. Quit and reopen that app — the permission only applies to a fresh launch
+6. Quit and reopen that app – the permission only applies to a fresh launch
 ```
 
 Explain why in one line: "macOS treats your mail files as private. The indexer needs
 permission to build the search copy, and the app that runs Mail search needs the same
-permission to keep that copy current — without it, refresh can report success after
+permission to keep that copy current – without it, refresh can report success after
 reading nothing."
 
 ### 5. Build the index
@@ -120,7 +120,7 @@ build, leave Full Disk Access on for the app that launches the Mail server. Back
 sync reads `~/Library/Mail` the same way the indexer does; if that grant is missing,
 every refresh can return zero changes and still write a fresh "last synced" time.
 
-### 6. Verify — do not skip this
+### 6. Verify – do not skip this
 
 ```
 apple-mail-mcp status
@@ -130,13 +130,13 @@ apple-mail-mcp status
   not quitting and reopening Terminal after toggling it. Go back to step 4, then step 5.
 - **A non-zero email count and a recent last-sync time** → continue to the Doctor check.
 
-Then confirm through Dex itself: `/dex-doctor` — check `mail.apple-search` reports `OK`.
+Then confirm through Dex itself: `/dex-doctor` – check `mail.apple-search` reports `OK`.
 Doctor also verifies that the database and any `-wal` / `-shm` sidecars are exactly `0600`
 (readable and writable only by this Mac account).
 
 ### 7. After success
 
-Confirm: "✅ Mail search is working — indexed and fresh."
+Confirm: "✅ Mail search is working – indexed and fresh."
 
 Then tell them the two maintenance facts that matter:
 
@@ -145,7 +145,7 @@ Then tell them the two maintenance facts that matter:
    fresh timestamp, and leave the copy frozen for months. Doctor now checks that this
    process can actually read `~/Library/Mail`, not only that the index file looks fresh.
 2. **The terminal grant can be removed after the build.** The Dex / Claude / Cursor
-   grant cannot — that is the process that keeps the copy current.
+   grant cannot – that is the process that keeps the copy current.
 
 ---
 
@@ -155,9 +155,9 @@ Then tell them the two maintenance facts that matter:
 
 | Verdict | Meaning |
 |---|---|
-| `OFF` | No Apple Mail server registered — opt-in, not a problem |
+| `OFF` | No Apple Mail server registered – opt-in, not a problem |
 | `OK` | The configured SQLite index has real schema and data, a successful sync within its configured freshness limit, private file permissions, *and* this process can read `~/Library/Mail` |
-| `BROKEN` | Command missing; config invalid; index missing, empty, unreadable, corrupt, incomplete, stale, readable by other local accounts, or the serving process cannot read the Mail store — each with the exact fix and the Full Disk Access prerequisite |
+| `BROKEN` | Command missing; config invalid; index missing, empty, unreadable, corrupt, incomplete, stale, readable by other local accounts, or the serving process cannot read the Mail store – each with the exact fix and the Full Disk Access prerequisite |
 | `UNKNOWN` | A server is registered but this isn't macOS |
 
 ---
@@ -178,10 +178,9 @@ Quit Terminal completely (Command+Q, not just closing the window) and reopen it.
 the permission at launch.
 
 **Search worked before and stopped:**
-Run `apple-mail-mcp status`, then `/dex-doctor`. A recent last-sync time is not enough —
-if Doctor says the serving process cannot read `~/Library/Mail`, grant Full Disk Access
+Run `apple-mail-mcp status`, then `/dex-doctor`. A recent last-sync time is not enough – if Doctor says the serving process cannot read `~/Library/Mail`, grant Full Disk Access
 to Dex / Claude / Cursor (not only Terminal), quit and reopen that app, then rebuild.
-If Doctor asks you to refresh or rebuild the index, quit every Dex, Claude, or Cursor session that is using Mail search first — a live Mail server holds the search-index lock for its whole life, so the refresh command fails while those sessions stay open.
+If Doctor asks you to refresh or rebuild the index, quit every Dex, Claude, or Cursor session that is using Mail search first – a live Mail server holds the search-index lock for its whole life, so the refresh command fails while those sessions stay open.
 
 **Search returns subject-looking hits labelled as body matches:**
 On 0.4.3, body search with no usable index falls through to a live Mail query of
@@ -189,7 +188,7 @@ subject and sender. Treat that as broken, not as evidence. Run `/dex-doctor`.
 
 **The model keeps retrying searches with different keywords:**
 That's the server's empty-result hint ("try fewer keywords") being misread as a search miss
-rather than a missing index. Run `apple-mail-mcp status` to check the real cause — and if it
+rather than a missing index. Run `apple-mail-mcp status` to check the real cause – and if it
 says no index, that hint was the bug, not your query.
 
 ---
@@ -202,7 +201,7 @@ says no index, that hint was the bug, not your query.
 - **What it contains:** message subjects, senders, bodies, local `.emlx` paths, attachment
   metadata, and sync records; the database plus any `-wal` / `-shm` sidecars must be `0600`
 - **What leaves the Mac:** the index file stays local. Doctor reads only schema, counts,
-  timestamps, integrity, and file permissions—not message text. Mail search results are returned
+  timestamps, integrity, and file permissions-not message text. Mail search results are returned
   to the configured AI client and may be sent to that client's model provider under its normal
   privacy settings; setup must never claim that no mail content leaves the Mac.
 - **Community server:** this is not a first-party Dex integration; behaviour depends on the

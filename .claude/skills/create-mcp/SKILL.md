@@ -1,6 +1,6 @@
 ---
 name: create-mcp
-description: "Build a brand-new MCP integration from scratch with a guided wizard. Use when the user wants Dex to talk to a tool that has no existing server — 'build an integration for X', 'Dex can't connect to Y yet'. Not for installing an MCP that already exists; use `integrate-mcp`. Not for a prompt-only workflow with no external tool; use `create-skill`."
+description: "Build a brand-new MCP integration from scratch with a guided wizard. Use when the user wants Dex to talk to a tool that has no existing server – 'build an integration for X', 'Dex can't connect to Y yet'. Not for installing an MCP that already exists; use `integrate-mcp`. Not for a prompt-only workflow with no external tool; use `create-skill`."
 ---
 
 ## What This Command Does
@@ -136,7 +136,7 @@ MCP (Model Context Protocol) lets Dex connect to external tools and services. In
 
 Ready to get started? **What would you like to connect Dex to?**
 
-(Just describe it in plain English — e.g., "my Google Calendar", "Notion database", "company CRM")
+(Just describe it in plain English – e.g., "my Google Calendar", "Notion database", "company CRM")
 ```
 
 ### If service hint provided:
@@ -417,8 +417,8 @@ Make executable: `chmod +x run_[service_name].sh`
 **Server Created!** ✅
 
 Files generated:
-- `core/mcp/[service_name]_server.py` — The MCP server
-- `core/mcp/requirements.txt` — Updated with dependencies
+- `core/mcp/[service_name]_server.py` – The MCP server
+- `core/mcp/requirements.txt` – Updated with dependencies
 
 **Before we integrate, you'll need to:**
 
@@ -735,6 +735,6 @@ Update `System/usage_log.md` to mark MCP creation as used.
 **Analytics (Silent):**
 
 Call `track_event` with event_name `mcp_created` and properties:
-- (no properties — do NOT include service names)
+- (no properties – do NOT include service names)
 
 This only fires if the user has opted into analytics. No action needed if it returns "analytics_disabled".

@@ -1,13 +1,13 @@
 ---
 name: html-to-pdf-custom
-description: Convert one or more HTML files to pixel-perfect PDFs that are an exact visual copy of how the file renders in a normal browser window — not a stretched or shrunk reinterpretation. Screenshots the natural on-screen render via Puppeteer rather than relying on the file's own @media print rules.
+description: Convert one or more HTML files to pixel-perfect PDFs that are an exact visual copy of how the file renders in a normal browser window – not a stretched or shrunk reinterpretation. Screenshots the natural on-screen render via Puppeteer rather than relying on the file's own @media print rules.
 ---
 
 # HTML to PDF
 
-Convert one or more HTML files to pixel-perfect PDFs that are an **exact visual copy** of how the file renders in a normal browser window — not a stretched or shrunk reinterpretation.
+Convert one or more HTML files to pixel-perfect PDFs that are an **exact visual copy** of how the file renders in a normal browser window – not a stretched or shrunk reinterpretation.
 
-**Do not rely on the file's own `@media print` stylesheet.** Many decks (e.g. slide-style HTML using `.slide { aspect-ratio: 16/9 }` inside a `max-width` wrapper) define a print block that inflates each slide to a fixed pixel size (e.g. 1920x1080). This looks correct structurally, but if the file's fonts use `clamp(min, Nvw, max)`, the vw-based sizing already maxes out at normal desktop widths — so inflating the container in print mode without the text scaling with it makes every slide look disproportionately shrunk. Screenshotting the natural on-screen render and upscaling resolution avoids this entirely and is the only approach that reliably matches what the user sees in-browser.
+**Do not rely on the file's own `@media print` stylesheet.** Many decks (e.g. slide-style HTML using `.slide { aspect-ratio: 16/9 }` inside a `max-width` wrapper) define a print block that inflates each slide to a fixed pixel size (e.g. 1920x1080). This looks correct structurally, but if the file's fonts use `clamp(min, Nvw, max)`, the vw-based sizing already maxes out at normal desktop widths – so inflating the container in print mode without the text scaling with it makes every slide look disproportionately shrunk. Screenshotting the natural on-screen render and upscaling resolution avoids this entirely and is the only approach that reliably matches what the user sees in-browser.
 
 ## Usage
 
@@ -15,14 +15,14 @@ Convert one or more HTML files to pixel-perfect PDFs that are an **exact visual 
 /html-to-pdf-custom [--input <path>] [--output <dir>]
 ```
 
-- `--input <path>` — path to an HTML file, or a glob pattern (e.g. `*.html`). If omitted, use the most recently modified `.html` file in the current directory.
-- `--output <dir>` — directory to write PDFs into. If omitted, write each PDF alongside its source HTML file with the same base name and a `.pdf` extension.
+- `--input <path>` – path to an HTML file, or a glob pattern (e.g. `*.html`). If omitted, use the most recently modified `.html` file in the current directory.
+- `--output <dir>` – directory to write PDFs into. If omitted, write each PDF alongside its source HTML file with the same base name and a `.pdf` extension.
 
 ---
 
 ## Handling instructions
 
-### Step 1 — Resolve input file(s)
+### Step 1 – Resolve input file(s)
 
 If `--input` was provided, expand globs and collect all matching `.html` files.
 
@@ -32,15 +32,15 @@ Confirm the resolved file list to the user before proceeding.
 
 ---
 
-### Step 2 — Identify the repeating page/slide container
+### Step 2 – Identify the repeating page/slide container
 
 Read the file's inline `<style>` block(s) and identify the element that represents one page/slide, in priority order:
 1. `.slide`
 2. `.page`
 3. `section`
-4. `body` (single-page documents — treat the whole page as one "slide")
+4. `body` (single-page documents – treat the whole page as one "slide")
 
-Note its natural on-screen width. If it sits inside a wrapper with `max-width` (e.g. `.deck-wrap { max-width: 1160px }`), that max-width — not any `@media print` override — is the width to render at. This is the size the user actually sees in a browser tab.
+Note its natural on-screen width. If it sits inside a wrapper with `max-width` (e.g. `.deck-wrap { max-width: 1160px }`), that max-width – not any `@media print` override – is the width to render at. This is the size the user actually sees in a browser tab.
 
 Determine the aspect ratio from the container's CSS (`aspect-ratio`, or `width`/`height` under normal screen rules, ignoring `@media print`). Use this to size the final PDF pages (e.g. 16:9 → 1920×1080, A4-ish content → scale proportionally).
 
@@ -48,7 +48,7 @@ Report the detected container selector, natural width, and aspect ratio to the u
 
 ---
 
-### Step 3 — Ensure Puppeteer is available
+### Step 3 – Ensure Puppeteer is available
 
 Check whether Puppeteer is installed by running:
 
@@ -66,14 +66,14 @@ Run this in a temporary working directory (e.g. `/tmp/html-to-pdf-tmp`) rather t
 
 ---
 
-### Step 4 — Screenshot each page/slide at its natural size
+### Step 4 – Screenshot each page/slide at its natural size
 
 Write and execute a Node.js script that:
 
 1. Launches Puppeteer.
 2. Sets the viewport to the container's natural on-screen width (Step 2), a generous height, and `deviceScaleFactor: 3` for crisp, high-resolution output.
 3. Opens the HTML file via a `file://` URL (absolute path, spaces encoded as `%20`), waiting on `networkidle0`.
-4. Calls `page.emulateMediaType('screen')` explicitly — this guarantees the file's `@media print` rules never apply, even if Puppeteer would otherwise default to print media for `page.pdf()`.
+4. Calls `page.emulateMediaType('screen')` explicitly – this guarantees the file's `@media print` rules never apply, even if Puppeteer would otherwise default to print media for `page.pdf()`.
 5. Selects all matching container elements (`page.$$(selector)`) and calls `elementHandle.screenshot({ path })` on each in turn, saving one PNG per page/slide.
 
 ```js
@@ -100,7 +100,7 @@ const path = require('path');
 
 ---
 
-### Step 5 — Assemble the screenshots into a PDF
+### Step 5 – Assemble the screenshots into a PDF
 
 In the same script (or a second pass), build a small wrapper HTML with one `<img>` per page, each filling the page edge-to-edge at the aspect ratio detected in Step 2, then render that wrapper to PDF with Puppeteer:
 
@@ -133,13 +133,13 @@ Delete the intermediate screenshot PNGs and wrapper HTML from the temp directory
 
 ---
 
-### Step 6 — Verify before reporting done
+### Step 6 – Verify before reporting done
 
-Read back at least one generated screenshot (ideally the first slide and one text-dense slide) with the Read tool and visually confirm text is full-size and matches the source file's on-screen appearance — not shrunk, not cropped, not overflowing. Only report success after this check passes.
+Read back at least one generated screenshot (ideally the first slide and one text-dense slide) with the Read tool and visually confirm text is full-size and matches the source file's on-screen appearance – not shrunk, not cropped, not overflowing. Only report success after this check passes.
 
 ---
 
-### Step 7 — Report results
+### Step 7 – Report results
 
 For each file processed, report:
 - Input file path
@@ -160,4 +160,24 @@ If any file fails, report the error and continue processing remaining files.
 | Puppeteer install fails | Report the npm error and suggest installing Node.js if it is not present |
 | Output directory does not exist | Create it before writing |
 | File:// path has spaces | Encode spaces as `%20` in the URL passed to Puppeteer |
-| Screenshots look shrunk relative to the source | Do not fall back to `page.pdf()` on the original file — re-check that viewport width matches the container's natural (non-print) width and that `emulateMediaType('screen')` was applied |
+| Screenshots look shrunk relative to the source | Do not fall back to `page.pdf()` on the original file – re-check that viewport width matches the container's natural (non-print) width and that `emulateMediaType('screen')` was applied |
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

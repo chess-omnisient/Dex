@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "built_at": "2026-10-28T10:51:27.230164",
-  "total": 33,
+  "built_at": "2026-11-10T13:22:39.202229",
+  "total": 35,
   "by_type": {
-    "internal": 30,
+    "internal": 32,
     "external": 3,
     "cpo_network": 0
   },
@@ -142,6 +142,20 @@
     },
     {
       "aliases": [],
+      "company": "Omnisient",
+      "email": null,
+      "emails": [],
+      "first_name": "jill-marie",
+      "last_interaction": null,
+      "name": "Jill-Marie",
+      "path": "05-Areas/People/Internal/Jill-Marie.md",
+      "role": "Legal / contracting",
+      "status": "populated",
+      "tags": [],
+      "type": "internal"
+    },
+    {
+      "aliases": [],
       "company": "Internal",
       "email": null,
       "emails": [],
@@ -179,6 +193,20 @@
       "path": "05-Areas/People/Internal/Marinus.md",
       "role": null,
       "status": "stub",
+      "tags": [],
+      "type": "internal"
+    },
+    {
+      "aliases": [],
+      "company": "Omnisient",
+      "email": null,
+      "emails": [],
+      "first_name": "marsha",
+      "last_interaction": null,
+      "name": "Marsha",
+      "path": "05-Areas/People/Internal/Marsha.md",
+      "role": "Engineering",
+      "status": "populated",
       "tags": [],
       "type": "internal"
     },

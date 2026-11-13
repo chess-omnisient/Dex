@@ -31,14 +31,14 @@ Each creates a methodology document that others can adopt individually via `/dif
 
 ## What It Will Do (Preview)
 
-1. Scan your entire vault — all custom skills, hooks, extensions
+1. Scan your entire vault – all custom skills, hooks, extensions
 2. Build candidate workflow clusters based on shared folders, skill references, hook chains, and observed usage sequences
 3. Score each candidate for:
-   - distinctiveness — does it represent a meaningfully different job to be done?
-   - evidence density — is there enough real usage/customisation here to make it credible?
-   - transferability — would another Dex user understand why this matters and want to adopt it?
-   - novelty — does it show something differentiated rather than generic Dex usage?
-   - standalone strength — would this still feel useful if published as its own workflow?
+   - distinctiveness – does it represent a meaningfully different job to be done?
+   - evidence density – is there enough real usage/customisation here to make it credible?
+   - transferability – would another Dex user understand why this matters and want to adopt it?
+   - novelty – does it show something differentiated rather than generic Dex usage?
+   - standalone strength – would this still feel useful if published as its own workflow?
 4. Merge, split, or drop candidates using these rules:
    - merge clusters that feel repetitive, thin, or only make sense together
    - split clusters that contain two or more clearly different workflows that would each be valuable alone

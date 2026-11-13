@@ -18,8 +18,8 @@ them. Do not fork, and do not call the Agent tool.
 The only exception is a bulk re-processing pass over many existing unprocessed
 notes in `00-Inbox/Meetings/`, where the user explicitly asks for a background
 run. In that case the gathering phase may be delegated using
-`AGENT_INSTRUCTIONS.md`. Everything else — asking for the paste, confirming soft
-commitments, resolving ambiguous person matches, presenting the summary — stays
+`AGENT_INSTRUCTIONS.md`. Everything else – asking for the paste, confirming soft
+commitments, resolving ambiguous person matches, presenting the summary – stays
 in this conversation.
 
 **If any delegated run fails, times out, or returns nothing usable,** say so
@@ -44,8 +44,7 @@ note in the vault, with person and company pages updated, tasks extracted to
 **There is no automatic meeting sync.** Granola, Otter, Zoom and Teams are not
 connected. Meetings arrive one way: the user pastes the transcript (or the
 summary plus transcript) into the conversation. Never tell the user to check a
-sync, never offer `/granola-setup`, and never report "no meetings synced" —
-if there is nothing to process, ask for a paste.
+sync, never offer `/granola-setup`, and never report "no meetings synced" – if there is nothing to process, ask for a paste.
 
 ## Arguments
 
@@ -69,7 +68,7 @@ already have.
 
 Otherwise ask for it, in one short message:
 
-> "Paste the meeting transcript here — the summary and the transcript if you
+> "Paste the meeting transcript here – the summary and the transcript if you
 > have both, or just whatever you've got. I'll handle the rest."
 
 Accept whatever shape it arrives in: a full recorder export with an overview,
@@ -121,7 +120,7 @@ duration: "{Duration, if stated}"
 
 ## Key Decisions
 
-- **{The decision in bold}** — {the reasoning, constraint or caveat behind it.}
+- **{The decision in bold}** – {the reasoning, constraint or caveat behind it.}
 
 ## Discussion Notes
 
@@ -151,7 +150,7 @@ Rules for the note itself:
   structured note is the artifact. If the transcript is worth keeping, save it
   under the same date as `YYYY-MM-DD - {Title} - transcript.md`.
 - **Split "For Me" from "For Others" accurately.** Only items the user
-  themselves owns go under "For Me" — those become tasks in Step 5. Items owned
+  themselves owns go under "For Me" – those become tasks in Step 5. Items owned
   by other people stay as a record and never become the user's tasks.
 - **Personal and off-topic chat does not go in the note.** Leave, family,
   weekend plans and similar are not meeting content.
@@ -183,7 +182,7 @@ For each participant:
    the `<!-- dex:auto:recent-interactions -->` block, in exactly this format:
 
    ```
-   - [{Meeting Title}](00-Inbox/Meetings/{date} - {Title}.md) — {date}
+   - [{Meeting Title}](00-Inbox/Meetings/{date} - {Title}.md) – {date}
    ```
 
    Keep a maximum of 20 entries, drop the oldest, and update `last_interaction`
@@ -193,7 +192,7 @@ For each participant:
 6. **Capture significant context.** If the transcript reveals a role change,
    a new reporting line, a project someone now owns, or a standing
    constraint, update that person's "Key Context" section. This is the whole
-   point of processing a meeting — don't skip it because it wasn't an action
+   point of processing a meeting – don't skip it because it wasn't an action
    item.
 
 ### Step 4: Update Company Pages
@@ -213,12 +212,12 @@ Skip this for a purely internal meeting.
 **Soft commitments (always runs).** Run the Work MCP `detect_soft_commitments`
 tool over the discussion notes to catch the things the user said they'd do
 without writing them down ("we should revisit pricing", "let me think about the
-migration", "I'll take a look at that"). Also read for them yourself — the
+migration", "I'll take a look at that"). Also read for them yourself – the
 transcript is right there and a pasted conversation carries far more of these
 than a recorder summary does.
 
 **Never auto-create a task from a soft commitment.** List each one, marked
-*(soft commitment — confirm before creating)*, and let the user decide.
+*(soft commitment – confirm before creating)*, and let the user decide.
 
 **Semantic links (if QMD available).** Check the QMD `status` tool. If healthy,
 use `query` to link the meeting to related projects in `04-Projects/` and to
@@ -248,7 +247,7 @@ For each unchecked item under "## Action Items > ### For Me":
    )
    ```
 
-   `people` values must resolve to existing person page paths — prefer the ones
+   `people` values must resolve to existing person page paths – prefer the ones
    returned by Step 3. If only a bare name is available, pass that name
    unchanged and let `create_task` resolve it. Never construct or guess a path.
 
@@ -367,7 +366,7 @@ one.
 ```
 /process-meetings
 ```
-> "Paste the meeting transcript here — the summary and the transcript if you have
+> "Paste the meeting transcript here – the summary and the transcript if you have
 > both, or just whatever you've got."
 
 ```
@@ -403,3 +402,23 @@ Call `track_event` with event_name `meeting_processed` and properties:
 
 This only fires if the user has opted into analytics. No action needed if it
 returns "analytics_disabled".
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

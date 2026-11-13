@@ -132,7 +132,7 @@ Rules:
 - Bullet points: bold feature name, colon, plain description.
 - Max two sentences per bullet.
 - No jargon, no internal ticket IDs, no technical implementation detail, no links.
-- No em dashes anywhere in the draft. Use a period, colon, semicolon, or en dash (–) instead. Scan the finished draft for the — character before presenting it.
+- No em dashes anywhere in the draft. Use a period, colon, semicolon, or en dash (–) instead. Scan the finished draft for the – character before presenting it.
 
 ---
 

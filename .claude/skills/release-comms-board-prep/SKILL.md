@@ -1,6 +1,6 @@
 ---
 name: release-comms-board-prep
-description: "Get the Release Communications ClickUp board into shape. Stage 1 triages candidate dev tickets — named by the user, or found by the `release comms` tag across the sprint list and wider workspace — proposing a Release Type, then creating, linking and assigning each confirmed one on the board. Stage 2 grooms each in-scope release comms ticket: friendly name, Development Summary, Release Comms Description, and Knowledge Base Resource. Run before release-notes-writer. Use to groom, triage, tidy, or populate release comms tickets."
+description: "Get the Release Communications ClickUp board into shape. Stage 1 triages candidate dev tickets – named by the user, or found by the `release comms` tag across the sprint list and wider workspace – proposing a Release Type, then creating, linking and assigning each confirmed one on the board. Stage 2 grooms each in-scope release comms ticket: friendly name, Development Summary, Release Comms Description, and Knowledge Base Resource. Run before release-notes-writer. Use to groom, triage, tidy, or populate release comms tickets."
 effort: medium
 output: "Writes to ClickUp only after the user confirms each write: creates tickets on the Release Communications board (stage 1) and updates their name/markdown_description (stage 2). No file is saved; the triage list and the pre-write preview are the review surfaces."
 ---
@@ -13,9 +13,9 @@ https://app.clickup.com/9012824942/v/li/901218643488) into shape. It's upstream 
 close to verbatim as client copy. Not for writing the release notes article itself.
 
 - **Stage 1, triage:** runs when there are candidate dev tickets, from either source:
-  - **Named by the user** — a list of ticket links or IDs given this run. Usually the stories that
+  - **Named by the user** – a list of ticket links or IDs given this run. Usually the stories that
     shipped, but can also be a flagged subtask or any other ticket.
-  - **Discovered by tag** — dev tickets carrying the `release comms` tag, found by scanning the current
+  - **Discovered by tag** – dev tickets carrying the `release comms` tag, found by scanning the current
     sprint list *and* the wider workspace, subtasks included (Step 2a). The tag is a deliberate human
     marking, so acting on it is not guessing. The tag is the scope: a tagged ticket counts wherever it
     lives, including off the sprint list and under a parent epic.
@@ -42,7 +42,7 @@ yes, scoped as follows:
 - **Dedupe is mandatory, and carries more weight on discovered tickets.** Fetch each candidate with
   `include: ["linked_tasks"]`. If a linked task already sits on list `901218643488`, it's already
   tracked: don't create another, note it in the summary. Tag-discovered candidates were not hand-picked
-  by the user, so name every already-tracked skip in the handoff rather than dropping it silently — a
+  by the user, so name every already-tracked skip in the handoff rather than dropping it silently – a
   dedupe miss has to be visible.
 - **Closed dev tickets are in scope for discovery.** Shipped work is exactly what needs comms, so
   include closed tickets and show each candidate's status in the triage list.
@@ -78,7 +78,7 @@ yes, scoped as follows:
   drop the generic `[Month] Release [Year]` container by name. Never groom outside this scope unless
   the user names a ticket.
 - **Already groomed means skip, and match the heading loosely.** A ticket is groomed if **any** Release
-  Comms Description block holds real copy — anything other than the placeholder
+  Comms Description block holds real copy – anything other than the placeholder
   ("E.g. Context of this communication" or empty). Don't touch it; note it as skipped. Redo only a
   ticket the user names for a redo.
   - **Loose matching.** Authors write this heading freehand. Treat `Release-Comms Description:`, a
@@ -87,7 +87,7 @@ yes, scoped as follows:
     good client copy.
   - **Duplicate template blocks.** Tickets on this board often carry the template twice: real copy
     under one heading, then a second heading still holding the placeholder. One real block makes the
-    ticket groomed — the trailing placeholder never makes it ungroomed. Flag each duplicate in the
+    ticket groomed – the trailing placeholder never makes it ungroomed. Flag each duplicate in the
     handoff and offer to strip the leftover block as its own confirmed write. Leaving it risks
     `release-notes-writer` reading "E.g. Context of this communication" as client copy.
 - **No linked dev ticket means flag, not guess.** Don't write content, don't rename, and never link a
@@ -115,7 +115,7 @@ user to add it rather than filling the gap yourself.
 
 ### Step 2: Resolve Named Tickets And Window (Stage 1)
 
-Resolve each named ticket with `clickup_get_task`. If the user gave none, still go to Step 2a — tag
+Resolve each named ticket with `clickup_get_task`. If the user gave none, still go to Step 2a – tag
 discovery can supply candidates on its own; only skip ahead to Step 6 once both sources come back
 empty. Ask for the Release Window if not given, and ask once the candidate list is settled so a run
 that finds nothing never asks for it. If `clickup_resolve_assignees(["me"])` doesn't resolve cleanly,
@@ -131,7 +131,7 @@ contains today's date; derive the year from the folder, don't assume the current
 matches, or more than one does, ask which sprint to scan rather than guessing.
 
 **The tag is the scope, not the list.** Work marked `release comms` routinely sits outside the sprint
-list — on a squad's own list, on a "Shared with me" list, or as a subtask of a parent epic. Scanning
+list – on a squad's own list, on a "Shared with me" list, or as a subtask of a parent epic. Scanning
 only the sprint list silently drops it, and the miss is invisible: the run reports a clean discovery
 while shipped work goes uncommunicated. Discovery therefore runs twice, and both passes are mandatory.
 
@@ -139,13 +139,13 @@ while shipped work goes uncommunicated. Discovery therefore runs twice, and both
    `tags: ["release comms"]`, `include_closed: true`, **`subtasks: true`**.
 2. **Workspace pass.** `clickup_filter_tasks` with `tags: ["release comms"]`, `include_closed: true`,
    `subtasks: true` and **no `list_ids`**, so the whole workspace is covered. If the tool requires a
-   scope, repeat it per space — at minimum Platform Development (`90124084325`) and every space the
+   scope, repeat it per space – at minimum Platform Development (`90124084325`) and every space the
    sprint's squads work in, including shared ones. Results outside the sprint list are candidates like
    any other; their list is not a filter.
 
 Merge both passes, de-duplicating by task id, and add the results to the Step 4 triage list alongside
 any named tickets. Mark each one's source (named, sprint-list, or off-list), its status, and its list
-name where that isn't the sprint list — the user needs to see that an item came from elsewhere.
+name where that isn't the sprint list – the user needs to see that an item came from elsewhere.
 
 **Subtasks are in scope for discovery.** A tagged subtask of a parent epic is a real candidate: teams
 split delivery into child stories and tag the child that ships the user-visible change. Flag it as
@@ -157,7 +157,7 @@ that rule governs grooming scope on the board, not tag discovery.
 and how many tagged tickets each returned. A reader cannot tell a genuinely empty sprint from a scan
 that looked in one place, so state where you looked.
 
-If both passes return nothing, say so plainly and continue to Stage 2 — an empty tag result means no
+If both passes return nothing, say so plainly and continue to Stage 2 – an empty tag result means no
 dev ticket has been marked for comms, not that discovery failed.
 
 ### Step 3: Dedupe And Check For Interrupted Runs
@@ -241,7 +241,7 @@ Before any ticket is updated, check every description written this run yourself:
 - **Normalise on write.** A ticket being written gets the exact heading `### Release Comms Description`,
   whatever variant it used before, because `release-notes-writer` reads that heading literally. Remove
   any duplicate template block in the same write, keeping one `#### To do:` checklist with its boxes
-  untouched. Normalising is only ever part of a write the user already confirmed — never reformat a
+  untouched. Normalising is only ever part of a write the user already confirmed – never reformat a
   ticket the run is otherwise skipping.
 - Use `clickup_update_task` with `name` and `markdown_description`.
 - Note the old name in the handoff so the rename can be reversed.
@@ -266,3 +266,23 @@ understate a divergence. Report:
   need user review before anything downstream treats them as final.
 - Tickets written with "None" for Knowledge Base Resource. They need a KB link before
   `release-notes-writer` can give them a "Learn more" line.
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

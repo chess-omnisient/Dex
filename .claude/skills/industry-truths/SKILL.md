@@ -27,9 +27,9 @@ When everything's shifting fast, it's easy to:
 
 ## Usage
 
-- `/industry-truths` — Create or update your Industry Truths file
-- `/industry-truths review` — Review current truths and update based on new data
-- `/industry-truths validate` — Compare your truths against what actually happened
+- `/industry-truths` – Create or update your Industry Truths file
+- `/industry-truths review` – Review current truths and update based on new data
+- `/industry-truths validate` – Compare your truths against what actually happened
 
 ---
 
@@ -46,9 +46,9 @@ Start by explaining the concept:
 > In fast-moving industries, strategic decisions need grounding in what you believe to be true at different time horizons. This skill helps you define those assumptions so they travel with every strategic conversation.  
 >  
 > We'll explore three horizons:  
-> 1. **Today** — What you believe is true right now  
-> 2. **6 months** — Emerging certainties  
-> 3. **12 months** — Strategic bets  
+> 1. **Today** – What you believe is true right now  
+> 2. **6 months** – Emerging certainties  
+> 3. **12 months** – Strategic bets  
 >  
 > Plus: who you track for signals (your "inferred truths" sources).  
 >  
@@ -62,7 +62,7 @@ Start by explaining the concept:
 
 ### Section 2: Today's Truths
 
-**Prompt:** Let's start with what you believe is true **today**. Not conventional wisdom—your genuine beliefs based on what you're seeing.
+**Prompt:** Let's start with what you believe is true **today**. Not conventional wisdom-your genuine beliefs based on what you're seeing.
 
 **Guiding questions (ask 2-3, don't interrogate):**
 - What's changing faster than most people realize?
@@ -74,12 +74,12 @@ Start by explaining the concept:
 **Capture:** 3-5 clear statements with brief reasoning
 
 **Example output format:**
-- **Cost of intelligence → zero** — Open source models (Llama, DeepSeek) approaching frontier quality, forcing frontier labs into enterprise plays
-- **Distribution is the only moat** — Technical differentiation window shrinking to weeks
+- **Cost of intelligence → zero** – Open source models (Llama, DeepSeek) approaching frontier quality, forcing frontier labs into enterprise plays
+- **Distribution is the only moat** – Technical differentiation window shrinking to weeks
 
 ### Section 3: Six Months Out
 
-**Prompt:** Now let's think **six months out**. What do you believe will be true by [specific month 6 months from now]? These are emerging certainties—things you're reasonably confident about.
+**Prompt:** Now let's think **six months out**. What do you believe will be true by [specific month 6 months from now]? These are emerging certainties-things you're reasonably confident about.
 
 **Guiding questions:**
 - What complexity will be solved by then?
@@ -90,12 +90,12 @@ Start by explaining the concept:
 **Capture:** 3-5 emerging certainties with implications
 
 **Example:**
-- **Agent orchestration complexity solved** — When this happens, individual developers can out-compete established players
-- **Token-expensive ideas become viable** — Local/mobile inference reaches production quality
+- **Agent orchestration complexity solved** – When this happens, individual developers can out-compete established players
+- **Token-expensive ideas become viable** – Local/mobile inference reaches production quality
 
 ### Section 4: Twelve Months Out
 
-**Prompt:** Finally, **12 months out**—your strategic bets. What do you believe will be true a year from now? These might be wrong, but they're shaping your decisions today.
+**Prompt:** Finally, **12 months out**–your strategic bets. What do you believe will be true a year from now? These might be wrong, but they're shaping your decisions today.
 
 **Guiding questions:**
 - What category will dominate?
@@ -106,8 +106,8 @@ Start by explaining the concept:
 **Capture:** 3-5 strategic bets with reasoning
 
 **Example:**
-- **Vertical AI agents dominate horizontal tools** — Generic productivity loses to specialized, context-aware agents
-- **Seat-based pricing dies** — Usage/outcome-based becomes default
+- **Vertical AI agents dominate horizontal tools** – Generic productivity loses to specialized, context-aware agents
+- **Seat-based pricing dies** – Usage/outcome-based becomes default
 
 ### Section 5: Anti-Truths (Optional but Powerful)
 
@@ -132,7 +132,7 @@ domain: [user's domain]
 tags: [strategy, assumptions, industry-truths]
 ---
 
-# Industry Truths — [Domain]
+# Industry Truths – [Domain]
 
 A living document of what I believe to be true about [domain] at different time horizons. These ground all strategic thinking, ideation, and investment decisions.
 
@@ -207,7 +207,7 @@ If user runs `/industry-truths review`:
 2. Check dates in change log (when last updated?)
 3. Ask: "What's changed since you last updated this? New data? Assumptions proven/disproven?"
 4. Offer to update specific sections or add to change log
-5. Highlight any truths where time horizon has passed (e.g., 6-month truth from 6 months ago—was it right?)
+5. Highlight any truths where time horizon has passed (e.g., 6-month truth from 6 months ago-was it right?)
 
 ---
 
@@ -235,3 +235,23 @@ If user runs `/industry-truths validate`:
 - Creates compound value (truths improve every strategic conversation)
 
 **Encourage sharing:** "Built my industry truths with Dex" is shareable social content
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

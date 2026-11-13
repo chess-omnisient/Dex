@@ -35,11 +35,11 @@ Only when delivery returns its exact release identity, ask
 that identity. Show every returned write and ask: “Apply this exact update?”
 Only a fresh explicit yes to that unchanged preview permits
 `execute_approved_delivered_release` with the same preview and approval token.
-Render its lifecycle receipt. Then ask `read_lifecycle_state` — the applied
+Render its lifecycle receipt. Then ask `read_lifecycle_state` – the applied
 version now appears in the same rewind list `/dex-rollback` uses. If delivery,
 preview, or execution refuses, stop; no vault-content change was made.
 
-**Immediately after a successful apply, run the post-update canary** — one
+**Immediately after a successful apply, run the post-update canary** – one
 read-only walk through the same doors every later command will use. From the
 vault root, run `python3 core/health/post_update.py --vault .` (the direct
 file path matters: it keeps the canary runnable even when the installed
@@ -251,11 +251,11 @@ the deterministic adapter refuses any action, show the refusal and stop.
 
 Always show these groups in this order, even when a group is empty:
 
-1. **New and safe to adopt** — items whose plan action is `adopt`.
-2. **Needs your review** — conflicts or customized release files. Say which files caused the hold, then offer the four choices below. Dex leaves each file untouched until the user makes and approves a choice.
-3. **Held back by you** — items whose plan action is `skip-held-back`.
-4. **Could not be proved** — UNKNOWN items or incomplete lifecycle evidence. Say no change will be made to them.
-5. **Already yours** — adopted items and their receipt-backed rewind status.
+1. **New and safe to adopt** – items whose plan action is `adopt`.
+2. **Needs your review** – conflicts or customized release files. Say which files caused the hold, then offer the four choices below. Dex leaves each file untouched until the user makes and approves a choice.
+3. **Held back by you** – items whose plan action is `skip-held-back`.
+4. **Could not be proved** – UNKNOWN items or incomplete lifecycle evidence. Say no change will be made to them.
+5. **Already yours** – adopted items and their receipt-backed rewind status.
 
 Example register:
 
@@ -267,10 +267,10 @@ Do not describe an item as safe merely because its name looks familiar. Use only
 
 For each conflicted file, explain that the user changed it and the update carries a new release version. Offer:
 
-- **Keep mine** — “Leave your version exactly as it is. Nothing is written.” Make no service call for this choice.
-- **Take theirs** — “Put the new release version live. Your current version remains recoverable with rewind.”
-- **Keep both** — “Put the new release version live and save your version beside it as `{name}-custom`, where it stays invocable. The whole change remains rewindable.” Offer this only for a modified skill file. A missing file has nothing to preserve.
-- **Compare** — “Show the differences first. Nothing is written.” Read the current and verified release byte sources, render a concise inline diff, then offer the same four choices again. For a large file, summarize the changed regions instead of dumping the whole file.
+- **Keep mine** – “Leave your version exactly as it is. Nothing is written.” Make no service call for this choice.
+- **Take theirs** – “Put the new release version live. Your current version remains recoverable with rewind.”
+- **Keep both** – “Put the new release version live and save your version beside it as `{name}-custom`, where it stays invocable. The whole change remains rewindable.” Offer this only for a modified skill file. A missing file has nothing to preserve.
+- **Compare** – “Show the differences first. Nothing is written.” Read the current and verified release byte sources, render a concise inline diff, then offer the same four choices again. For a large file, summarize the changed regions instead of dumping the whole file.
 
 Collect one `take-theirs` or `keep-both` strategy for each item the user wants resolved. Leave Keep mine items out of the request. Pass only those selected strategies to `build_and_preview_conflict_resolution`, one object per item to resolve, each naming that item and its chosen strategy.
 
@@ -315,7 +315,7 @@ the update completed and deliberately left that one file untouched. Explain
 that plainly (nothing failed, nothing was lost), show the named lines, and
 offer to carry them into CLAUDE-custom.md so the next update writes cleanly.
 
-If the user says yes, classify each named line before touching anything — a
+If the user says yes, classify each named line before touching anything – a
 blind append causes real harm:
 
 1. **Supersedes a line already in CLAUDE-custom.md** (same instruction, older
@@ -330,7 +330,7 @@ blind append causes real harm:
 
 Show the user the classified plan (which lines get which treatment) before
 writing, make the whole edit in one pass, and afterwards confirm the
-recompose carries every instruction — nothing may remain that exists only in
+recompose carries every instruction – nothing may remain that exists only in
 the live file.
 
 ## Boundaries

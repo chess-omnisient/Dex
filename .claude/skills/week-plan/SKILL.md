@@ -17,9 +17,9 @@ Set priorities and plan the week ahead. Now with **intelligent priority suggesti
 
 ## Usage
 
-- `/week-plan` — Plan current week (or next week if run on the last working day or a non-working day)
-- `/week-plan next` — Explicitly plan next week
-- `/week-plan current` — Force planning current week
+- `/week-plan` – Plan current week (or next week if run on the last working day or a non-working day)
+- `/week-plan next` – Explicitly plan next week
+- `/week-plan current` – Force planning current week
 
 ---
 
@@ -59,7 +59,7 @@ Use: get_quarterly_goals()
 Use: get_goal_status(goal_id) for each goal that has a goal_id
 ```
 
-Skip `get_goal_status` for any goal whose `goal_id` is null — it has no ID to
+Skip `get_goal_status` for any goal whose `goal_id` is null – it has no ID to
 look up, and the call will tell you so rather than return a status.
 
 For each goal, get:
@@ -68,9 +68,8 @@ For each goal, get:
 - Weeks since last activity
 - Stall warnings
 
-**Check `activity_known` before judging any goal.** When it is `false` — the
-goal was typed by hand with no ID, or recovered from a freeform list —
-`linked_priorities` and `linked_priorities_count` are `null`, meaning *not
+**Check `activity_known` before judging any goal.** When it is `false` – the
+goal was typed by hand with no ID, or recovered from a freeform list – `linked_priorities` and `linked_priorities_count` are `null`, meaning *not
 known*, never *none*. Never call such a goal orphaned or stalled on that basis.
 
 **Identify goals needing attention** (only among goals where `activity_known`
@@ -79,7 +78,7 @@ is `true`):
 - Goals with no activity in 2+ weeks (stalled)
 - Goals behind expected pace
 
-If the response flags goals as `provisional` (recovered from a freeform list), offer once — "Want me to structure these into trackable goals?" — and move on without nagging if declined.
+If the response flags goals as `provisional` (recovered from a freeform list), offer once – "Want me to structure these into trackable goals?" – and move on without nagging if declined.
 
 ### 2.3 Open Tasks and Projects
 
@@ -92,21 +91,21 @@ Get all open tasks and:
 - Group by pillar alignment
 - Identify P0/P1 items
 
-**Goal-advancing tasks — read the groomed backlog, don't guess:**
+**Goal-advancing tasks – read the groomed backlog, don't guess:**
 
 ```
 Use: get_weekly_planning_context()
 ```
 
-Each goal in the response's `goal_health` carries `open_task_count` and `next_up_tasks` — the top items the user already marked "take these first" during grooming.
+Each goal in the response's `goal_health` carries `open_task_count` and `next_up_tasks` – the top items the user already marked "take these first" during grooming.
 
-**First, check `activity_known`.** When it is `false`, that goal has no usable ID — it was typed by hand, or recovered from a freeform list — so Dex cannot tell what links to it. `linked_priority_count`, `has_activity`, `open_task_count` and `next_up_tasks` are all `null` for that goal, meaning *not known*, never *none*. Do not read a `null` as zero, do not call it stalled or neglected, and do not call `get_goal_backlog` for it (a null ID falls back to every goal's backlog). Plan around it normally and pass on the `recommendations` line that says how to give it an ID.
+**First, check `activity_known`.** When it is `false`, that goal has no usable ID – it was typed by hand, or recovered from a freeform list – so Dex cannot tell what links to it. `linked_priority_count`, `has_activity`, `open_task_count` and `next_up_tasks` are all `null` for that goal, meaning *not known*, never *none*. Do not read a `null` as zero, do not call it stalled or neglected, and do not call `get_goal_backlog` for it (a null ID falls back to every goal's backlog). Plan around it normally and pass on the `recommendations` line that says how to give it an ID.
 
 For every goal where `activity_known` is `true`, use the fields directly:
 
-- **Goal has `next_up_tasks`:** suggest those items by name — "Goal X's next-up items are A and B — they fit Wednesday's block."
+- **Goal has `next_up_tasks`:** suggest those items by name – "Goal X's next-up items are A and B – they fit Wednesday's block."
 - **Stalled goal with open tasks but no groomed order:** call `get_goal_backlog(goal_id)` and pick candidates from the top of its ordering (priority, then oldest).
-- **Goal with a large `open_task_count` (10+) and no `next_up_tasks`:** mention `/goal-backlog` once — "Goal X has 14 open tasks and no groomed order — worth a `/goal-backlog` pass after planning?" Say it once for the whole plan, not per goal, and drop it if declined.
+- **Goal with a large `open_task_count` (10+) and no `next_up_tasks`:** mention `/goal-backlog` once – "Goal X has 14 open tasks and no groomed order – worth a `/goal-backlog` pass after planning?" Say it once for the whole plan, not per goal, and drop it if declined.
 
 ### 2.4 Calendar Shape Analysis (NEW)
 
@@ -188,7 +187,7 @@ If available, enhance priority suggestions with meaning-based analysis:
    qmd query "goal title concepts" --limit 3
    ```
    against open tasks. Surface tasks that could advance the goal semantically.
-   - "You have an open task 'Review vendor onboarding flow' — this could advance your stalled goal 'Build partner ecosystem'"
+   - "You have an open task 'Review vendor onboarding flow' – this could advance your stalled goal 'Build partner ecosystem'"
 
 3. **Detect priority conflicts:** Search for semantic overlap between candidate priorities:
    ```
@@ -212,26 +211,26 @@ Surface things you've committed to that are due this week.
 
 ## Step 3: Intelligent Priority Suggestions (NEW)
 
-**Don't just ask "What are your Top 3?" — Suggest priorities based on analysis.**
+**Don't just ask "What are your Top 3?" – Suggest priorities based on analysis.**
 
 ### 3.1 Generate Suggestions
 
 Based on the gathered context, generate 4-5 suggested priorities:
 
 **Goal-driven suggestions:**
-- Prefer groomed next-up items when a goal has them: "Goal X's next-up items are A and B — they fit Wednesday's block."
-- "Goal X has no activity in 3 weeks. Suggested priority: {{specific work that advances it}}" — drawn from its backlog, not invented
+- Prefer groomed next-up items when a goal has them: "Goal X's next-up items are A and B – they fit Wednesday's block."
+- "Goal X has no activity in 3 weeks. Suggested priority: {{specific work that advances it}}" – drawn from its backlog, not invented
 - "Goal Y is at 2 of 5 milestones with 6 weeks left. Suggested priority: Complete milestone 3"
 
 **Commitment-driven suggestions:**
-- "You committed to {{X}} with {{person}} — due this week"
+- "You committed to {{X}} with {{person}} – due this week"
 
 **Carried-over suggestions:**
-- "{{Priority}} carried over from last week — still important?"
+- "{{Priority}} carried over from last week – still important?"
 
 **Calendar-aware suggestions:**
-- "You have a deep work day Wednesday — good time for {{specific deep work task}}"
-- "Friday is light — good for {{wrap-up task}}"
+- "You have a deep work day Wednesday – good time for {{specific deep work task}}"
+- "Friday is light – good for {{wrap-up task}}"
 
 ### 3.2 Present Suggestions
 
@@ -239,13 +238,13 @@ Based on the gathered context, generate 4-5 suggested priorities:
 > 
 > **Suggested priorities:**
 > 
-> 1. **Complete pricing proposal** — Goal 1 (Launch v2.0) needs this to hit milestone 3. You have deep work time Wednesday.
+> 1. **Complete pricing proposal** – Goal 1 (Launch v2.0) needs this to hit milestone 3. You have deep work time Wednesday.
 > 
-> 2. **Customer interview batch** — Goal 2 (Improve NPS) has no activity in 3 weeks. You could do 2-3 calls on Tue/Thu between meetings.
+> 2. **Customer interview batch** – Goal 2 (Improve NPS) has no activity in 3 weeks. You could do 2-3 calls on Tue/Thu between meetings.
 > 
-> 3. **Follow up on Acme contract** — Committed to Sarah by Friday. Meeting Thursday, prep needed.
+> 3. **Follow up on Acme contract** – Committed to Sarah by Friday. Meeting Thursday, prep needed.
 > 
-> 4. **Review team roadmap** — Carried over from last week. Still a priority?
+> 4. **Review team roadmap** – Carried over from last week. Still a priority?
 > 
 > **Calendar fit:**
 > - Priority 1 → Wednesday (3-hour block)
@@ -328,19 +327,19 @@ Create updated `02-Week_Priorities/Week_Priorities.md`:
 
 ## 🎯 Top 3 This Week
 
-1. **[Priority 1]** — **[Pillar]** ^week-YYYY-WXX-p1
+1. **[Priority 1]** – **[Pillar]** ^week-YYYY-WXX-p1
    - Success criteria: [What done looks like]
    - Quarterly goal: [Qx-YYYY-goal-N]
    - **Scheduled:** [Day/time block]
    - Effort: [deep_work / medium / quick]
    
-2. **[Priority 2]** — **[Pillar]** ^week-YYYY-WXX-p2
+2. **[Priority 2]** – **[Pillar]** ^week-YYYY-WXX-p2
    - Success criteria: [What done looks like]
    - Quarterly goal: [Qx-YYYY-goal-N]
    - **Scheduled:** [Day/time block]
    - Effort: [deep_work / medium / quick]
    
-3. **[Priority 3]** — **[Pillar]** ^week-YYYY-WXX-p3
+3. **[Priority 3]** – **[Pillar]** ^week-YYYY-WXX-p3
    - Success criteria: [What done looks like]
    - Quarterly goal: [Qx-YYYY-goal-N] or Operational
    - **Scheduled:** [Day/time block]
@@ -350,18 +349,18 @@ Create updated `02-Week_Priorities/Week_Priorities.md`:
 
 ## ⚡ Commitments Due This Week
 
-- [ ] [Commitment] — to [person] — due [day]
-- [ ] [Commitment] — from [meeting] — due [day]
+- [ ] [Commitment] – to [person] – due [day]
+- [ ] [Commitment] – from [meeting] – due [day]
 
 ---
 
 ## 📋 Tasks by Priority
 
 ### Must Complete (P0)
-- [ ] [Task] — Supports: Priority #X — **[Day]**
+- [ ] [Task] – Supports: Priority #X – **[Day]**
 
 ### Should Complete (P1)
-- [ ] [Task] — Supports: Priority #X — **[Day]**
+- [ ] [Task] – Supports: Priority #X – **[Day]**
 
 ### If Time Permits (P2)
 - [ ] [Task]
@@ -373,7 +372,7 @@ Create updated `02-Week_Priorities/Week_Priorities.md`:
 | Day | Time | Meeting | Prep Needed | Related Priority |
 |-----|------|---------|-------------|------------------|
 | Mon | [Time] | [Meeting] | [Prep] | Priority #X |
-| Tue | [Time] | [Meeting] | [Prep] | — |
+| Tue | [Time] | [Meeting] | [Prep] | – |
 
 ---
 
@@ -389,7 +388,7 @@ Create updated `02-Week_Priorities/Week_Priorities.md`:
 
 ## 🔄 Carried Over
 
-- [ ] [Task from last week] — [Why it carried over]
+- [ ] [Task from last week] – [Why it carried over]
 
 ---
 
@@ -438,9 +437,9 @@ After generating the file, provide a summary:
 > "Week planned! Saved to `02-Week_Priorities/Week_Priorities.md`
 > 
 > **Your Top 3 this week:**
-> 1. [Priority 1] — Scheduled for [Day]
-> 2. [Priority 2] — Scheduled for [Day]
-> 3. [Priority 3] — Scheduled for [Day]
+> 1. [Priority 1] – Scheduled for [Day]
+> 2. [Priority 2] – Scheduled for [Day]
+> 3. [Priority 3] – Scheduled for [Day]
 > 
 > **Week shape:** 2 stacked days, 1 deep work day (Wednesday)
 > 
@@ -461,3 +460,23 @@ After generating the file, provide a summary:
 | Calendar | calendar-mcp, or google-workspace-mcp when `calendar.provider` is `google` | Apple: `calendar_get_events_with_attendees`. Google: `list_calendars`, `get_events` |
 | Work | work-mcp | `list_tasks`, `get_quarterly_goals`, `get_goal_status`, `get_weekly_planning_context`, `get_goal_backlog`, `create_weekly_priority`, `analyze_calendar_capacity`, `classify_task_effort`, `suggest_task_scheduling`, `get_commitments_due` |
 | Granola | granola-mcp | `granola_get_today_meetings` (optional) |
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

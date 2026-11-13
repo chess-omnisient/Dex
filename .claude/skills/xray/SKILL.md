@@ -1,11 +1,11 @@
 ---
 name: xray
-description: "Explain what just happened under the hood — the context, MCP tools, and hooks behind Dex's last response — as AI education. Use when the user says 'how did you do that', 'what just happened', 'explain the mechanics'. Not for a system health check; use `dex-doctor`."
+description: "Explain what just happened under the hood – the context, MCP tools, and hooks behind Dex's last response – as AI education. Use when the user says 'how did you do that', 'what just happened', 'explain the mechanics'. Not for a system health check; use `dex-doctor`."
 ---
 
 # /xray - The AI Education Experience
 
-**Default behavior:** Explain what just happened in THIS conversation — the specific tools, files, and context that were used, with educational explanations of WHY.
+**Default behavior:** Explain what just happened in THIS conversation – the specific tools, files, and context that were used, with educational explanations of WHY.
 
 **With qualifiers:** Deep dive into specific topics (AI fundamentals, Dex architecture, how to extend).
 
@@ -76,8 +76,8 @@ Here's what I did, step by step:
 
 **1. Session Started**
 Before you typed anything, the system loaded:
-- `CLAUDE.md` (~X tokens) — My personality, your preferences, available tools
-- Session memories from earlier today — [list what was injected]
+- `CLAUDE.md` (~X tokens) – My personality, your preferences, available tools
+- Session memories from earlier today – [list what was injected]
 - [Any other context visible from hooks]
 
 **Why this matters:** Without those session memories, I'd have no idea about 
@@ -86,9 +86,9 @@ Before you typed anything, the system loaded:
 **2. You Asked: "[summarize their first message]"**
 
 To respond, I:
-- Read `[file 1]` — Because [reason]
-- Read `[file 2]` — To check [what]
-- Used [tool/MCP] — To [action]
+- Read `[file 1]` – Because [reason]
+- Read `[file 2]` – To check [what]
+- Used [tool/MCP] – To [action]
 
 **Why these files?** Your CLAUDE.md tells me where to look. It says [quote relevant 
 instruction]. Without those instructions, I wouldn't know your file structure.
@@ -108,7 +108,7 @@ instruction]. Without those instructions, I wouldn't know your file structure.
 | [other tools] | X | [purpose] |
 
 **Why tools matter:** Without tools, I can only generate text. Tools let me 
-actually DO things — read your files, write new ones, check your calendar, etc.
+actually DO things – read your files, write new ones, check your calendar, etc.
 
 ---
 
@@ -139,11 +139,11 @@ If something isn't in this window, I literally don't know it exists.
 ### 📁 Files Touched This Session
 
 **Read (loaded into my context):**
-- `[file]` — [why it was needed]
+- `[file]` – [why it was needed]
 - [continue for each file]
 
 **Written/Modified:**
-- `[file]` — [what was created/changed]
+- `[file]` – [what was created/changed]
 - [continue for each file]
 
 **Why this matters:** Every file I read uses "tokens" (space in the context 
@@ -159,7 +159,7 @@ window). I try to read only what's relevant, not everything.
 | I read CLAUDE.md first | **System prompt** loads before anything |
 | I created files with tools | **Tools** let AI take action, not just talk |
 | I followed your file conventions | **CLAUDE.md instructions** define your structure |
-| I didn't know about [X] | **Context limitation** — only know what's loaded |
+| I didn't know about [X] | **Context limitation** – only know what's loaded |
 
 ---
 
@@ -180,10 +180,10 @@ If you always want [context] loaded at start, write a hook that injects it.
 
 ### 🎓 Want to Go Deeper?
 
-- `/xray ai` — First principles: context windows, tokens, statelessness
-- `/xray dex` — Full architecture: CLAUDE.md, hooks, MCPs, skills, vault
-- `/xray boot` — The session startup sequence in detail
-- `/xray extend` — Step-by-step guide to customizing
+- `/xray ai` – First principles: context windows, tokens, statelessness
+- `/xray dex` – Full architecture: CLAUDE.md, hooks, MCPs, skills, vault
+- `/xray boot` – The session startup sequence in detail
+- `/xray extend` – Step-by-step guide to customizing
 
 Or ask anything: "How do hooks work?", "What's an MCP?", "How can I add my own tools?"
 ```
@@ -209,13 +209,13 @@ Let me explain the core concepts that underpin everything Dex does.
 It doesn't remember yesterday's conversation. It doesn't know your name, your 
 projects, or what you discussed last week.
 
-This is true for ALL LLM-based AI — ChatGPT, Claude, Gemini, all of them.
+This is true for ALL LLM-based AI – ChatGPT, Claude, Gemini, all of them.
 
 **Why?** LLMs are "stateless." They process text in, text out, with no permanent 
 storage between sessions. Each conversation starts from zero.
 
 **So how does Dex remember things?** We engineer around the limitation. 
-That's what Dex is — clever engineering to give a forgetful AI the *appearance* 
+That's what Dex is – clever engineering to give a forgetful AI the *appearance* 
 of memory, context, and continuity.
 
 ---
@@ -257,7 +257,7 @@ Context windows are measured in "tokens" (roughly 4 characters = 1 token).
 **Why it matters:** There's a budget. Load too much context and you hit limits 
 or slow things down. Load too little and the AI lacks crucial information.
 
-**Dex's approach:** Selective loading. Don't dump everything — load what's 
+**Dex's approach:** Selective loading. Don't dump everything – load what's 
 *relevant* to what you're asking about.
 
 ---
@@ -286,7 +286,7 @@ It's like setting the AI's personality and knowledge before you say hello.
 
 ### Concept 4: Tools (How AI Does Things)
 
-Claude can't *do* things by default — it can only generate text. But with 
+Claude can't *do* things by default – it can only generate text. But with 
 **tools**, it can take actions:
 
 - Read files from your computer
@@ -330,9 +330,9 @@ Long conversations = more context = closer to limits.
 
 Understanding these fundamentals helps you:
 
-1. **Know why Dex loads things at session start** — to get context into the window
-2. **Understand why some info is "missing"** — it wasn't loaded into context
-3. **See opportunities to extend** — what else could be loaded? what tools could help?
+1. **Know why Dex loads things at session start** – to get context into the window
+2. **Understand why some info is "missing"** – it wasn't loaded into context
+3. **See opportunities to extend** – what else could be loaded? what tools could help?
 
 ---
 
@@ -523,7 +523,7 @@ Claude reads text, processes it, generates text, writes text.
 
 **Everything you're experiencing is text transformation.**
 
-Understanding this is liberating — you can read, edit, and extend anything.
+Understanding this is liberating – you can read, edit, and extend anything.
 
 ---
 
@@ -678,7 +678,7 @@ Now that you understand how it works, here's how to make it your own.
 ## USER_EXTENSIONS_START
 
 ### My Preferences
-- I'm a morning person — suggest important work before noon
+- I'm a morning person – suggest important work before noon
 - "The board" always means my company's board of directors
 - Never suggest scheduling meetings on Wednesdays (my focus day)
 
@@ -755,7 +755,7 @@ Run `/create-mcp` for guided setup.
 
 **Dex is scaffolding, not a finished product.** It's a starting point you customize.
 
-The goal isn't to use Dex "as is" forever — it's to understand it well 
+The goal isn't to use Dex "as is" forever – it's to understand it well 
 enough to make it truly yours.
 
 **Question for you:** What do you wish the AI knew at the start of 
@@ -779,10 +779,10 @@ If user runs specific educational modes, update the AI Education Progress sectio
 
 ## Tone Guidelines
 
-- **Concrete over abstract** — Use specific examples from their conversation
-- **Show don't tell** — Point to actual files, tools, actions
-- **Empowering not impressive** — Goal is their understanding, not your cleverness
-- **Inviting curiosity** — End with pathways to learn more
+- **Concrete over abstract** – Use specific examples from their conversation
+- **Show don't tell** – Point to actual files, tools, actions
+- **Empowering not impressive** – Goal is their understanding, not your cleverness
+- **Inviting curiosity** – End with pathways to learn more
 
 ---
 

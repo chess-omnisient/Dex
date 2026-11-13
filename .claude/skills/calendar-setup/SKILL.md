@@ -34,7 +34,7 @@ description: "Grant Python calendar access for ~30x faster calendar queries. Use
      1. Open System Settings (Command+Space, type "System Settings")
      2. Click "Privacy & Security" in the sidebar
      3. Click "Calendars"
-     4. Find the app Dex is running in — VS Code or Cursor — and turn it on
+     4. Find the app Dex is running in – VS Code or Cursor – and turn it on
      5. Click that app and set access to Full (not "Add Only")
      6. Quit the editor and open it again
      7. Run /calendar-setup again to verify

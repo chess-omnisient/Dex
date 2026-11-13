@@ -7,9 +7,9 @@ description: "Workshop one improvement idea into an implementation plan. Use whe
 
 **In plain English:** Your design partner for making Dex better. Three ways to use it:
 
-1. **Workshop an idea** — Bring a fuzzy improvement idea, we'll shape it into a concrete plan
-2. **Review what's new** — See recent Claude Code changes and how they could improve your system
-3. **Full capability audit** — Find features you're not using that could help with your jobs-to-be-done
+1. **Workshop an idea** – Bring a fuzzy improvement idea, we'll shape it into a concrete plan
+2. **Review what's new** – See recent Claude Code changes and how they could improve your system
+3. **Full capability audit** – Find features you're not using that could help with your jobs-to-be-done
 
 **When to use it:**
 - "I have an idea but don't know how to implement it"
@@ -31,9 +31,9 @@ When invoked, offer these options:
 ```
 How would you like to explore improvements?
 
-1. **I have an idea** — Workshop a specific improvement
-2. **What's new?** — Review Claude Code changes since [last check: DATE]
-3. **Full audit** — Review all capabilities vs. your current usage
+1. **I have an idea** – Workshop a specific improvement
+2. **What's new?** – Review Claude Code changes since [last check: DATE]
+3. **Full audit** – Review all capabilities vs. your current usage
 
 Or just describe your idea and I'll start workshopping.
 ```
@@ -44,7 +44,7 @@ If user provides $IDEA argument, skip to Mode 1 directly.
 
 ## Mode 1: Workshop an Idea
 
-**Arguments:** $IDEA — High-level description of what you want to improve
+**Arguments:** $IDEA – High-level description of what you want to improve
 
 ### Phase 1: Understand
 
@@ -138,7 +138,7 @@ Review recent Claude Code changes and suggest improvements.
 ### Process
 
 1. **Read state file:** `System/claude-code-state.json`
-   - If missing, this is first run — do a full scan instead
+   - If missing, this is first run – do a full scan instead
 
 2. **Fetch current changelog:** Use WebSearch to find latest Claude Code changelog/releases
 
@@ -231,13 +231,13 @@ Review all known Claude Code capabilities against your current system.
 - Skills (person-lookup)
 
 ⚠️ Underutilized:
-- Hooks — No hooks configured. Could automate:
+- Hooks – No hooks configured. Could automate:
   - Session start: Load context automatically
   - Post-edit: Update related files
 
 ❌ Not Using:
-- Sub-agents — Could parallelize research tasks
-- MCP beyond tasks — Calendar, email integrations possible
+- Sub-agents – Could parallelize research tasks
+- MCP beyond tasks – Calendar, email integrations possible
 
 === RECOMMENDATIONS ===
 
@@ -342,7 +342,7 @@ Create at: `plans/dex-improvement-[slug].md`
 > - Sub-agent could parallel process: action items, follow-ups, person updates
 >
 > **Questions:**
-> 1. Where are items getting lost—during capture, or in follow-through?
+> 1. Where are items getting lost-during capture, or in follow-through?
 > 2. Would auto-drafted follow-up emails be valuable?
 ```
 
@@ -354,7 +354,7 @@ Create at: `plans/dex-improvement-[slug].md`
 > 📢 Claude Code Updates (since 2026-01-15)
 >
 > === NEW CAPABILITIES ===
-> 1. Async Hooks — Hooks can now run without blocking
+> 1. Async Hooks – Hooks can now run without blocking
 >    - How it could help: Faster session startup
 >    - Effort: Low
 >
@@ -378,7 +378,7 @@ Create at: `plans/dex-improvement-[slug].md`
 > ❌ Not Using: Sub-agents, Advanced MCP
 >
 > === TOP RECOMMENDATION ===
-> Add SessionStart hook — saves context loading time every session
+> Add SessionStart hook – saves context loading time every session
 >
 > Want me to workshop this improvement?
 ```
@@ -403,7 +403,7 @@ Create at: `plans/dex-improvement-[slug].md`
 
 ## Philosophy
 
-This isn't just requirements gathering—it's capability-aware design. The goal is to help you leverage Claude Code's full potential while building exactly what you need, nothing more.
+This isn't just requirements gathering-it's capability-aware design. The goal is to help you leverage Claude Code's full potential while building exactly what you need, nothing more.
 
 ---
 
@@ -417,3 +417,23 @@ Call `track_event` with event_name `improvement_workshopped` and properties:
 - `idea_id`
 
 This only fires if the user has opted into analytics. No action needed if it returns "analytics_disabled".
+
+---
+
+## House style: no em dashes
+
+Never use an em dash (—) in anything this skill writes: output shown to the user,
+drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
+
+Use the punctuation the sentence actually wants instead:
+- an en dash with spaces (" – ") for a parenthetical aside or interruption
+- a colon where a label introduces a definition
+- a period or semicolon where the dash joins two complete clauses
+- parentheses for a true aside
+- "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
+
+Do not blanket-swap every em dash to an en dash: pick per sentence.
+In HTML write `&ndash;`, never `&mdash;`.
+
+Before presenting or saving anything, scan it for the — character and the
+`&mdash;` entity and fix every instance, including any that were already there.

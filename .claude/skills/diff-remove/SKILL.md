@@ -1,6 +1,6 @@
 ---
 name: diff-remove
-description: "Remove a previously adopted DexDiff workflow — deletes its generated skills and config, leaves your data untouched. Use when the user says 'remove that workflow', 'undo the adoption'. Not for listing what's installed; use `diff-list`."
+description: "Remove a previously adopted DexDiff workflow – deletes its generated skills and config, leaves your data untouched. Use when the user says 'remove that workflow', 'undo the adoption'. Not for listing what's installed; use `diff-list`."
 ---
 
 ## What This Command Does
@@ -21,14 +21,14 @@ description: "Remove a previously adopted DexDiff workflow — deletes its gener
 
 ## Arguments
 
-`$ARGUMENTS` — The diff ID of the workflow to remove. This is the `id` field from the methodology YAML, logged during adoption.
+`$ARGUMENTS` – The diff ID of the workflow to remove. This is the `id` field from the methodology YAML, logged during adoption.
 
 If no argument is provided, list all installed diffs and let the user pick:
 ```
 You have these adopted workflows:
 
-  meeting-prep    — "Meeting Prep Ritual" (adopted 2026-03-28)
-  deal-review     — "Deal Review Ritual" (adopted 2026-03-25)
+  meeting-prep – "Meeting Prep Ritual" (adopted 2026-03-28)
+  deal-review – "Deal Review Ritual" (adopted 2026-03-25)
 
 Which one would you like to remove?
 ```
@@ -62,9 +62,9 @@ Stop here. Do not attempt to guess what to delete.
 ### Step 2: Parse the Log
 
 Extract:
-- `files_created` — every file created during adoption
-- `folders_created` — every folder created
-- `claude_md_sections` — every CLAUDE.md section title added
+- `files_created` – every file created during adoption
+- `folders_created` – every folder created
+- `claude_md_sections` – every CLAUDE.md section title added
 
 ### Step 3: Check What Still Exists
 

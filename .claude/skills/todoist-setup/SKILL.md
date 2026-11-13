@@ -18,9 +18,9 @@ integration:
 
 # Todoist Setup
 
-Connect your Todoist account so Dex can work with your Todoist tasks whenever you ask — check what's due, create a task there instead of in Dex, or mark something done.
+Connect your Todoist account so Dex can work with your Todoist tasks whenever you ask – check what's due, create a task there instead of in Dex, or mark something done.
 
-**What this enables (on request):** Once connected, say "sync with Todoist" — Dex pushes
+**What this enables (on request):** Once connected, say "sync with Todoist" – Dex pushes
 new tasks to the right Todoist project, marks completions, and pulls back tasks you completed
 or created in Todoist directly. Sync runs on demand; Dex does not poll Todoist in the
 background without you asking.
@@ -28,7 +28,7 @@ background without you asking.
 ## What This Enables
 
 Once connected, you can ask Dex to:
-- **See what's due**: "What's due in Todoist today?" — including alongside your daily plan
+- **See what's due**: "What's due in Todoist today?" – including alongside your daily plan
 - **Create there instead**: "Add that to Todoist, not Dex" during triage or any conversation
 - **Complete from chat**: "Mark the invoice task done in Todoist"
 - **Cross-check**: "Anything in Todoist that isn't tracked in Dex?"
@@ -134,7 +134,7 @@ Connected! Todoist authentication succeeded through the read-only health check.
 ```
 That API key didn't work. A few things to check:
 
-1. **Copy the full key** — it should be about 40 characters
+1. **Copy the full key** – it should be about 40 characters
 2. **Check for extra spaces** before or after the key
 3. **Regenerate the key** in Todoist Settings → Integrations → Developer
 
@@ -169,9 +169,9 @@ Save their choices for the config file.
 
 ### Step 7: Save Configuration
 
-Write to `System/integrations/config.yaml` — update the todoist section. Build
+Write to `System/integrations/config.yaml` – update the todoist section. Build
 `pillar_map` dynamically from the user's actual pillars in `System/pillars.yaml`
-(one entry per pillar id — never assume fixed pillar names); it's used when the
+(one entry per pillar id – never assume fixed pillar names); it's used when the
 user asks Dex to file a task in the matching Todoist project.
 
 ```yaml
@@ -194,14 +194,14 @@ Read the integration manifest from this skill's frontmatter. Present:
 ```
 **Todoist is connected!** Here's what you can do now:
 
-- **Ask about Todoist anytime** — "What's due in Todoist today?", "Add that to
+- **Ask about Todoist anytime** – "What's due in Todoist today?", "Add that to
   Todoist", "Mark the invoice task done in Todoist".
-- **Bring it into your planning** — during `/daily-plan` or `/triage`, ask Dex to
+- **Bring it into your planning** – during `/daily-plan` or `/triage`, ask Dex to
   include or route to Todoist and it will.
-- **Sync on demand** — say "sync Dex with Todoist" and new tasks push, completions flow
+- **Sync on demand** – say "sync Dex with Todoist" and new tasks push, completions flow
   both directions, and tasks you added in Todoist come in for review
 
-**Sync is on demand** — say "sync with Todoist" anytime. Dex doesn't poll in the background.
+**Sync is on demand** – say "sync with Todoist" anytime. Dex doesn't poll in the background.
 ```
 
 ---
@@ -218,7 +218,7 @@ Todoist API keys don't expire unless you regenerate them. If you see auth errors
 
 ### "Dex doesn't see my Todoist tasks"
 
-Dex only reads Todoist when you ask it to — there is no background sync. Ask
+Dex only reads Todoist when you ask it to – there is no background sync. Ask
 directly ("what's in Todoist?") and if that errors, re-run `/todoist-setup` to
 check the connection.
 

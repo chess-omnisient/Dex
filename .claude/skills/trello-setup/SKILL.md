@@ -10,16 +10,16 @@ manifest:
 
 # Trello Setup
 
-Connect your Trello boards so Dex can work with them whenever you ask — check board status, create cards, or move them.
+Connect your Trello boards so Dex can work with them whenever you ask – check board status, create cards, or move them.
 
-**What this enables (on request):** Once connected, say "sync with Trello" — Dex pushes new
+**What this enables (on request):** Once connected, say "sync with Trello" – Dex pushes new
 tasks as cards in the right list (Backlog/In Progress/Blocked/Done), marks completions by
 moving cards to Done, and pulls cards you moved or created in Trello. Sync runs on demand.
 
 ## What This Enables
 
 Once connected, you can ask Dex to:
-- **See board status:** cards by list, blocked items, stale cards — "how's the launch board looking?"
+- **See board status:** cards by list, blocked items, stale cards – "how's the launch board looking?"
 - **Create cards:** "Add a card for the pricing review to the backlog list"
 - **Update from chat:** "Move the onboarding card to Done" (and, if you ask, mark the matching Dex task complete)
 - **Prep with context:** "Which cards are blocked before my 2pm?"
@@ -58,7 +58,7 @@ Say:
 **Let's connect Trello to Dex.**
 
 This links your Trello boards so you can ask Dex to check board status,
-create cards, and move them — right from our conversations.
+create cards, and move them – right from our conversations.
 
 **What you'll need:**
 - A Trello account with at least one board
@@ -209,15 +209,15 @@ If the file already exists, only update the `trello:` section. Preserve other in
 
 Here's what you can do now:
 
-- **Ask about your board anytime** — "How's the [Board Name] board looking?",
+- **Ask about your board anytime** – "How's the [Board Name] board looking?",
   "Add a card to the backlog", "Move the onboarding card to Done"
-- **Bring it into planning** — during /daily-plan or /project-health, ask me
+- **Bring it into planning** – during /daily-plan or /project-health, ask me
   to include your Trello cards and I will
-- **Meeting prep with context** — ask which cards are blocked before a meeting
-- **Sync on demand** — say "sync Dex with Trello" and Dex pushes pending tasks, moves
+- **Meeting prep with context** – ask which cards are blocked before a meeting
+- **Sync on demand** – say "sync Dex with Trello" and Dex pushes pending tasks, moves
   completions to Done, and reviews cards you created in Trello
 
-**Sync is on demand** — say "sync with Trello" anytime. Dex doesn't poll in the background.
+**Sync is on demand** – say "sync with Trello" anytime. Dex doesn't poll in the background.
 
 You can adjust settings anytime by running `/trello-setup` again.
 ```

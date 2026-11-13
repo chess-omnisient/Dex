@@ -13,22 +13,22 @@ manifest:
 
 Connect Things 3 so Dex can work with your Things tasks whenever you ask. No account needed. Everything stays on your Mac. Works offline.
 
-**What this enables (on request):** Once connected, say "sync with Things" — Dex pushes new
+**What this enables (on request):** Once connected, say "sync with Things" – Dex pushes new
 tasks to the right Things Area (mapped from your pillars), marks completions via AppleScript,
-and pulls tasks you completed or added to Things Inbox. Everything stays local — no network
+and pulls tasks you completed or added to Things Inbox. Everything stays local – no network
 calls, no accounts. Sync runs on demand when you ask.
 
 ## What This Enables
 
 Once connected, you can ask Dex to:
-- **See your Things lists:** "What's in my Things Today list?" — including alongside your daily plan
+- **See your Things lists:** "What's in my Things Today list?" – including alongside your daily plan
 - **Create there instead:** "Put that in Things, not Dex" in any conversation
 - **Complete from chat:** "Mark the deck task done in Things"
 - **Cross-check:** "Anything in Things that isn't tracked in Dex?"
 
 ## Privacy
 
-- Everything is local. Things 3 uses AppleScript — no cloud API, no tokens, no accounts
+- Everything is local. Things 3 uses AppleScript – no cloud API, no tokens, no accounts
 - Dex reads and writes Things only when you ask. Nothing leaves your machine
 - No credentials to store. No tokens to expire. No OAuth flows
 - Works completely offline
@@ -96,7 +96,7 @@ Stop here.
 **If found:**
 
 ```
-Things 3 detected. This is the simplest integration to set up — no accounts or API keys needed.
+Things 3 detected. This is the simplest integration to set up – no accounts or API keys needed.
 
 Everything stays on your Mac and works offline. Ready?
 ```
@@ -112,7 +112,7 @@ Check the user's MCP configuration. If `things3-mcp` is not listed:
 ```
 I need to add the Things 3 connector to your Dex configuration.
 
-This uses a lightweight AppleScript bridge — no accounts, no API keys.
+This uses a lightweight AppleScript bridge – no accounts, no API keys.
 It talks directly to Things 3 on your Mac.
 ```
 
@@ -149,8 +149,7 @@ Run a quick test to verify AppleScript access:
 ```
 macOS is asking for permission to control Things 3. Click "OK" to allow.
 
-This is a one-time prompt. Things 3 uses AppleScript for local communication —
-no network access is involved.
+This is a one-time prompt. Things 3 uses AppleScript for local communication – no network access is involved.
 ```
 
 **Show results:**
@@ -180,7 +179,7 @@ Your Dex pillars (from System/pillars.yaml):
 Your Things Areas:
 [list from Step 5]
 
-I'll suggest a mapping — adjust if needed:
+I'll suggest a mapping – adjust if needed:
 
 | Dex Pillar | Things Area |
 |------------|-------------|
@@ -199,7 +198,7 @@ osascript -e 'tell application "Things3" to make new area with properties {name:
 
 ### Step 7: Save Configuration
 
-Write to `System/integrations/config.yaml` — update the things section. Build `area_mapping` dynamically from the user's pillars: use each pillar's `id` as the key and the confirmed Things Area name as the value (used when the user asks Dex to file something in Things under the right Area).
+Write to `System/integrations/config.yaml` – update the things section. Build `area_mapping` dynamically from the user's pillars: use each pillar's `id` as the key and the confirmed Things Area name as the value (used when the user asks Dex to file something in Things under the right Area).
 
 ```yaml
 things:
@@ -222,18 +221,18 @@ Things 3 is connected.
 
 Here's what you can do now:
 
-- **Ask about Things anytime** — "What's in my Today list?", "Put that in
+- **Ask about Things anytime** – "What's in my Today list?", "Put that in
   Things", "Mark the deck task done in Things"
-- **Bring it into planning** — during /daily-plan, ask me to include your
+- **Bring it into planning** – during /daily-plan, ask me to include your
   Things tasks and I will
-- **Right Area, automatically** — when I file something in Things for you,
+- **Right Area, automatically** – when I file something in Things for you,
   your pillars map to your Things Areas
-- **Sync on demand** — say "sync Dex with Things" and Dex pushes pending tasks, marks
+- **Sync on demand** – say "sync Dex with Things" and Dex pushes pending tasks, marks
   completions, and reviews anything new in your Things Inbox
 
 No accounts. No tokens. No expiration. Works offline.
 
-**Sync is on demand** — say "sync with Things" anytime. No background polling.
+**Sync is on demand** – say "sync with Things" anytime. No background polling.
 ```
 
 ---
