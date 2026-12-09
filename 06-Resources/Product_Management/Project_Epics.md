@@ -173,10 +173,10 @@ Will have to do a pen test as this is a new implementation but will use current 
 
 **Latency Testing**
 
-No optimisation
+No optimization
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/7858b4a6-adcd-4838-8381-5e26a221fb3b/image.png)
 
-**Optimised testing**
+**Optimized testing**
 
 # To-Be Diagram
 
@@ -595,7 +595,7 @@ Private ([https://app.clickup.com/t/9012824942/OMNI-2396](https://app.clickup.co
 | ---| ---| --- |
 | Nov 2025 | TransUnion agreed to logo position in report v1. | Eulicia (TU) |
 | 05 Dec 2025 | TransUnion agreed to changes of graph types in AC positioning meeting | Eulicia and team |
-| 14 Jan 2026 | New PowerBI report will use TU colours for the charts and branding | Chess |
+| 14 Jan 2026 | New PowerBI report will use TU colors for the charts and branding | Chess |
 | 04 Feb 2026 | Blank changed to 0 on report | Ronny |
 | 02 Feb 2026 | Sub-headings added to all reports | Eulicia |
 | 19 Feb 2026 | Own dataset matching - will use ID - TBC based on capacity required for this sprint | Eulicia |
@@ -623,7 +623,7 @@ This needs to be edited to include TU brand elements
 [X2 Report Template Transunion with report details.pptx](https://t9012824942.p.clickup-attachments.com/t9012824942/ce88dec3-b15d-490a-a270-aa8ecc438d6a/X2%20Report%20Template%20Transunion%20with%20report%20details.pptx)
 
 #### TU Branding Guidelines
-This is the document we can use for all TU brand elements, such as logos, fonts and colours
+This is the document we can use for all TU brand elements, such as logos, fonts and colors
 
 [TU Brand Refrence Guide 06-08-2023\_Revised.pdf](https://t9012824942.p.clickup-attachments.com/t9012824942/e9e51cb5-f52b-4fe3-a7f8-1e289ca6491d/TU%20Brand%20Refrence%20Guide%2006-08-2023_Revised.pdf)
 
@@ -638,7 +638,7 @@ This contains all Transunion's requirements for the PowerBI report
 
 #### TU Data Bins and Required Fields
 
-[TU Standardised Data Set V1.pdf](https://t9012824942.p.clickup-attachments.com/t9012824942/04ca866d-46bf-4593-8a36-c778b6a34cb7/TU%20Standardised%20Data%20Set%20V1.pdf)
+[TU Standardized Data Set V1.pdf](https://t9012824942.p.clickup-attachments.com/t9012824942/04ca866d-46bf-4593-8a36-c778b6a34cb7/TU%20Standardised%20Data%20Set%20V1.pdf)
 
 # Architecture
 
@@ -703,9 +703,9 @@ _Sunburst by Microsoft is certified by Microsoft so it should be reliable and we
     *   _Note: Reset button is possible. Need to confirm with TU where / how (but can do that after we confirm functionality)_
 
 **5\. Visual Specifications** 
-*       *   Colours differentiate levels clearly: Overlap categories have distinct base colors 
+*       *   Colors differentiate levels clearly: Overlap categories have distinct base colors 
     *   Thick vs Thin uses shades of the parent base color 
-    *   Credit Risk Distribution uses further variations of the parent base colour 
+    *   Credit Risk Distribution uses further variations of the parent base color 
 
 **6\. Why is this helpful for the client?** 
 **Data Storytelling & Clear Insights** The visual hierarchy helps clients understand how consumer segments are structured, starting from overlap as the base population, then narrowing into credit file thickness, and finally into risk tiers. This layered view makes the various segmentations easy to consume and understand. 
@@ -847,7 +847,7 @@ This dashboard becomes the primary analytical interface for segmentation and d
 
 ## Current State
 *   Power BI template report deployable across Cleanroom Analytics projects
-*   Standardised data model aligned to TU UACs
+*   Standardized data model aligned to TU UACs
 *   Branded, performant, and production-ready
 * * *
 
@@ -864,7 +864,7 @@ This dashboard becomes the primary analytical interface for segmentation and d
 
 ## Acceptance Criteria
 *   Report adheres to TransUnion brand guidelines
-    *   Approved colour palette
+    *   Approved color palette
     *   Visualization standards applied consistently
 *   All prototype visuals are faithfully reproduced in Power BI
 *   Data model supports all agreed segmentation dimensions and filters
@@ -1131,7 +1131,7 @@ Approval to:
 
 
 
-# Predictive Modelling (Dollar General)
+# Predictive Modeling (Dollar General)
 
 | **Reviewer** | **Reviewed/Verified** | **Last Reviewed** |
 | ---| ---| --- |
@@ -1140,7 +1140,7 @@ Approval to:
 # Table of Contents
 * * *
 # Overview
-*   **Description of project:** The Predictive Modelling on Retail Data project is a U.S.-exclusive initiative designed to support financial inclusion through privacy-preserving data collaboration.
+*   **Description of project:** The Predictive Modeling on Retail Data project is a U.S.-exclusive initiative designed to support financial inclusion through privacy-preserving data collaboration.
 *   **Purpose of project:**  It enables financial institutions, insurers, and retail analytics teams to gain deeper insight into underserved communities by combining anonymized retail purchase data with financial transaction data.
 *   **Regions Affected:** USA
 ## Supported Features \[WIP\]
@@ -1180,7 +1180,7 @@ Approval to:
 *   **Stability (Unstable / Stable):** 
 * * *
 # Pipeline Details
-*   **Name:** Retail Predictive Modelling
+*   **Name:** Retail Predictive Modeling
 *   **Parameters:** 
     *   Primary\_Client\_Name
     *   ProjectID
@@ -1205,7 +1205,7 @@ Approval to:
 * * *
 # Additional Notes
 
-The Predictive Modelling on Retail Data project is a U.S.-exclusive initiative designed to support financial inclusion through privacy-preserving data collaboration. It enables financial institutions, insurers, and retail analytics teams to gain deeper insight into underserved communities by combining anonymized retail purchase data with financial transaction data.
+The Predictive Modeling on Retail Data project is a U.S.-exclusive initiative designed to support financial inclusion through privacy-preserving data collaboration. It enables financial institutions, insurers, and retail analytics teams to gain deeper insight into underserved communities by combining anonymized retail purchase data with financial transaction data.
 
 The platform matches datasets with a **Retro Date**, ensuring that no Personally Identifiable Information (PII) is exposed. This secure matching process allows organizations to analyze consumer spending patterns, financial behavior, creditworthiness indicators, and community segmentation without compromising privacy.
 
@@ -1213,7 +1213,7 @@ The platform matches datasets with a **Retro Date**, ensuring that no Personally
 
 #
 
-# Predictive Modelling on Retail Data for USA (fin incl.) Dollar General (Full ticket)
+# Predictive Modeling on Retail Data for USA (fin incl.) Dollar General (Full ticket)
 
 ## 📝 Notes
 *   This is a subscription template for Dollar General Subscribers
@@ -1226,12 +1226,12 @@ The platform matches datasets with a **Retro Date**, ensuring that no Personally
 *   No reports
 *   Back office needs to approve the project
 
-It will be called "Predictive Modelling on Retail data"
+It will be called "Predictive Modeling on Retail data"
 
 ### Possible names:
-*   Retail Predictive Modelling
+*   Retail Predictive Modeling
 *   Dollar General Financial Inclusion
-*   Predictive Modelling on Retail data (chosen)
+*   Predictive Modeling on Retail data (chosen)
 
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/4247d820-d269-4e2e-8ba0-bc217ef44718/image.png)
 
@@ -1251,7 +1251,7 @@ The project is designed to help organizations better understand underserved comm
 *   Need to create a subscription for Dollar General subscribers.
 *   Uses anonymized customer data from Dollar General and a financial institution.
 *   Matches customer records based on a Profile\_ID column and a Retro Date.
-*   Helps businesses assess financial behaviours, spending patterns, and creditworthiness.
+*   Helps businesses assess financial behaviors, spending patterns, and creditworthiness.
 ## → Process
 1. Stored Proc (SP) and pipeline for pre-aggregations (Jaco - Feb) (features ticket)
 2. Updated Non-ID matching SP - to cater for selecting only accurate matches (Neels - Mar) (new ticket with specific requirements)
@@ -1398,7 +1398,7 @@ Will we be able to match on "buckets" of data with high scores?
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/fae8839d-f084-40e3-939f-b06e9b708aeb/image.png)
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/26752cd5-c13c-4625-b306-bd7a8739bed3/image.png)
 
-# Predictive Modelling on Retail Data for USA (fin incl.) Dollar General  (Main Ticket)
+# Predictive Modeling on Retail Data for USA (fin incl.) Dollar General  (Main Ticket)
 
 # 📝 Notes
 *   This is a subscription template for Dollar General Subscribers
@@ -1411,12 +1411,12 @@ Will we be able to match on "buckets" of data with high scores?
 *   No reports
 *   Back office needs to approve the project
 
-It will be called "Predictive Modelling on Retail data"
+It will be called "Predictive Modeling on Retail data"
 
 ## Possible names:
-*   Retail Predictive Modelling
+*   Retail Predictive Modeling
 *   Dollar General Financial Inclusion
-*   Predictive Modelling on Retail data (chosen)
+*   Predictive Modeling on Retail data (chosen)
 
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/9fc78823-f93f-490d-aa7b-354a090807f2/image.png)
 
@@ -1436,7 +1436,7 @@ The project is designed to help organizations better understand underserved comm
 *   Need to create a subscription for Dollar General subscribers.
 *   Uses anonymized customer data from Dollar General and a financial institution.
 *   Matches customer records based on a Profile\_ID column and a Retro Date.
-*   Helps businesses assess financial behaviours, spending patterns, and creditworthiness.
+*   Helps businesses assess financial behaviors, spending patterns, and creditworthiness.
 ## → Process
 1. Stored Proc (SP) and pipeline for pre-aggregations (Jaco - Feb) (features ticket)
 2. Updated Non-ID matching SP - to cater for selecting only accurate matches (Neels - Mar) (new ticket with specific requirements)
@@ -1449,7 +1449,7 @@ The project is designed to help organizations better understand underserved comm
 
 ## → Acceptance Criteria
 *   ✅ User able to use a registered dataset with email/phone/firstname/surname, retrodate and cust\_id
-*   ✅ FI project created for Dollar General and subscribers the predictive modelling template
+*   ✅ FI project created for Dollar General and subscribers the predictive modeling template
 *   ✅ USA only
 *   ❌ Where the project will automatically run, without failing:
 *   ✅ Customer records matched on a Profile\_ID column and a Retro Date
@@ -1485,7 +1485,7 @@ Will we be able to match on "buckets" of data with high scores?
 _Tests:_
 QA coverage
 Includes functional, edge case, and UI tests.
-[Predictive Modelling – Test Scenarios.loop](https://omnisient.sharepoint.com/:fl:/g/contentstorage/CSP_9a54cbb8-60a3-4ba4-8782-cae1cb13e73b/EQL4AdUal9hNgSN28NuXmp8BJnWvpvb--KIPaliCeGPpRw?e=NkPTXf&nav=cz0lMkZjb250ZW50c3RvcmFnZSUyRkNTUF85YTU0Y2JiOC02MGEzLTRiYTQtODc4Mi1jYWUxY2IxM2U3M2ImZD1iJTIxdU10VW1xTmdwRXVIZ3NyaHl4UG5PMlZqV25RbVJQdEpqakViNFd6VmdBZ1JISU8wODF2WlJiM09xTkxQbU1qRCZmPTAxTFZNWlhVQUM3QUE1S0dVWDNCR1lDSTNXNkROWlBHVTcmYz0lMkYmYT1Mb29wQXBwJnA9JTQwZmx1aWR4JTJGbG9vcC1wYWdlLWNvbnRhaW5lciZ4PSU3QiUyMnclMjIlM0ElMjJUMFJUVUh4dmJXNXBjMmxsYm5RdWMyaGhjbVZ3YjJsdWRDNWpiMjE4WWlGMVRYUlZiWEZPWjNCRmRVaG5jM0pvZVhoUWJrOHlWbXBYYmxGdFVsQjBTbXBxUldJMFYzcFdaMEZuVWtoSlR6QTRNWFphVW1JelQzRk9URkJ0VFdwRWZEQXhURlpOV2xoVlJGZ3pRbGd5U1ZGUk1qTk9SVnBVUVVKUFQxWkZXa3N5VkU4JTNEJTIyJTJDJTIyaSUyMiUzQSUyMjljZTczZjllLTY1ZGYtNGQyNi1iZjVkLTI5ZDI2ODA1YjIzYyUyMiU3RA%3D%3D)
+[Predictive Modeling – Test Scenarios.loop](https://omnisient.sharepoint.com/:fl:/g/contentstorage/CSP_9a54cbb8-60a3-4ba4-8782-cae1cb13e73b/EQL4AdUal9hNgSN28NuXmp8BJnWvpvb--KIPaliCeGPpRw?e=NkPTXf&nav=cz0lMkZjb250ZW50c3RvcmFnZSUyRkNTUF85YTU0Y2JiOC02MGEzLTRiYTQtODc4Mi1jYWUxY2IxM2U3M2ImZD1iJTIxdU10VW1xTmdwRXVIZ3NyaHl4UG5PMlZqV25RbVJQdEpqakViNFd6VmdBZ1JISU8wODF2WlJiM09xTkxQbU1qRCZmPTAxTFZNWlhVQUM3QUE1S0dVWDNCR1lDSTNXNkROWlBHVTcmYz0lMkYmYT1Mb29wQXBwJnA9JTQwZmx1aWR4JTJGbG9vcC1wYWdlLWNvbnRhaW5lciZ4PSU3QiUyMnclMjIlM0ElMjJUMFJUVUh4dmJXNXBjMmxsYm5RdWMyaGhjbVZ3YjJsdWRDNWpiMjE4WWlGMVRYUlZiWEZPWjNCRmRVaG5jM0pvZVhoUWJrOHlWbXBYYmxGdFVsQjBTbXBxUldJMFYzcFdaMEZuVWtoSlR6QTRNWFphVW1JelQzRk9URkJ0VFdwRWZEQXhURlpOV2xoVlJGZ3pRbGd5U1ZGUk1qTk9SVnBVUVVKUFQxWkZXa3N5VkU4JTNEJTIyJTJDJTIyaSUyMiUzQSUyMjljZTczZjllLTY1ZGYtNGQyNi1iZjVkLTI5ZDI2ODA1YjIzYyUyMiU3RA%3D%3D)
 ## Acceptance Criteria UAT
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/5e18950d-3577-44fb-9ce2-c930a533d247/image.png)
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/1bd13aca-b1d6-4076-b957-64087f172be5/image.png)
@@ -1578,7 +1578,7 @@ Since we were in any case planning on testing the calculations in the US I think
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/58dbc0cd-c141-4304-95fd-5aac91698cbc/image.png)
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/da8d6cc9-2d4b-4180-97f9-8bf8c05bbcd7/image.png)
 
-# Predictive Modelling on Retail Data (USA) Non_ID
+# Predictive Modeling on Retail Data (USA) Non_ID
 
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/942caca0-03f0-4be6-92bf-4657dd1bd741/image.png)
 
@@ -1601,10 +1601,10 @@ When the partner table gets created, ensure that the old customer identifier is 
 # Comments
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/2fffef79-569c-456a-a8df-9d2e9e055571/image.png)
 
-# Pre-aggregation of tables into it's own pipeline - Predictive Modelling USA
+# Pre-aggregation of tables into it's own pipeline - Predictive Modeling USA
 
 # Context / Why
-We need the pre-aggregation of tables into it's own pipeline - for Predictive Modelling USA
+We need the pre-aggregation of tables into it's own pipeline - for Predictive Modeling USA
 ‼️ This is a technical ticket
 
 * * *
@@ -1618,7 +1618,7 @@ We need the pre-aggregation of tables into it's own pipeline - for Predictive Mo
 # 🔗 Please refer to linked tickets for previous requirements
 [https://app.clickup.com/9012824942/docs/8ck9jve-35012/8ck9jve-53652](https://app.clickup.com/9012824942/docs/8ck9jve-35012/8ck9jve-53652)[https://app.clickup.com/9012824942/docs/8ck9jve-35012/8ck9jve-53712](https://app.clickup.com/9012824942/docs/8ck9jve-35012/8ck9jve-53712)
 
-# DE point 5 - Predictive Modelling on Retail Data for USA (fin incl.) Dollar General  (April Sprint)
+# DE point 5 - Predictive Modeling on Retail Data for USA (fin incl.) Dollar General  (April Sprint)
 
 # 📝 Notes
 *   This is a subscription template for Dollar General Subscribers
@@ -1631,7 +1631,7 @@ We need the pre-aggregation of tables into it's own pipeline - for Predictive Mo
 *   No reports
 *   Back office needs to approve the project
 
-It will be called "Predictive Modelling on Retail data
+It will be called "Predictive Modeling on Retail data
 
 [Project Flow.xlsx](https://t9012824942.p.clickup-attachments.com/t9012824942/b29a86e3-80dd-43ef-8ec3-d761c61ffae4/Project%20Flow.xlsx)
 
@@ -1650,14 +1650,14 @@ The project is designed to help organizations better understand underserved comm
 *   Need to create a subscription for Dollar General subscribers.
 *   Uses anonymized customer data from Dollar General and a financial institution.
 *   Matches customer records based on a Profile\_ID column and a Retro Date.
-*   Helps businesses assess financial behaviours, spending patterns, and creditworthiness.
+*   Helps businesses assess financial behaviors, spending patterns, and creditworthiness.
 ## → Jaco requirements
 1. Pipeline to run the usual bits (create project, kanon etc.) as well as new and updated SPs above
 ## → Technical Requirements
 🔗 [Tech Spec](https://omnisientworkspace.slack.com/docs/T018NR32PGV/F08DLFZ069Y)
 ## → Acceptance Criteria
 *   ✅ User able to use a registered dataset with email/phone/firstname/surname, retrodate and cust\_id
-*   ✅ FI project created for Dollar General and subscribers the predictive modelling template
+*   ✅ FI project created for Dollar General and subscribers the predictive modeling template
 *   ✅ USA only
 *   ✅ Where the project will automatically run, without failing:
 *   ✅ Customer records matched on a Profile\_ID column and a Retro Date
@@ -1748,7 +1748,7 @@ Will we be able to match on "buckets" of data with high scores?
 
 # 📝 Requirements
 ## → Context/Why
-The current wording is confusing and doesn't help users know what to do next to proceed with their financial inclusion / predictive modelling projects
+The current wording is confusing and doesn't help users know what to do next to proceed with their financial inclusion / predictive modeling projects
 * * *
 ## → High Level Flow
 🔗 Link to high-level Figjam flow here
@@ -1770,9 +1770,9 @@ N/A
 
 | ✅ Criteria | QA Comment / Verification | QA Ticket (If Applicable) |
 | ---| ---| --- |
-| New wording is displayed when there is an excess of 10m distinct id and date combinations in FI / DG Retail Modelling project setup | ✅ / ❌ |  |
+| New wording is displayed when there is an excess of 10m distinct id and date combinations in FI / DG Retail Modeling project setup | ✅ / ❌ |  |
 | Omnisient support receives an email instructing them of the issue for Financial Inclusion | ✅ / ❌ |  |
-| Omnisient support receives an email instructing them of the issue for Dollar General Retail Modelling | ✅ / ❌ |  |
+| Omnisient support receives an email instructing them of the issue for Dollar General Retail Modeling | ✅ / ❌ |  |
 
 * * *
 # ⚠️ Dependencies
@@ -1789,7 +1789,7 @@ N/A
 
 ## Email for Financial Inclusion to [support@omnisient.com](mailto:support@omnisient.com)
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/b5db1f7f-9266-42e4-8615-0987a455c876/image.png)
-## Email for Dollar General Predictive Modelling to [support@omnisient.com](mailto:support@omnisient.com)
+## Email for Dollar General Predictive Modeling to [support@omnisient.com](mailto:support@omnisient.com)
 ![](https://t9012824942.p.clickup-attachments.com/t9012824942/e5b9ac7b-2f13-4e3f-aa38-6b0eeb2fd9ff/image.png)
 # 🔮 Future Work
 _If applicable - this section contains new work items that have been spun out from this ticket_

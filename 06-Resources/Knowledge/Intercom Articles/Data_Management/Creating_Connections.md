@@ -8,7 +8,7 @@ Creating connections on the Omnisient platform allows companies to securely shar
 
 ## Before you start
 
-- **Permissions required:** Admin rights on your organisation's Omnisient account
+- **Permissions required:** Admin rights on your organization's Omnisient account
 - **Prerequisites:** The company you wish to connect with must be listed on the Omnisient platform
 
 ---
@@ -35,7 +35,7 @@ The partner company receives a notification of the connection request. They can 
 
 If the partner accepts, your company's admin must also approve the connection. Navigate to **Connections** and look for the pending connection, then click **Accept** to finalise.
 
-> Only users with admin rights can approve connection requests. Ensure the appropriate individuals in your organisation are handling these tasks.
+> Only users with admin rights can approve connection requests. Ensure the appropriate individuals in your organization are handling these tasks.
 
 ### Step 6: Private collaboration space established
 
@@ -88,7 +88,7 @@ Data Owners (subscription owners) can approve or decline the following project t
 | Project type | Description |
 |---|---|
 | **Overlap** | Compare customer datasets to identify shared and exclusive customers. |
-| **ACE** | Anonymised Campaign Engine — evaluates partnership value using Omnisient's data universe. |
+| **ACE** | Anonymized Campaign Engine — evaluates partnership value using Omnisient's data universe. |
 | **Financial Inclusion** | Bespoke credit scoring using retail features for thin-file and thick-file consumers. |
 | **BasketScore Retro Analysis** | Test pre-built BasketScore predictiveness against consumer data for credit risk assessment. |
 | **Predictive Modeling** | Predictive modeling capabilities. Available in the USA only. |
@@ -109,7 +109,7 @@ After both parties accept and a project is created:
 ## Best practices
 
 - **Clear communication:** Ensure both parties are aware of the connection request and the purpose of the collaboration before initiating.
-- **Verify permissions:** Only admins can accept or reject connection requests. Make sure the appropriate individuals in your organisation are handling these tasks.
+- **Verify permissions:** Only admins can accept or reject connection requests. Make sure the appropriate individuals in your organization are handling these tasks.
 - **Select datasets wisely:** Choose datasets that are relevant and necessary for the collaboration to maintain data security and privacy.
 
 ---

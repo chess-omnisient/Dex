@@ -93,7 +93,7 @@ Removing [diff_name] will:
 
 [If any files were modified:]
   Note: These files were modified after adoption:
-    - .claude/skills/meeting-prep/SKILL.md (you may have customised it)
+    - .claude/skills/meeting-prep/SKILL.md (you may have customized it)
 
 Continue? [Yes, remove] [Cancel]
 ```
@@ -134,4 +134,4 @@ Done. [diff_name] removed.
 - **Never delete files not in the adoption log.** The log is the single source of truth.
 - **Never delete without preview and confirmation.** Always show what will be removed first.
 - **If the adoption log is missing, stop.** Do not guess.
-- **Flag modified files.** If a skill was customised after adoption, warn before deleting.
+- **Flag modified files.** If a skill was customized after adoption, warn before deleting.

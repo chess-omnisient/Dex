@@ -70,7 +70,7 @@ If `python3` is not available on the machine, fall back to fetching `https://gal
 
 1. Resolve the handle from the argument (`@handle` or a profile URL both work - the script parses either).
 2. Run the bundled script with `--fetch-only --json`.
-3. On failure, relay the script's explanation and stop. Typical cases to recognise:
+3. On failure, relay the script's explanation and stop. Typical cases to recognize:
    - **Profile not found (exit 4):** the handle is wrong or the profile is not public. Tell the user exactly that, suggest checking the spelling and the profile page `https://heydex.ai/diff/<handle>/`.
    - **Network down (exit 3):** tell the user nothing was changed and to retry once they are online.
    - **Malformed bundle (exit 5):** the published profile is broken server-side; the user cannot fix this - tell them to let the author know.

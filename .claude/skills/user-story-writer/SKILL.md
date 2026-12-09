@@ -174,8 +174,8 @@ When [action],
 Then [expected result].
 
 ### Edge Cases
-- [Edge case 1] → Expected behaviour: [X]
-- [Edge case 2] → Expected behaviour: [X]
+- [Edge case 1] → Expected behavior: [X]
+- [Edge case 2] → Expected behavior: [X]
 
 ### Technical Notes
 - [Note for engineering – dependencies, constraints]

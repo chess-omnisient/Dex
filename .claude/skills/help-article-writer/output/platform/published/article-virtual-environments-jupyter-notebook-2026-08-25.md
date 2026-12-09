@@ -3,7 +3,7 @@ title: Virtual Environments in Jupyter Notebook
 status: draft
 author: chess@omnisient.com
 created: 2026-08-25
-collection: Analytics and Modelling
+collection: Analytics and Modeling
 article_shape: standalone
 ---
 

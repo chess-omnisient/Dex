@@ -33,7 +33,7 @@ discovery clue and must not become an activity.
   unreadable, duplicated, contradictory, or missing a required field. Never silently
   drop an unchecked deal or call it healthy.
 - Unknown value must be excluded from value totals and amount-share denominators;
-  never replace it with zero. An explicit zero remains eligible and is labelled.
+  never replace it with zero. An explicit zero remains eligible and is labeled.
 - Disclose denominator coverage for every rate, count, or percentage: discovered,
   checked, eligible, and excluded rows.
 - Keywords and silence are leads, not facts. Do not infer ghosting, churn, an absent

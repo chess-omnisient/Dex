@@ -82,7 +82,7 @@ Return an audit containing:
   contradictions;
 - a controlled experiment proposal with baseline/comparison, owner or `TBD`,
   guardrails, duration, and a measurable success measure; and
-- recommendations, clearly labelled as recommendations rather than human decisions,
+- recommendations, clearly labeled as recommendations rather than human decisions,
   with sources, confidence, unknowns, and contradictions exposed.
 
 ## Safety and write boundaries

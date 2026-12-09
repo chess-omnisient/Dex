@@ -157,7 +157,7 @@ The approval discipline is unchanged: after the user picks strategies, the skill
    - update the `test_public_surface...` expected `__all__` to include the two new ops (deliberate, reviewed).
    - add a `build_and_preview_conflict_resolution` → `execute_approved_conflict_resolution` → `rewind_adoption_by_receipt` round trip to `test_frozen_service_contract`, asserting request+response conform to the schema.
    - keep `test_api_version_is_present_and_frozen_in_schema` untouched and green (proves no version bump leaked in).
-2. **New op unit/behaviour tests** (mirror `test_adoption_transaction`):
+2. **New op unit/behavior tests** (mirror `test_adoption_transaction`):
    - take-theirs writes canonical bytes, produces a valid `AdoptionReceipt`, and rewind restores the user's edit.
    - keep-both writes both files atomically; rewind restores canonical edit + removes sidecar.
    - keep-both **refuses** when the sidecar exists (write-if-absent), leaving the vault untouched.

@@ -27,7 +27,7 @@ Read these resource files to ground all assessments in the team's own standards:
 1. **`06-Resources/User_Stories_and_Estimation.md`** – INVEST principles, story point scale (1–13+), good vs. bad story examples, acceptance criteria format
 2. **`06-Resources/Definition_of_Ready_and_Done.md`** – Definition of Ready checklist (validates stories are sprint-ready), Definition of Done (validates completion)
 3. **`06-Resources/Agile_Process.md`** – Sprint flow, backlog refinement process, ownership model (PO = what/why, Tech Lead = how)
-4. **`06-Resources/RICE_Framework.md`** – Prioritisation scoring (Reach, Impact, Confidence, Effort) with Omnisient extensions
+4. **`06-Resources/RICE_Framework.md`** – Prioritization scoring (Reach, Impact, Confidence, Effort) with Omnisient extensions
 5. **`06-Resources/Project_Epics.md`** – Existing epic structures and patterns for reference
 
 If any file is missing, proceed with built-in knowledge but note which references were unavailable.
@@ -202,7 +202,7 @@ Triggered when a story is too large (13+ points) or contains multiple user goals
 4. **By data variation** – Handle different data types or cases separately
 5. **By happy path vs. edge cases** – Core flow first, error handling as follow-up
 6. **By CRUD operation** – Separate create, read, update, delete
-7. **By platform** – If behaviour differs across frontend/backend/admin
+7. **By platform** – If behavior differs across frontend/backend/admin
 
 For each sub-story:
 - Write title and full story text
@@ -258,7 +258,7 @@ Create a structured markdown file with the full breakdown:
 [List any stories with Low confidence that need investigation first]
 
 ### RICE Scores (Optional)
-[If user requests prioritisation, score each epic/story using the RICE framework]
+[If user requests prioritization, score each epic/story using the RICE framework]
 ```
 
 **b) Save Location**
@@ -270,7 +270,7 @@ After presenting the breakdown, offer:
 1. "Want me to create these as tasks in your task backlog?" (uses Work MCP `work_mcp_create_task`)
 2. "Want me to create these in ClickUp?" (uses ClickUp MCP if connected)
 3. "Want to adjust any stories or estimates before we lock this down?"
-4. "Want me to run RICE scoring on these to help with prioritisation?"
+4. "Want me to run RICE scoring on these to help with prioritization?"
 
 ## Refinement Mode (`--refine`)
 

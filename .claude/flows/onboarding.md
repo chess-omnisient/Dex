@@ -47,7 +47,7 @@ responses. Remember that choice for the rest of onboarding.
 
 ## Calendar First (Before Step 1)
 
-Say: "Welcome to Dex. Before I ask you anything, let's connect your calendar — at the end of setup I'll show you your actual week, organised. It takes a few seconds, and you can skip it."
+Say: "Welcome to Dex. Before I ask you anything, let's connect your calendar — at the end of setup I'll show you your actual week, organized. It takes a few seconds, and you can skip it."
 
 This opening is separate from the eight validated profile steps. It must stay non-blocking.
 

@@ -94,9 +94,9 @@ Combine context into:
 - **Related Projects:** active projects connecting to this meeting, with status
   and relevance
 - **Recent History:** previous meetings, decisions, open follow-ups
-- **Integration Context:** labelled by source, only where something was found
+- **Integration Context:** labeled by source, only where something was found
 - **Semantic Connections:** thematically related past discussions
-- **Suggested Talking Points:** prioritised by importance
+- **Suggested Talking Points:** prioritized by importance
 - **Questions to Consider:** strategic questions for the meeting's goals
 
 ---

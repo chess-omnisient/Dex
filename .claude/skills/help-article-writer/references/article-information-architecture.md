@@ -37,7 +37,7 @@ configured, same as any other supported/available list in this doc set):
 | Uploading Data | Getting data into the platform — Server Connect, Desktop Connect |
 | Projects | Core analytical products — ACE, Financial Inclusion, BasketScore, and other project types |
 | Audience Selections and Activations | Building Selections and pushing them to activation channels |
-| Analytics and Modelling | In-platform analysis tools — SQLPad, Jupyter Notebook |
+| Analytics and Modeling | In-platform analysis tools — SQLPad, Jupyter Notebook |
 | Omnisient Platform (Web App) | Core UI/navigation — workspace layout, platform-wide functionality |
 | Admin and Settings | Organization, user, permission, and platform configuration management |
 | Trust Center | Data security, privacy, compliance, certifications |

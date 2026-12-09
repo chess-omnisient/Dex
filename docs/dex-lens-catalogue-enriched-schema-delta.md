@@ -1,12 +1,12 @@
-# Dex Lens catalogue v2 enriched schema delta
+# Dex Lens catalog v2 enriched schema delta
 
-**Purpose:** This is the exact cross-repository contract Dex Lens must implement before Dex Core may sign or publish a four-class catalogue.
+**Purpose:** This is the exact cross-repository contract Dex Lens must implement before Dex Core may sign or publish a four-class catalog.
 
 **Minimum compatible Lens release:** [`v0.1.9`](https://github.com/davekilleen/dex-lens/releases/tag/v0.1.9) (released 26 August 2026)
 
-**Lens release gate:** Satisfied. Lens `v0.1.9` tag commit `5815bcc8a26d2c4d615119703e15f132dc64ce79` exports the complete five-branch transition schema. The producer schema SHA-256 is `5bddeeca587ce50b22bd96b42ee4d45f12d039be0d9d233aa025e0ce904d42c7`; its released verifier accepts both the live legacy catalogue and Core's 114-entry enriched catalogue. The earlier `v0.1.8` boundary remains useful history: it produced 190 validation errors because `availability` and the class-specific shapes did not exist in that release.
+**Lens release gate:** Satisfied. Lens `v0.1.9` tag commit `5815bcc8a26d2c4d615119703e15f132dc64ce79` exports the complete five-branch transition schema. The producer schema SHA-256 is `5bddeeca587ce50b22bd96b42ee4d45f12d039be0d9d233aa025e0ce904d42c7`; its released verifier accepts both the live legacy catalog and Core's 114-entry enriched catalog. The earlier `v0.1.8` boundary remains useful history: it produced 190 validation errors because `availability` and the class-specific shapes did not exist in that release.
 
-**Core promotion status:** Core vendors the exact released producer schema at [the canonical Lens schema path](../core/lens-catalog/schemas/dex-lens-catalogue-v2.schema.json). The production generator used its separate `--enriched` path for the live signed catalogue version 5. Current source prepares the corrected 115-entry catalogue version 6 candidate; it is not published by this change. The checked-in [four-class preview catalogue](examples/dex-lens-catalog-enriched-preview.json) deliberately keeps its invalid sentinel signature and can never become a release asset.
+**Core promotion status:** Core vendors the exact released producer schema at [the canonical Lens schema path](../core/lens-catalog/schemas/dex-lens-catalog-v2.schema.json). The production generator used its separate `--enriched` path for the live signed catalog version 5. Current source prepares the corrected 115-entry catalog version 6 candidate; it is not published by this change. The checked-in [four-class preview catalog](examples/dex-lens-catalog-enriched-preview.json) deliberately keeps its invalid sentinel signature and can never become a release asset.
 
 ## 1. New closed enums
 
@@ -108,7 +108,7 @@ Required class fields:
 | `program_target` | non-empty `str`, maximum 512 characters; templates may retain their path token |
 | `run_at_load` | `bool` |
 
-The catalogue ID stays kebab-case (`dex-meeting-intel`); the literal launchd label is preserved separately as `automation_label` (`com.dex.meeting-intel`).
+The catalog ID stays kebab-case (`dex-meeting-intel`); the literal launchd label is preserved separately as `automation_label` (`com.dex.meeting-intel`).
 
 ### `SystemEngineCapabilityEntryV2`
 
@@ -148,29 +148,29 @@ Change `CatalogueV2.capabilities` to a tuple of the rollout-compatible union. Ke
 
 ## 4. Mandatory 0.1.9 transition compatibility
 
-Lens must release before Core publishes the enriched catalogue. Therefore the next compatible Lens release must accept both:
+Lens must release before Core publishes the enriched catalog. Therefore the next compatible Lens release must accept both:
 
-1. the current signed, skill-only catalogue, whose entries do not carry the three new fields; and
+1. the current signed, skill-only catalog, whose entries do not carry the three new fields; and
 2. the enriched discriminated entries.
 
 Define `LegacySkillCapabilityEntryV2` as the byte-for-byte current `CatalogueCapabilityEntryV2` model. During the transition, use:
 
 ```python
-CatalogueCapabilityEntryV2 = (
+CatalogCapabilityEntryV2 = (
     LegacySkillCapabilityEntryV2
     | EnrichedCatalogueCapabilityEntryV2
 )
 ```
 
-Do not make the new fields optional on MCP, automation, or engine entries. The legacy branch is closed and skill-shaped, so it cannot accidentally admit a classless non-skill entry. The exported JSON Schema must express this as `oneOf` with five closed branches. After every supported Core catalogue carries the enriched fields, a later Lens release may remove the legacy branch as a separate, explicit compatibility decision.
+Do not make the new fields optional on MCP, automation, or engine entries. The legacy branch is closed and skill-shaped, so it cannot accidentally admit a classless non-skill entry. The exported JSON Schema must express this as `oneOf` with five closed branches. After every supported Core catalog carries the enriched fields, a later Lens release may remove the legacy branch as a separate, explicit compatibility decision.
 
 ## 5. Exported schema changes
 
 In `scripts/export_catalogue_schema.py`, continue generating both:
 
 ```text
-schemas/dex-lens-catalogue-v2.schema.json
-schemas/dex-lens-catalogue-v2-dialect.schema.json
+schemas/dex-lens-catalog-v2.schema.json
+schemas/dex-lens-catalog-v2-dialect.schema.json
 ```
 
 Do not hand-edit the generated schema. Regenerate it from `SignedCatalogueEnvelopeV2.model_json_schema(...)` through `build_catalogue_schema()`.
@@ -228,7 +228,7 @@ Run at minimum:
 ```text
 python -m pytest tests -q
 python scripts/export_catalogue_schema.py
-git diff --exit-code -- schemas/dex-lens-catalogue-v2.schema.json schemas/dex-lens-catalogue-v2-dialect.schema.json
+git diff --exit-code -- schemas/dex-lens-catalog-v2.schema.json schemas/dex-lens-catalog-v2-dialect.schema.json
 ```
 
 Use the Lens repository's own virtual environment and command names if they differ.
@@ -237,11 +237,11 @@ Use the Lens repository's own virtual environment and command names if they diff
 
 1. **Complete:** Lens PR [#38](https://github.com/davekilleen/dex-lens/pull/38) merged the model, verifier, ranking, tests, and generated schemas.
 2. **Complete:** Lens `v0.1.9` was released from tag commit `5815bcc8a26d2c4d615119703e15f132dc64ce79`.
-3. **Complete:** The release tag, signed manifest, installable Linux artifact, schema hashes, live legacy catalogue, and enriched catalogue were independently re-verified from Core.
+3. **Complete:** The release tag, signed manifest, installable Linux artifact, schema hashes, live legacy catalog, and enriched catalog were independently re-verified from Core.
 4. **Complete in the Core promotion change:** The exact released producer schema replaces the old Lens schema and the proposal fixture is removed.
 5. **Complete in the Core promotion change:** The legacy Phase 1 generator validates against the transition schema.
 6. **Complete in the Core promotion change:** The enriched generator validates against the same schema and a test-signed 114-entry envelope verifies through the released Lens wheel.
-7. **Publication boundary:** The stable Core release workflow invokes `--enriched --sign` and writes the normal versioned/`latest` artifacts. It produced the live catalogue version 5 from Core v1.97.1; current source would produce the corrected version 6 candidate. The production signing key remains only in the protected release environment.
+7. **Publication boundary:** The stable Core release workflow invokes `--enriched --sign` and writes the normal versioned/`latest` artifacts. It produced the live catalog version 5 from Core v1.97.1; current source would produce the corrected version 6 candidate. The production signing key remains only in the protected release environment.
 8. **Current unpublished correction:** Core now discovers the optional Pipedrive server through the same canonical inventory, removes the held `/connect` skill from the active set, and represents the underlying connection manager as parked. The resulting version 6 candidate has 115 entries and 146 tools.
 
-`--enriched-preview` still refuses `--sign` and writes only `dex-lens-catalog-enriched-preview.json`. Production signing uses the distinct `--enriched` path, so an obviously labelled preview can never be uploaded accidentally.
+`--enriched-preview` still refuses `--sign` and writes only `dex-lens-catalog-enriched-preview.json`. Production signing uses the distinct `--enriched` path, so an obviously labeled preview can never be uploaded accidentally.

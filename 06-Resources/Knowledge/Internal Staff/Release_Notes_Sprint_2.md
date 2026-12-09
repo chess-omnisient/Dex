@@ -62,7 +62,7 @@ Overlap projects can be refreshed with updated data without needing to rebuild f
 
 Platform UX
 
-Date format standardised
+Date format standardized
 
 Consistent date formatting applied across web and desktop applications.
 
@@ -90,4 +90,4 @@ Direct data ingestion via Databricks now available, reducing data transfer frict
 
 Dataset type mapping
 
-Enhanced ability to edit transactional dataset type mappings for standardised seller formats.
+Enhanced ability to edit transactional dataset type mappings for standardized seller formats.

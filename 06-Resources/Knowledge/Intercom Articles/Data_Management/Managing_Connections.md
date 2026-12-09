@@ -8,7 +8,7 @@ This guide covers how to request a new connection with a partner company and how
 
 ## Before you start
 
-- **Permissions required:** Editor role with write access on your organisation's Omnisient account
+- **Permissions required:** Editor role with write access on your organization's Omnisient account
 - **Prerequisites:** The company you wish to connect with must be registered on the Omnisient platform
 
 ---
@@ -30,7 +30,7 @@ You will see the **All Connections** screen showing a table of your existing con
 5. Once the partner accepts, your company's admin must also approve the connection. Look for the connection with **Pending** status and click **Accept** to finalise.
 6. When both parties have accepted, the status changes to **Ready** and a private collaboration space is established for securely sharing datasets.
 
-> Only users with the appropriate permissions can approve incoming connection requests. Ensure the right people in your organisation are aware of pending requests.
+> Only users with the appropriate permissions can approve incoming connection requests. Ensure the right people in your organization are aware of pending requests.
 
 ---
 
@@ -40,7 +40,7 @@ You will see the **All Connections** screen showing a table of your existing con
 |--------|---------------|
 | **Requested** | You have submitted a connection request. It is being processed by the Omnisient team before reaching the partner. |
 | **Awaiting** | The connection request has been sent to the partner. Waiting for them to accept or decline. |
-| **Pending** | The partner has accepted, but your organisation still needs to approve the connection. |
+| **Pending** | The partner has accepted, but your organization still needs to approve the connection. |
 | **Ready** | Both parties have accepted. The connection is active and you can collaborate on datasets and projects. |
 | **Unavailable** | The connection cannot be established. The partner may not be listed on the platform. |
 | **Deactivated** | One of the parties declined the connection request. To reconnect, delete the deactivated connection and submit a new request. |
@@ -51,7 +51,7 @@ You will see the **All Connections** screen showing a table of your existing con
 
 The Actions column provides two controls for each connection:
 
-- **View** — Opens the connection detail view, showing the specifics of the relationship between your organisation and the connection partner.
+- **View** — Opens the connection detail view, showing the specifics of the relationship between your organization and the connection partner.
 - **Three-dot menu** — Depending on the connection status and your permissions, this allows you to **accept** or **request** a connection. These actions are only available to users with Editor (write access) permissions.
 
 ---
@@ -100,7 +100,7 @@ After requesting a connection:
 | Connection stuck on Awaiting | Partner has not responded to the invitation | Contact your account manager to follow up with the partner |
 | Connection shows Unavailable | Partner is not registered on Omnisient | Verify the partner is on the platform and submit a new request |
 | Connection shows Deactivated | One of the parties declined the request | Delete the deactivated connection and submit a new request from scratch |
-| Unable to approve a Pending connection | You do not have Editor/write permissions | Check your role with your organisation's admin |
+| Unable to approve a Pending connection | You do not have Editor/write permissions | Check your role with your organization's admin |
 | Connection request not appearing | Company name may have been entered incorrectly | Verify the spelling and submit a new request |
 | No subscription invitation received | Subscription has not been configured by Omnisient | Contact your account manager to confirm the subscription setup |
 

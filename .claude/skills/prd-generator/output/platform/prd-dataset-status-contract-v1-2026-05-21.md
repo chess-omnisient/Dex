@@ -228,7 +228,7 @@ stateDiagram-v2
 
 - **Blast radius:** A bug in composite status logic could incorrectly block `ready` on healthy datasets for all clients, or fail to surface failures silently. Both are high-severity outcomes.
 - **Backward compatibility:** The Web App must handle new parent states (`processing`, `degraded`) without breaking existing dataset views. UI changes must be additive.
-- **Migration safety:** Existing datasets with in-flight or historical failed children should be evaluated on first read post-deploy, not via a bulk migration. Define behaviour for pre-existing state at deploy time.
+- **Migration safety:** Existing datasets with in-flight or historical failed children should be evaluated on first read post-deploy, not via a bulk migration. Define behavior for pre-existing state at deploy time.
 - **Multi-tenancy:** All tenants are affected equally. No tenant-specific status logic.
 - **On-call burden:** Low — this simplifies status, reduces ambiguity. No new async jobs or polling. Badge rendering is synchronous.
 

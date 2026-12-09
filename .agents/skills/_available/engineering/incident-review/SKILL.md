@@ -81,7 +81,7 @@ Return a review containing:
 - prevention and detection actions with owner or `TBD`, proof measure, follow-up, and
   current status only when observed; and
 - source links, confidence, unknowns, contradictions, and a recommendation clearly
-  labelled as non-decision guidance.
+  labeled as non-decision guidance.
 
 ## Safety and write boundaries
 
@@ -95,7 +95,7 @@ incident evidence and avoid exposing sensitive details beyond the review need.
 
 Read back the completed review and reconcile every timeline row's timezone, ordering,
 source citation, impact statement, action owner, proof measure, and status with the
-source ledger. Re-check that hypotheses remain labelled and that no unsupported cause
+source ledger. Re-check that hypotheses remain labeled and that no unsupported cause
 or date entered the document.
 
 If a read or write fails, stop, report the failure and any partial output, and retain

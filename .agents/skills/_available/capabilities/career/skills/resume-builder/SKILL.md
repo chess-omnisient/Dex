@@ -825,7 +825,7 @@ If user mentions projects that exist in `04-Projects/`:
 ### Challenge Constructively
 
 **When user is vague:**
-> "I know it can be hard to remember exact numbers. Is there a source we can check? If not, you may provide a clearly labelled user-supplied estimate, or we can leave the metric unknown; I won't turn a guess into a fact."
+> "I know it can be hard to remember exact numbers. Is there a source we can check? If not, you may provide a clearly labeled user-supplied estimate, or we can leave the metric unknown; I won't turn a guess into a fact."
 
 **When user undersells:**
 > "The source ledger ([source ID], [source date]) records [user-confirmed scope] and [user-confirmed metric]. Is that scope accurate as of [as-of date]? If so, let's preserve the sourced wording in the bullet point; otherwise leave it Unknown."
@@ -909,7 +909,7 @@ If yes, create achievement files using the template from `System/Templates/Caree
   contradict one another, show the contradiction and ask the user which version
   to retain. Never invent metrics, employers, dates, responsibilities, quotes,
   or outcomes. Do not invent metrics to make a bullet sound stronger.
-- A user-supplied estimate must be labelled in the draft, for example
+- A user-supplied estimate must be labeled in the draft, for example
   `~30% (user-supplied estimate; not independently verified)`, and must never be
   presented as a sourced fact. If the user cannot support a metric, use a
   precise qualitative outcome or `unknown`.
@@ -936,7 +936,7 @@ If yes, create achievement files using the template from `System/Templates/Caree
 Before finalizing resume and LinkedIn profile, verify:
 
 ### Resume
-- [ ] Every metric is supported by a named source or visibly labelled as a user-supplied estimate
+- [ ] Every metric is supported by a named source or visibly labeled as a user-supplied estimate
 - [ ] Action verbs used consistently (varied, not repetitive)
 - [ ] No vague statements ("helped with", "assisted", "worked on", "responsible for")
 - [ ] Most recent roles have more detail than older roles
@@ -947,7 +947,7 @@ Before finalizing resume and LinkedIn profile, verify:
 - [ ] Professional tone throughout
 
 ### LinkedIn Profile
-- [ ] Headline fits the current cited platform limit, or the limit is labelled Unknown
+- [ ] Headline fits the current cited platform limit, or the limit is labeled Unknown
 - [ ] About section is first-person, conversational, compelling
 - [ ] Experience descriptions more detailed than resume (appropriate for platform)
 - [ ] Keywords included for target roles (SEO optimized)

@@ -23,7 +23,7 @@ at once.
 **What this fixes for you:**
 
 * **Dex Lens can now see the whole of Dex, area by area.** The published
-  capability catalogue now carries Dex's fourteen capability families —
+  capability catalog now carries Dex's fourteen capability families —
   meeting follow-through, proactive health and recovery, backup confidence,
   durable work memory and the rest — signed alongside the capabilities
   themselves. A Dex Lens checkup can tell you which of those areas your own
@@ -184,7 +184,7 @@ should have.
   lost — the difference between "tidied up" and "a month of your edits gone"
   is finally visible before anything happens.
 * **The between-updates refresh got the same protection.** Dex keeps the
-  instructions page in step with your protected block as you customise it;
+  instructions page in step with your protected block as you customize it;
   that background refresh now also declines to replace any line you typed
   directly, instead of quietly overwriting it.
 * **The health checkup warns you early.** Ask Dex for a checkup and it now
@@ -392,22 +392,22 @@ still working.
   limit, so a stuck step cannot sit silent. A repair that has already started
   either finishes or fails in place — it does not hang halfway.
 
-## [1.97.2] — 🔎 Dex Lens catalogue tells the complete release truth (2026-08-27)
+## [1.97.2] — 🔎 Dex Lens catalog tells the complete release truth (2026-08-27)
 
 Dex's architecture inventory could see the optional Pipedrive server and its 15 tools,
-but the catalogue used by Dex Lens could not. Separately, the catalogue described the
+but the catalog used by Dex Lens could not. Separately, the catalog described the
 general `/connect` doorway as available even though Core's security decision still holds
 that doorway back.
 
 **What this improves for you:**
 
 * **Dex Lens can account for all 11 connected-tool servers and 146 tools.** Core now
-  uses one source of truth for both its architecture inventory and its Lens catalogue.
+  uses one source of truth for both its architecture inventory and its Lens catalog.
 * **Held work is no longer presented as usable.** The underlying connection manager
   remains visible as parked groundwork, while the unreleased `/connect` instructions
   stay out of the active skill list.
-* **The next catalogue has a new identity.** The corrected enriched candidate is
-  catalogue version 6 with 115 entries. It is not published by this change.
+* **The next catalog has a new identity.** The corrected enriched candidate is
+  catalog version 6 with 115 entries. It is not published by this change.
 
 ## [1.97.1] — 🔎 Dex Lens can now see the wider Dex system (2026-08-26)
 
@@ -432,27 +432,27 @@ Chris Jackson found that a real version update left undo with nothing to act on.
 ### Dex Lens can now see the wider Dex system
 
 Dex Lens could see the skills that ship with Dex, but not the connected-tool servers,
-scheduled automations, or system engines around them. That made the catalogue accurate
+scheduled automations, or system engines around them. That made the catalog accurate
 but incomplete, and it left beta testers without a clear picture of which broader Dex
 capabilities were active, optional, or deliberately parked.
 
 **What this improves for you:**
 
-* **Dex Lens now receives the full 114-entry Dex catalogue.** It covers 95 skills,
+* **Dex Lens now receives the full 114-entry Dex catalog.** It covers 95 skills,
   10 connected-tool servers, five scheduled automations, and four system engines,
-  organised around the same eight jobs as before.
+  organized around the same eight jobs as before.
 * **Optional does not get mistaken for active.** The 29 dormant skills remain marked
   dormant, so Lens can explain that they exist without pretending they are installed.
 * **Parked work stays parked.** The ritual-intelligence engine appears for honest
   system awareness but cannot be recommended as an active capability.
-* **The trust boundary remains intact.** The catalogue is validated by the released
+* **The trust boundary remains intact.** The catalog is validated by the released
   Dex Lens contract and signed only inside Dex's protected release process.
 
-The Phase 2 catalogue review and the released Dex Lens v0.1.9 verifier shaped this release.
+The Phase 2 catalog review and the released Dex Lens v0.1.9 verifier shaped this release.
 
 ## [1.97.0] — 🔎 Dex Lens sees every active skill, and Obsidian setup tells the truth (2026-08-26)
 
-Dex Lens could show only a hand-curated slice of what Dex can do, so the catalogue
+Dex Lens could show only a hand-curated slice of what Dex can do, so the catalog
 fell behind the skills that actually ship. Separately, Obsidian setup could say its
 Mac background sync was working while it was repeatedly crashing, and a brand-new
 vault could have its placeholder pages or Dex's own product notes mistaken for
@@ -460,10 +460,10 @@ personal content during wiki-link setup.
 
 **What this improves for you:**
 
-* **Dex Lens now sees all 66 active Dex skills.** They are organised around eight
+* **Dex Lens now sees all 66 active Dex skills.** They are organized around eight
   clear jobs and come from the exact release people install. Vendor examples and
   dormant optional skills stay out instead of inflating the picture.
-* **The broader experimental catalogue stays closed.** Dex has a guarded preview
+* **The broader experimental catalog stays closed.** Dex has a guarded preview
   of automations, connected tools, and system engines, but this release does not
   sign or publish it before Lens can verify it safely.
 * **Obsidian background sync no longer calls a crash “installed.”** Setup pins a
@@ -472,7 +472,7 @@ personal content during wiki-link setup.
   files, and code examples are left alone, and recovery points at the exact safe
   copy instead of suggesting a history-rewriting command.
 
-The catalogue audit and two Obsidian setup failures shaped this release.
+The catalog audit and two Obsidian setup failures shaped this release.
 
 ## [1.96.8] — 🧰 Dex still knows who you are after an update, and Mail search checkup stops a false alarm (2026-08-21)
 
@@ -510,7 +510,7 @@ The promotion score could look confident while using made-up points. Skills were
 * **Mail search checkup tells the truth.** If the checkup cannot see your Mail folder, or the search index is missing, empty, or unreadable, it says so. It no longer calls that healthy.
 * **You can name Wispr as where meetings come from.** If that is your recorder, you can say so in settings. This does not connect Dex to Wispr or pull meetings on its own. It only stops rejecting the name.
 
-Two people reported the score and the Mail checkup. A contributor found the Wispr name after Dex already recognised their notes.
+Two people reported the score and the Mail checkup. A contributor found the Wispr name after Dex already recognized their notes.
 
 ## [1.96.5] — 🧰 A brand-new Dex folder can finish setup even if first install left no history (2026-08-14)
 
@@ -658,13 +658,13 @@ Thanks to Chris, who traced the missing-history symptom back to the generated va
 
 ## [1.96.1] — 🔎 Lens can read every role and planning capability (2026-08-13)
 
-The v1.96.0 catalogue was correctly signed but Lens refused it before deployment: two quarterly-planning requirements used Dex's internal underscore spelling instead of the public catalogue's hyphenated ID format. The canonical Lens URL stayed on the already-proven v1.95.2 catalogue, so nobody received the rejected file.
+The v1.96.0 catalog was correctly signed but Lens refused it before deployment: two quarterly-planning requirements used Dex's internal underscore spelling instead of the public catalog's hyphenated ID format. The canonical Lens URL stayed on the already-proven v1.95.2 catalog, so nobody received the rejected file.
 
 **What this fixes for you:**
 
-* **The complete 55-capability catalogue now uses the exact contract Lens reads.** Quarterly planning and review keep their real room dependency, expressed as the valid `quarter-goals-room-enabled` requirement.
-* **The producer now catches this class of mismatch before signing.** Host requirements must use Lens catalogue IDs, duplicates are refused, and the exported cross-repository schema carries the same identifier and uniqueness rules as Lens's runtime verifier.
-* **The correction supersedes the rejected signed file honestly.** Catalogue version 3 replaces version 2 rather than rewriting the published v1.96.0 artifact.
+* **The complete 55-capability catalog now uses the exact contract Lens reads.** Quarterly planning and review keep their real room dependency, expressed as the valid `quarter-goals-room-enabled` requirement.
+* **The producer now catches this class of mismatch before signing.** Host requirements must use Lens catalog IDs, duplicates are refused, and the exported cross-repository schema carries the same identifier and uniqueness rules as Lens's runtime verifier.
+* **The correction supersedes the rejected signed file honestly.** Catalog version 3 replaces version 2 rather than rewriting the published v1.96.0 artifact.
 
 ## [1.96.0] — 🧭 Lens can now find the Dex built for your role (2026-08-12)
 
@@ -674,13 +674,13 @@ Dex Lens is the private guide that looks at your own AI setup and suggests usefu
 
 * **Lens can recommend a role pack instead of a generic pile of commands.** It now understands work such as account planning, campaign review, architecture decisions, month-end close, customer health, operational metrics, and design-system review. Those skills remain off until you choose to adopt them.
 * **Optional rooms are visible without pretending they are standalone switches.** Career and quarterly-planning skills are presented as the bundles they really are, including the setup and connected tools each room needs.
-* **Every new recommendation says what is and is not proved.** All thirty additions have shipped instructions and adoption support, but none is labelled behaviourally verified yet. Lens will show them as *supported* until a real workflow test earns the stronger label.
+* **Every new recommendation says what is and is not proved.** All thirty additions have shipped instructions and adoption support, but none is labeled behaviorally verified yet. Lens will show them as *supported* until a real workflow test earns the stronger label.
 * **The thinner role skills now have real working methods.** Seventeen short prompts were expanded with source discipline, explicit uncertainty, role-specific calculations or review methods, human authority boundaries, and recovery checks. Thirteen already-deep skills had their remaining evidence and safety gaps closed.
-* **A changed dormant skill can no longer slip into the catalogue or an optional room.** Role packs resolve through Dex's release catalogue, while room skills carry exact current and published prior-release identities so a legitimate upgrade works without treating custom bytes as Dex-owned. Activation checks every source and target before changing anything, records the exact mutations, and rolls its bounded changes back if a later step fails.
+* **A changed dormant skill can no longer slip into the catalog or an optional room.** Role packs resolve through Dex's release catalog, while room skills carry exact current and published prior-release identities so a legitimate upgrade works without treating custom bytes as Dex-owned. Activation checks every source and target before changing anything, records the exact mutations, and rolls its bounded changes back if a later step fails.
 * **Career evidence and resume exports now stop at the human boundary.** The career hook surfaces a sourced candidate instead of silently saving it, and asks before any evidence is added. Resume exports use a new filename when one already exists, verify the saved bytes, and never overwrite the earlier file.
-* **Setup now survives an interruption without pretending it finished.** Onboarding and room changes reject links or malformed paths before touching the vault and refuse to continue when the lifecycle authority cannot run. Each bounded stage uses Dex's durable transaction record: a hard stop is recovered on restart, the completion marker appears only after the substantive setup is in place, and a committed catalogue adoption can rebuild a receipt lost in the final instant. Receipts name every committed transaction and every path that actually changed.
+* **Setup now survives an interruption without pretending it finished.** Onboarding and room changes reject links or malformed paths before touching the vault and refuse to continue when the lifecycle authority cannot run. Each bounded stage uses Dex's durable transaction record: a hard stop is recovered on restart, the completion marker appears only after the substantive setup is in place, and a committed catalog adoption can rebuild a receipt lost in the final instant. Receipts name every committed transaction and every path that actually changed.
 
-Lens still works the same way at the trust boundary: it reads the signed public catalogue, examines the person's own system locally, and offers advice. It does not receive their private working material or apply a recommendation for them.
+Lens still works the same way at the trust boundary: it reads the signed public catalog, examines the person's own system locally, and offers advice. It does not receive their private working material or apply a recommendation for them.
 
 ## [1.95.2] — 🔎 Dex Lens now sees more of the work Dex can help with (2026-08-12)
 
@@ -688,11 +688,11 @@ Dex Lens is the private guide that looks at your own AI setup and suggests usefu
 
 **What this changes for you:**
 
-* **Lens can make much more useful suggestions.** It can now recognise the routines around closing a day or week, preparing for and closing a meeting, following through on commitments, recording decisions, starting an initiative, understanding your market, and recovering your work when something goes wrong.
-* **The proof labels now mean what they say.** A capability is called *verified* only when a test exercises that capability itself. Tests that check its instructions or a related safety mechanism are still useful, but Lens calls them *supported* instead. A missing or vague evidence link stops the catalogue from being published at all.
+* **Lens can make much more useful suggestions.** It can now recognize the routines around closing a day or week, preparing for and closing a meeting, following through on commitments, recording decisions, starting an initiative, understanding your market, and recovering your work when something goes wrong.
+* **The proof labels now mean what they say.** A capability is called *verified* only when a test exercises that capability itself. Tests that check its instructions or a related safety mechanism are still useful, but Lens calls them *supported* instead. A missing or vague evidence link stops the catalog from being published at all.
 * **Nothing starts changing your own setup.** Lens remains a private, read-only guide. It does not send your working material to Dex or apply a recommendation for you.
 
-### 🧪 The catalogue is tested before a release can burn a version number
+### 🧪 The catalog is tested before a release can burn a version number
 
 The signed list that Lens downloads is now rehearsed in the same release environment before a version is created. Dex also checks its update-repair route from the messy kind of terminal environment a real person uses, rather than only from an unusually clean test setup. Those checks make a failed release stop before it can appear ready to download.
 
@@ -825,7 +825,7 @@ the same day quietly got no preparation at all.
 
 ### 🔒 A safety check that could not start now starts
 
-Dex's automatic behaviours — including the guard that refuses dangerous commands — were
+Dex's automatic behaviors — including the guard that refuses dangerous commands — were
 found using a location relative to wherever you happened to be working. Run something
 from a subfolder and the guard could not launch: a safety control that was quietly not
 there. Every one is now anchored to the project itself, and a test stops a relative path
@@ -859,7 +859,7 @@ Thanks to Jim, who checked all nine conditions by hand against both his real vau
 
 ## [1.93.3] — 🗣️ Tell Dex something's broken however you like (2026-08-11)
 
-Setup now promises that if something goes wrong you can just say so in your own words. That promise needed the other half: Dex reliably recognising a description of a fault as a fault. Until now it leaned on you using the words "report this" or running the command — which is exactly the homework the whole feature was built to remove.
+Setup now promises that if something goes wrong you can just say so in your own words. That promise needed the other half: Dex reliably recognizing a description of a fault as a fault. Until now it leaned on you using the words "report this" or running the command — which is exactly the homework the whole feature was built to remove.
 
 **What this fixes for you:**
 
@@ -908,7 +908,7 @@ Dex's rescue bridge — the one-time tool that gets a very old install updating 
 **What this fixes for you:**
 
 * **The bridge gets past its own front door.** Clearing the surroundings removed the setting that tells a program which characters and alphabet to expect, and the language Dex runs on quietly put its own replacement back. The bridge saw a setting it hadn't put there, assumed something had interfered, and stopped. It now asks for that replacement not to happen, and pins character handling directly instead — so the clean start it asks for is the clean start it gets.
-* **Two harmless leftovers no longer halt an update.** Apple's system stamps a text-encoding marker onto every program it runs, and there is no way to switch that off. The bridge now recognises that marker, and the character setting above, for what they are — the machine's own housekeeping, not something that arrived with you — while still refusing anything that could genuinely redirect an update somewhere else.
+* **Two harmless leftovers no longer halt an update.** Apple's system stamps a text-encoding marker onto every program it runs, and there is no way to switch that off. The bridge now recognizes that marker, and the character setting above, for what they are — the machine's own housekeeping, not something that arrived with you — while still refusing anything that could genuinely redirect an update somewhere else.
 * **If it ever does stop, the message is worth something.** The single line it prints now says plainly that your vault is untouched and that the line itself is everything the Dex team needs in order to fix it.
 
 Thanks to Jim, whose measurements pinned the cause exactly — including that it would have happened on any Mac, not only his.
@@ -929,7 +929,7 @@ If you gave Dex an AI key so meetings get analyzed in the background, that key s
 **What this fixes for you:**
 
 * **Only you can read your key file now.** Every place Dex creates or updates that file makes it private to your account, and the checkup (`/dex-doctor`) safely tightens an existing file that was left open — without reading or changing anything inside it. In the two cases where fixing it automatically would be wrong — the file belongs to a different account, or it's a shortcut-style link to a file elsewhere — the checkup reports the problem and gives you the exact command instead of guessing.
-* **The checkup stops calling a configured key "missing."** The health check now looks in the same place the background features actually read the key from, so a key you've already set up is recognised instead of reported absent. The key itself never appears in any report or log — the check only confirms one exists.
+* **The checkup stops calling a configured key "missing."** The health check now looks in the same place the background features actually read the key from, so a key you've already set up is recognized instead of reported absent. The key itself never appears in any report or log — the check only confirms one exists.
 * **Advice that no longer points you wrong.** Wherever Dex tells you to add an AI key, it now also tells you to keep that file private — and it's honest that Dex's encrypted credential storage doesn't yet feed these background features, so the file is still the right place for now. Moving those keys into encrypted storage is a separate, deliberately unhurried piece of work.
 
 Thanks to Chris, whose report mapped the whole problem — including the parts this release fixes and the deeper move it defers.
@@ -941,7 +941,7 @@ The update-rescue guide (the page that helps when `/dex-update` refuses) sent so
 **What this fixes for you:**
 
 * **The guide now checks your vault's shape first.** Installs where Dex's code already lives in its own private store were being pointed at a manual Git route that cannot work for them (its first command fails on those vaults); they're now sent straight to the supported one-time bridge, whatever version they're on.
-* **The oldest versions go to the bridge, never the old manual route.** A detailed report showed that versions before v1.62 hit a safety refusal the manual route can never satisfy — and that forcing past that refusal silently deleted three of the reporter's personal files (recovered from their own backup, nothing lost). The guide now says plainly: if you see that refusal, stop and use the bridge, which recognises those exact older versions and protects personal files by design.
+* **The oldest versions go to the bridge, never the old manual route.** A detailed report showed that versions before v1.62 hit a safety refusal the manual route can never satisfy — and that forcing past that refusal silently deleted three of the reporter's personal files (recovered from their own backup, nothing lost). The guide now says plainly: if you see that refusal, stop and use the bridge, which recognizes those exact older versions and protects personal files by design.
 
 ## [1.89.0] — 🪟 Windows stops raising false alarms (2026-08-10)
 
@@ -1104,7 +1104,7 @@ network outages instead of giving up.
   bridge still accepts only the pre-declared immutable release.
 * **Current installations retry a closed offline release proof once.** Dex uses
   only the time left inside the original proof window, then rechecks the tag,
-  commit, tree, channel, catalogue, and package identity before any preview.
+  commit, tree, channel, catalog, and package identity before any preview.
 * **Every other failure still stops safely.** Wrong identities, changed
   evidence, filesystem problems, and a second network failure are never
   explained away or turned into an update.
@@ -1132,24 +1132,24 @@ summary visible while keeping session starts calm.
 * **Existing installations get it automatically.** The first refresh stays
   quietly in a preparing state, with no new notification controls to configure.
 
-## [1.81.17] — 🧭 Historic checks now recognise what older releases actually shipped (2026-08-05)
+## [1.81.17] — 🧭 Historic checks now recognize what older releases actually shipped (2026-08-05)
 
 The final public Mac fleet stopped before testing one old semantic release because
-that release predates Dex's release catalogue. The adjacent immutable package
+that release predates Dex's release catalog. The adjacent immutable package
 completed both update hops, showing that the stop was in the fleet proof rather
 than the customer update path.
 
 **What this fixes for you:**
 
 * **Older semantic releases are judged by the files they actually shipped.** When
-  an exact historic release genuinely predates the catalogue, Dex can use its
+  an exact historic release genuinely predates the catalog, Dex can use its
   verified updater files as evidence instead of requiring a file that never
   existed.
 * **The newest public release joins the historic proof set.** Both v1.81.16
   identities are tested through the exact immutable v1.81.16 first hop before
   the distinct v1.81.17 follow-up.
 * **Missing or altered proof still stops safely.** An unreadable or malformed
-  catalogue, changed updater files, or a mismatched release identity is still
+  catalog, changed updater files, or a mismatched release identity is still
   rejected before a journey starts.
 * **Historic support still has to be earned.** This release removes the narrow
   proof-controller blocker, but Dex will claim support only after the freshly
@@ -1269,7 +1269,7 @@ two-step updater and a real Mac gate to prove it.
 
 **What this fixes for you:**
 
-* **Known historic releases are recognised by their exact identities.** Dex can
+* **Known historic releases are recognized by their exact identities.** Dex can
   accept the verified v1.51, v1.61, v1.62, and archived v1.65 shapes used by the
   release fleet, while unfamiliar or altered installs still stop safely.
 * **Each update hop is exercised on a real Mac.** The release gate runs the
@@ -1298,7 +1298,7 @@ one-time bridge existed solely inside the release it was meant to help install.
   may no longer count a journey that silently lends the old install unreleased
   updater code. Personal files remain outside the bridge's write boundary.
 
-## [1.81.6] — 🪜 Historic Mac upgrades recognise every known release shape (2026-07-31)
+## [1.81.6] — 🪜 Historic Mac upgrades recognize every known release shape (2026-07-31)
 
 The full historic sweep found eight exact older Mac release shapes where the
 updater stopped safely. This release teaches the bridge those verified layouts
@@ -1307,7 +1307,7 @@ without turning unknown installations into guesses.
 **What this fixes for you:**
 
 * **The eight known historic layouts have a supported route forward.** Dex
-  recognises their exact release identities and can move them onto the protected
+  recognizes their exact release identities and can move them onto the protected
   two-step update path.
 * **Unknown layouts still stop before personal files change.** Compatibility is
   granted only to the old release shapes proven by the fleet evidence.
@@ -1399,7 +1399,7 @@ verified foundation package itself was unchanged.
 
 Dex 1.81.0 gave recent older installations a safe bridge back onto the protected
 update route. This deliberately separate follow-up proves that the bridge
-foundation can recognise, fetch, and deliver its own successor from the public
+foundation can recognize, fetch, and deliver its own successor from the public
 release channel.
 
 **What this means for you:**
@@ -1441,7 +1441,7 @@ needed a technical rescue.
   it verified and explain each excluded item separately, while still refusing to
   write a Capsule when the full safety contract is not met.
 * **Daily review stays in the conversation you started.** It no longer forces a
-  second thread, and it recognises a review that already exists for the day.
+  second thread, and it recognizes a review that already exists for the day.
 * **Meeting closeout can find notes from more than one provider.** Notes such as
   ClickUp AI are found wherever they legitimately live, and the closeout is written
   back to that source note rather than copied into a competing record.
@@ -1541,14 +1541,14 @@ Last week I made Quarter Goals and Career optional — off unless you asked for 
 
 * **Goals and Career come with Dex again.** Both are set up from the start for a new vault, starter pages included. If you'd never expressed a preference either way, they're switched back on for you too.
 * **A choice you made stays your choice.** If you ever turned either one on or off — during setup or afterwards — that decision stands, and nothing here overrides it in either direction. You can still switch any of them off with `/manage-capabilities`, and switching one off never deletes what you've already written.
-* **Dex recognises its own pages again.** The starter goals page and the career evidence page ship with Dex once more, so when you write into them, an update knows what it's looking at instead of treating your work as a stray file it daren't touch.
+* **Dex recognizes its own pages again.** The starter goals page and the career evidence page ship with Dex once more, so when you write into them, an update knows what it's looking at instead of treating your work as a stray file it daren't touch.
 * **Setup stops asking.** It used to put three yes/no questions to you about rooms you hadn't seen yet, right when you were trying to get started. All three now simply come with Dex, and setup tells you so in a sentence.
 
 Thanks to Amit, who reported this and worked out exactly what had happened.
 
 ### 🔧 Updating Dex actually works again
 
-This one is humbling. To find out why updates felt untrustworthy, I took five real copies of Dex — today's version, and installs frozen at four older moments, loaded with real notes and real customisations — and ran each one's genuine update against the live product, step by step, the way you would. The reassuring part first: **across all five, not one byte of anyone's notes was ever at risk.** Every time something hard-stopped, it was the safety machinery correctly refusing to guess. The embarrassing part: nearly everything *around* that machinery was failing people.
+This one is humbling. To find out why updates felt untrustworthy, I took five real copies of Dex — today's version, and installs frozen at four older moments, loaded with real notes and real customizations — and ran each one's genuine update against the live product, step by step, the way you would. The reassuring part first: **across all five, not one byte of anyone's notes was ever at risk.** Every time something hard-stopped, it was the safety machinery correctly refusing to guess. The embarrassing part: nearly everything *around* that machinery was failing people.
 
 **What this fixes for you:**
 
@@ -1556,7 +1556,7 @@ This one is humbling. To find out why updates felt untrustworthy, I took five re
 * **A far-behind Dex can always hear about updates.** Older versions gave up if too many releases had come out since theirs, and a second, deeper limit was weeks away from silencing *every* copy, including brand-new ones. Both limits are gone from this version onwards — being years behind will never again mean being told nothing. I'm also cleaning up the leftover duplicate release markers from the old build bug, which is what lets older installs start hearing announcements again on their own.
 * **The checkup stops telling healthy setups they're broken.** This was a chorus of false alarms, several firing on every install in the world: an overnight check that flagged a file which wasn't missing, a demand for a software piece the installer never provides, six of Dex's own files reported as suspiciously modified when they were untouched, your own task list described as a "modified Dex file", and two "broken skills" that have never existed — with advice to run an update that couldn't fix them. After a successful update, this chorus would tell you the update had *failed* and offer to undo it. Every one of these now tells the truth.
 * **One bad moment no longer haunts you.** If a single update check failed — say you were offline — the checkup reported Dex as broken forever after, even once everything was fine. A later success now clears the old failure on its own.
-* **Machines with unusual setups are believed.** If your tools live somewhere non-standard, Dex's checkup used to declare the whole setup broken. It now finds your tools where they actually are, checks them properly, and only then passes judgement.
+* **Machines with unusual setups are believed.** If your tools live somewhere non-standard, Dex's checkup used to declare the whole setup broken. It now finds your tools where they actually are, checks them properly, and only then passes judgment.
 * **Updating from an old Dex finishes the job.** An older copy updating the old way used to land "half-arrived": the new machinery present but not switched on, features silently off, five skills gone without a word — under a message saying "✅ Update successful!". The checkup now notices that state and completes it, reconnecting what you had, without ever touching your notes.
 
 Thanks again to Amit, whose three precise bug reports started all of this — every one of them is fixed in this release.
@@ -1565,7 +1565,7 @@ Thanks again to Amit, whose three precise bug reports started all of this — ev
 
 * **An optional calendar that teaches Dex your rhythm** over your first few weeks, and Dex now **learns which days you actually work** rather than assuming Monday to Friday.
 * **Company pages arrive switched on for new vaults** — existing setups stay exactly as they are.
-* **Setup got smarter**: it recognises more of the tools you already use, offers meeting notes earlier, and mentions `/connect` so you know it exists.
+* **Setup got smarter**: it recognizes more of the tools you already use, offers meeting notes earlier, and mentions `/connect` so you know it exists.
 * **The connections list tells the truth**: a wrongly-claimed "reviewed" integration and inflated tool counts on the live page are corrected.
 * **Installing Dex is one line**: the front page now leads with a single command that sets everything up.
 
@@ -1591,7 +1591,7 @@ Both of these came from one user's bug report, and both only affect people who'v
 
 * **Old problems stop being reported as though they're happening right now.** Dex keeps a log of things that have gone wrong. Nothing ever cleared it, so a checkup could tell you your setup was broken because of something that failed weeks ago and was fixed long since. Problems now fade into history after 30 days — and anything that went wrong on a version of Dex you've already moved past is treated as history immediately. When Dex does report a problem, it now tells you the date it happened, so you can see at a glance whether it's news.
 * **Dex admits when it couldn't look, instead of reporting all clear.** If that log couldn't be read at all, the checkup used to come back clean. It now says plainly that it couldn't check — a checkup that can't see something should say so, not reassure you.
-* **Setups on an older version can find updates again.** If you were on an older version of Dex, the update check could get permanently stuck: no version, no explanation, nothing useful, every single time. It was looking for a small file that older versions never had. Dex now recognises an older setup for what it is and gets on with the check.
+* **Setups on an older version can find updates again.** If you were on an older version of Dex, the update check could get permanently stuck: no version, no explanation, nothing useful, every single time. It was looking for a small file that older versions never had. Dex now recognizes an older setup for what it is and gets on with the check.
 * **The update message is finally readable.** It used to open with a warning that Dex "has not authenticated its publisher", followed by two forty-character codes. It now simply tells you a newer version is available, links you to the release notes, and says to run `/dex-update` when you're ready. The technical detail is still there in `/dex-doctor` for anyone who wants it. Dex still never updates itself without you.
 
 **Why this slipped past me:** every test I had imagined someone who'd installed Dex that morning — current, with no history behind them. Both of these problems only bite people with months of real use. Dex is now tested against genuinely old versions, and against a clock wound forward, so this kind of thing gets caught before you ever see it.
@@ -1629,40 +1629,40 @@ One honest note: on the command line these sign-ins aren't shielded from other s
 
 ## [1.76.1] — 🔧 A quiet strengthening under the hood (2026-07-27)
 
-Nothing changes in what you see or do. This is internal hardening of the customisation-rebuild feature that shipped in 1.76.0.
+Nothing changes in what you see or do. This is internal hardening of the customization-rebuild feature that shipped in 1.76.0.
 
 **What changed, honestly:**
 
 * **The rebuild now goes through the same single safety gate as everything else.** Every change Dex makes to your vault is meant to pass through one guarded door, so a single place can back it up, check it, and (in future) ask your permission. The new rebuild step had been reaching the file-writing engine through a second path; it now goes through the one door like everything else — which means any future safety, consent, or audit check automatically covers the rebuild too.
 * **An interrupted rebuild now has a proper recovery route.** If a rebuild step is stopped partway, Dex can now converge it safely through that same door. Previously that recovery only existed in internal tests.
 
-I re-proved the whole rebuild end to end on a real, heavily-customised vault through the actual update journey before shipping. No behaviour changed for you — this only makes the foundation harder to get wrong later.
+I re-proved the whole rebuild end to end on a real, heavily-customized vault through the actual update journey before shipping. No behavior changed for you — this only makes the foundation harder to get wrong later.
 
-## [1.76.0] — 🪄 Dex can now rebuild your customisations on a new version — with your say-so at every step (2026-07-27)
+## [1.76.0] — 🪄 Dex can now rebuild your customizations on a new version — with your say-so at every step (2026-07-27)
 
-Yesterday gave customised setups a guided update with a protected snapshot (the Capsule). Today the rebuild goes live: `/dex-update` can now carry your customisations forward onto the new version — proven end-to-end on a real, heavily-customised vault before being offered to anyone.
+Yesterday gave customized setups a guided update with a protected snapshot (the Capsule). Today the rebuild goes live: `/dex-update` can now carry your customizations forward onto the new version — proven end-to-end on a real, heavily-customized vault before being offered to anyone.
 
 **What this does for you:**
 
-* **Dex rebuilds what you built.** After an update, Dex proposes how each of your customisations maps onto the new version, rebuilds them in a safe staging area, and checks them — showing you the verdict for each one honestly: verified, needs your eyes, or can't be safely verified.
+* **Dex rebuilds what you built.** After an update, Dex proposes how each of your customizations maps onto the new version, rebuilds them in a safe staging area, and checks them — showing you the verdict for each one honestly: verified, needs your eyes, or can't be safely verified.
 * **You approve every step, freshly.** Nothing goes live until you've seen exactly what will be written and said yes to *that exact* preview. An earlier yes never counts for a later step.
 * **It's undoable while its snapshot is retained.** Every activation is snapshotted first (Dex keeps your three most recent) and can be rewound byte-for-byte, as long as the rebuilt files haven't been changed since. Dex tells you plainly when a rewind is and isn't available.
-* **Upfront about its limits.** Anything Dex can't verify — a script it can't safely test, a customisation whose contents it isn't allowed to read — is marked for your review, never silently "migrated". And if a step is interrupted mid-flight, Dex now knows exactly how to recover it.
+* **Upfront about its limits.** Anything Dex can't verify — a script it can't safely test, a customization whose contents it isn't allowed to read — is marked for your review, never silently "migrated". And if a step is interrupted mid-flight, Dex now knows exactly how to recover it.
 
-## [1.75.2] — 🏠 Your notes get their own home, and Dex learns to guide customised setups through it (2026-07-26)
+## [1.75.2] — 🏠 Your notes get their own home, and Dex learns to guide customized setups through it (2026-07-26)
 
-This is the release I asked heavily-customised users to wait for. Two big things land together: the move that separates Dex itself (the part updates replace) from your notes (the part updates must never touch) is now proven and guided — and if you've customised Dex, `/dex-update` now walks you through updating without losing track of anything you've built.
+This is the release I asked heavily-customized users to wait for. Two big things land together: the move that separates Dex itself (the part updates replace) from your notes (the part updates must never touch) is now proven and guided — and if you've customized Dex, `/dex-update` now walks you through updating without losing track of anything you've built.
 
 **The move, proven on a real vault:**
 
 * **Tested on a real vault before being offered to anyone.** Before this reached users, I rehearsed the whole move on full copies of a genuine, seven-month-old working vault — including deliberately pulling the plug halfway through — and confirmed the undo put every file back exactly as it was. That rehearsal caught four real problems, all fixed here: Dropbox users were wrongly turned away, very large vaults could fail near the finish line, file names with accents (like "Häfele") could wrongly stop the move, and on the rare setup where Dex does have to say no, it now explains the quick fix instead of just refusing.
 
-**The guided journey for customised setups:**
+**The guided journey for customized setups:**
 
-* **`/dex-update` now offers a guided path if you've customised Dex.** It shows you the full inventory of what you've changed, explains what the update will touch, and walks you through step by step. Plain setups keep the same quick update as before.
-* **Your customisations get a protected snapshot first.** Before anything changes, Dex offers to create a **Capsule** — a protected local record of the evidence of every customisation. It lives inside your vault, is never uploaded, survives the update, and is only created after a fresh, explicit yes — with a receipt.
+* **`/dex-update` now offers a guided path if you've customized Dex.** It shows you the full inventory of what you've changed, explains what the update will touch, and walks you through step by step. Plain setups keep the same quick update as before.
+* **Your customizations get a protected snapshot first.** Before anything changes, Dex offers to create a **Capsule** — a protected local record of the evidence of every customization. It lives inside your vault, is never uploaded, survives the update, and is only created after a fresh, explicit yes — with a receipt.
 * **Dex Doctor watches over it.** The deep checkup verifies your Capsule is intact, says so honestly when it can't, and any future session knows how to resume an interrupted journey properly.
-* **What this deliberately doesn't do yet:** Dex does not rebuild your customisations automatically on the new version. That ships only after it passes rehearsals on genuinely heavily-customised real setups — your Capsule is the foundation it will build on.
+* **What this deliberately doesn't do yet:** Dex does not rebuild your customizations automatically on the new version. That ships only after it passes rehearsals on genuinely heavily-customized real setups — your Capsule is the foundation it will build on.
 
 **A second look at how your app sign-ins are stored** (the connections feature is still closed to users; this is groundwork):
 
@@ -1675,7 +1675,7 @@ This is the release I asked heavily-customised users to wait for. Two big things
 
 Still no change to day-to-day use for connections — and the `/connect` doorway stays deliberately closed until it passes an independent security review. Also in this release: a fix so DexDiff workflow sharing publishes to the right place.
 
-## [1.75.1] — 🔍 Dex Doctor now knows exactly what you've customised (2026-07-24)
+## [1.75.1] — 🔍 Dex Doctor now knows exactly what you've customized (2026-07-24)
 
 *(This is the v1.75.0 feature release, re-cut: v1.75.0's packaging step was incomplete, so its update bundle never published. Nothing else changed.)*
 
@@ -1683,12 +1683,12 @@ If you've made Dex your own — edited a built-in skill, added your own scripts 
 
 **What this does for you:**
 
-* **A full inventory of your customisations, on demand.** Run `/dex-doctor` and its deep check now works out — file by file, against the exact version you installed — what's standard Dex, what you changed, what you added, and what depends on what (a skill you edited that calls a script you wrote, which reads from a folder you renamed).
-* **It changes nothing.** This is a read-only report. Doctor never edits, moves, or "fixes" your customisations — it shows you the map so you can update with your eyes open.
+* **A full inventory of your customizations, on demand.** Run `/dex-doctor` and its deep check now works out — file by file, against the exact version you installed — what's standard Dex, what you changed, what you added, and what depends on what (a skill you edited that calls a script you wrote, which reads from a folder you renamed).
+* **It changes nothing.** This is a read-only report. Doctor never edits, moves, or "fixes" your customizations — it shows you the map so you can update with your eyes open.
 * **It refuses to guess.** If Dex can't verify exactly which version you're on, it says "I can't tell you what you've changed" instead of showing a falsely reassuring zero. I'd rather Dex admit uncertainty than hand you a wrong all-clear right before an update.
 * **Your secrets stay out of it.** Credential files and keys are excluded before they're ever read — nothing sensitive appears in the report, and I attacked this with independent adversarial reviews (which caught and closed a real leak path before release) to make sure.
 
-This is step one of the guided upgrade for customised setups I posted about — the piece that rebuilds your tailoring on new versions is coming behind its own safety gates.
+This is step one of the guided upgrade for customized setups I posted about — the piece that rebuilds your tailoring on new versions is coming behind its own safety gates.
 
 ## [1.74.0] — 🔌 Groundwork: connecting your other tools, tested against the real world (2026-07-24)
 
@@ -1955,7 +1955,7 @@ Dex now has the internal groundwork needed for a future opt-in test version. Its
 
 ## [1.59.0] — ⏱️ Dex stops calling a working feature "broken" just because your Mac was slow to start it (2026-07-13)
 
-Dex's health check gave built-in services just 1.5 seconds to wake up. On a slower or busy machine, a service could still be starting normally when Dex labelled it broken. Those services now get a fair eight-second window, with enough room in the overall check for the slower start to finish without changing the usual quick path.
+Dex's health check gave built-in services just 1.5 seconds to wake up. On a slower or busy machine, a service could still be starting normally when Dex labeled it broken. Those services now get a fair eight-second window, with enough room in the overall check for the slower start to finish without changing the usual quick path.
 
 **What this fixes for you:**
 
@@ -2025,7 +2025,7 @@ Dex's release checks were rigorous but invisible once a release reached you. Eac
 
 * **The proof is tied to one release.** The page names the exact version, the exact snapshots of the code it was built from and published as, when it was checked, and which build produced it.
 * **Every check tells the truth.** Checks the successful build actually ran are marked passed; checks that only apply while a change is being proposed are marked plainly as not applicable and not run. Missing evidence stays unknown.
-* **A failed later build cannot rewrite history.** The published page remains labelled as the last successful release build, so it never claims to describe newer code that failed.
+* **A failed later build cannot rewrite history.** The published page remains labeled as the last successful release build, so it never claims to describe newer code that failed.
 
 ---
 
@@ -2887,7 +2887,7 @@ This is powered by [QMD](https://github.com/tobi/qmd), an open-source local sear
 
 Part of the philosophy with Dex is to stay on top of the best open-source tools so you don't have to. When something like QMD comes along that genuinely makes the experience better, I build it in — you run one skill and your existing workflows get smarter.
 
-**Smart setup, not one big pile.** When you run `/enable-semantic-search`, Dex looks through your vault and recommends purpose-built search areas based on what you've actually built — people pages, meeting notes, projects, goals. Each area comes with a short description of what that content is, which sharpens the results a lot. Generic tools dump everything into one big pile. Dex tells your search engine how your vault is actually organised.
+**Smart setup, not one big pile.** When you run `/enable-semantic-search`, Dex looks through your vault and recommends purpose-built search areas based on what you've actually built — people pages, meeting notes, projects, goals. Each area comes with a short description of what that content is, which sharpens the results a lot. Generic tools dump everything into one big pile. Dex tells your search engine how your vault is actually organized.
 
 As your vault grows, Dex notices. Created your first few company pages? Next time you run `/daily-plan`, it'll suggest: "You've got enough accounts for a dedicated collection now — want me to create one?" Your search setup evolves with your vault.
 

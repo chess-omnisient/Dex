@@ -89,7 +89,7 @@ This is the only update route allowed to add this missing Dex-owned registration
 Never edit `.mcp.json` directly, replace an existing server entry, or treat the
 earlier update approval as approval for this connection change.
 
-## Deeply customised setup
+## Deeply customized setup
 
 Before applying an update, collect the deep Doctor report with
 `python3 core/utils/doctor.py --deep`. JSON is stdout-only; progress is stderr.
@@ -100,7 +100,7 @@ If the collector itself fails to run: that IS the
 finding. Report it first, with the error. Use that report to decide whether to offer this
 branch. Offer it when `customization_assessment.completeness` is `OK` and
 `customization_assessment.identity.customization_count` is at least 1, or when the user says
-they have customised Dex heavily. If the verified count is zero, follow the normal lightweight update
+they have customized Dex heavily. If the verified count is zero, follow the normal lightweight update
 path and do not mention this branch. If completeness is `UNKNOWN`, or the report has no
 `customization_assessment`, show Doctor's uncertainty
 and do not infer a zero count. When Doctor returns `partial: true`, show the observed
@@ -114,7 +114,7 @@ Render what the assessment found through `/dex-doctor` Step 3b's authority rules
 all four returned groups. Explain that this journey inventories what the user changed,
 preserves the evidence in a protected snapshot called the Capsule, guides the update through
 the existing approval flow, and then offers the rebuild with this exact promise: “rebuilds
-your customisations on the new version, shows you anything it can't safely carry forward,
+your customizations on the new version, shows you anything it can't safely carry forward,
 and the declared write set is previewed and snapshotted; rewind remains available while its
 snapshot is retained among the newest three and the activated files remain unchanged.”
 

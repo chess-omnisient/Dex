@@ -1,6 +1,6 @@
-# Dex Lens catalogue — Wave 2 audit sheet
+# Dex Lens catalog — Wave 2 audit sheet
 
-**Status:** audit only. No catalogue entries authored. Awaiting design-owner review before any
+**Status:** audit only. No catalog entries authored. Awaiting design-owner review before any
 registry authoring begins.
 **Audited against:** `origin/main` @ `9fab1a45`, Core v1.95.0.
 **Date:** 2026-08-12.
@@ -19,14 +19,14 @@ happens: a line-by-line pass over every skill Dex ships, sorting each one into *
 **What the audit found, in four sentences:**
 
 1. Dex ships **81 real skills** plus **27 role-specific skills** that stay dormant until a
-   user adopts them. Of the 81, I recommend **18 for Wave 2**, flag **6 as genuine judgement
+   user adopts them. Of the 81, I recommend **18 for Wave 2**, flag **6 as genuine judgment
    calls**, and recommend **51 be honestly left out** (mostly borrowed third-party skills,
    one-time connection setup, and Dex's own maintenance plumbing).
 2. **Two assumptions in the starting brief turned out to be wrong**, and both change the plan:
-   the role packs are *not* already pinned in the catalogue — the catalogue builder actively
+   the role packs are *not* already pinned in the catalog — the catalog builder actively
    refuses them — and the three backup skills cannot be merged into a single tidy entry,
    because the builder requires one entry per skill folder, named identically.
-3. **A separate problem showed up that matters more than any of the above:** the catalogue as
+3. **A separate problem showed up that matters more than any of the above:** the catalog as
    it stands today would fail to build. One of the six approved capabilities (`dex-doctor`)
    has a stale fingerprint, because its file was edited after the fingerprints were recorded
    and no automated check noticed. This affects the *existing* six, not the expansion, and it
@@ -46,11 +46,11 @@ Every number below was measured against the working tree at `9fab1a45`, not infe
 
 | Claim in the starting brief | Verified result |
 |---|---|
-| "about 82 active skills" | **82 directories** under `.claude/skills/`, of which **81 are real skills** with a valid `SKILL.md`. The 82nd, `.claude/skills/integrations/`, is a reference-document folder (`README.md` plus three `integrate-*.md` files) with no `SKILL.md` — not a skill, not a catalogue candidate. |
+| "about 82 active skills" | **82 directories** under `.claude/skills/`, of which **81 are real skills** with a valid `SKILL.md`. The 82nd, `.claude/skills/integrations/`, is a reference-document folder (`README.md` plus three `integrate-*.md` files) with no `SKILL.md` — not a skill, not a catalog candidate. |
 | "plus 10 dormant role packs" | **9 role packs** under `.claude/skills/_available/` (`customer-success`, `design`, `engineering`, `finance`, `leadership`, `marketing`, `operations`, `product`, `sales`) holding **27 skills**. Separately, `_available/capabilities/` holds **2 optional rooms with skills** (`career` → 3 skills, `quarter_goals` → 2 skills). The portable contract (`packages/dex-contracts/dist/portable-vault.contract.json`) declares **3 rooms**: `career`, `companies` (zero skills), `quarter_goals`. So: 9 packs + 3 contract rooms, not 10 packs. |
 | "registry already pins their dormant skills" | **False.** `core/lens-catalog/registry.json` contains six entries, all tranche-1, and zero role-pack entries. The builder additionally *forbids* dormant paths (see the blocker below). |
-| Skill metadata is catalogue-ready | **81 of 81** active skills have YAML frontmatter with a single-line `description:` field, so the builder's summary extraction (`_skill_description`) succeeds for all of them. **81 of 81** are tracked by git and none is a symlink, so the builder's tracking and regular-file checks pass for all of them. |
-| Evidence availability | Every active skill can satisfy the builder's mandatory `evidence` array via a `runtime-path` reference to its own `SKILL.md`. **Behavioural** test evidence is much thinner and was checked per candidate below. |
+| Skill metadata is catalog-ready | **81 of 81** active skills have YAML frontmatter with a single-line `description:` field, so the builder's summary extraction (`_skill_description`) succeeds for all of them. **81 of 81** are tracked by git and none is a symlink, so the builder's tracking and regular-file checks pass for all of them. |
+| Evidence availability | Every active skill can satisfy the builder's mandatory `evidence` array via a `runtime-path` reference to its own `SKILL.md`. **Behavioral** test evidence is much thinner and was checked per candidate below. |
 
 Headroom is not a constraint: the vendored schema allows up to **300 capabilities** and **80
 job groups**. The limit on Wave 2 is editorial quality, not schema capacity.
@@ -59,10 +59,10 @@ job groups**. The limit on Wave 2 is editorial quality, not schema capacity.
 
 ## Three findings that change the plan
 
-### 1. 🚩 The catalogue does not build today — `dex-doctor`'s fingerprint is stale
+### 1. 🚩 The catalog does not build today — `dex-doctor`'s fingerprint is stale
 
 The registry records a content fingerprint (`sha256`) and byte size for each capability's
-source file, and the builder refuses to produce a catalogue if the real file no longer matches.
+source file, and the builder refuses to produce a catalog if the real file no longer matches.
 `dex-doctor/SKILL.md` has drifted:
 
 ```
@@ -76,7 +76,7 @@ save-insight         pinned=  2658 actual=  2658  OK
 REAL REGISTRY: generator FAILED -> entry 3 source does not match its declared sha256 or byte_size
 ```
 
-*Cause, traced:* the pins were refreshed on 2026-08-11 (`56958586`, "Refresh Lens catalogue
+*Cause, traced:* the pins were refreshed on 2026-08-11 (`56958586`, "Refresh Lens catalog
 source pins"). PR #432 (`2bef8ee1`, "Troubleshooting home for /dex-doctor and /feedback")
 edited `dex-doctor/SKILL.md` on 2026-08-12, after the refresh.
 
@@ -172,12 +172,12 @@ folder name in every case, because the builder requires it.
 
 | # | Capability id | Path | Proposed job | Why include | Uncertainty |
 |---|---|---|---|---|---|
-| 1 | `daily-review` | `.claude/skills/daily-review/SKILL.md` | `plan-my-work`, `compound-learning` | Closes the loop `daily-plan` opens; the paired half of a routine Lens already describes. Behavioural evidence: `test_learning_capture_command_name.py`, `test_review_retirement.py`. | None. Strongest Wave 2 candidate. |
+| 1 | `daily-review` | `.claude/skills/daily-review/SKILL.md` | `plan-my-work`, `compound-learning` | Closes the loop `daily-plan` opens; the paired half of a routine Lens already describes. Behavioral evidence: `test_learning_capture_command_name.py`, `test_review_retirement.py`. | None. Strongest Wave 2 candidate. |
 | 2 | `week-review` | `.claude/skills/week-review/SKILL.md` | `plan-my-work`, `compound-learning` | Same pairing logic for `week-plan`; explicitly avoids fake completion percentages, which is a genuine quality differentiator worth stating. Evidence: `test_review_retirement.py`, `test_instruction_honesty.py`. | None. |
-| 3 | `commitments` | `.claude/skills/commitments/SKILL.md` | `stay-on-top-of-commitments` (new) | Reconciles promises made and asks received into owner/due/source, confirmation-gated. Strong evidence: `test_commitments_skill.py` pins the load-bearing behaviour and the skill ships its own `evals/trigger-cases.yaml`. | None. |
-| 4 | `meeting-prep` | `.claude/skills/meeting-prep/SKILL.md` | `process-meetings` | The before-half of the meeting job Lens already covers; 12 KB of real workflow. | Evidence is `runtime-path` plus incidental mentions in `test_instruction_honesty.py`. No dedicated behavioural test — the entry must not imply one. |
+| 3 | `commitments` | `.claude/skills/commitments/SKILL.md` | `stay-on-top-of-commitments` (new) | Reconciles promises made and asks received into owner/due/source, confirmation-gated. Strong evidence: `test_commitments_skill.py` pins the load-bearing behavior and the skill ships its own `evals/trigger-cases.yaml`. | None. |
+| 4 | `meeting-prep` | `.claude/skills/meeting-prep/SKILL.md` | `process-meetings` | The before-half of the meeting job Lens already covers; 12 KB of real workflow. | Evidence is `runtime-path` plus incidental mentions in `test_instruction_honesty.py`. No dedicated behavioral test — the entry must not imply one. |
 | 5 | `meeting-closeout` | `.claude/skills/meeting-closeout/SKILL.md` | `process-meetings` | The immediately-after-half: locks decisions, owners and personal commitments while fresh. Dedicated test: `test_meeting_closeout_skill.py`. | None. |
-| 6 | `triage` | `.claude/skills/triage/SKILL.md` | `stay-on-top-of-commitments` (new) | Routes orphaned inbox files and scattered checkboxes into the right project/person/goal. A real, recognisable pain. | `runtime-path` evidence only. |
+| 6 | `triage` | `.claude/skills/triage/SKILL.md` | `stay-on-top-of-commitments` (new) | Routes orphaned inbox files and scattered checkboxes into the right project/person/goal. A real, recognizable pain. | `runtime-path` evidence only. |
 | 7 | `project-health` | `.claude/skills/project-health/SKILL.md` | `plan-my-work` | Scans active projects for blockers and next actions — the "what's stuck" question. | Smallest Wave 2 candidate at 2.6 KB. Worth a read-through for depth before authoring; `runtime-path` evidence only. |
 | 8 | `decision-log` | `.claude/skills/decision-log/SKILL.md` | `decide-and-record` (new) | Captures a decision with context, options, rationale and a review date, then finds it again. Shipped active *and* listed as an official catalog item. Evidence: `test_lifecycle_official_capabilities.py`, `test_adoption_effective_behavior.py`. | A stale 1.4 KB duplicate remains at `_available/leadership/decision-log/`. The active 4.5 KB version is the real one; the audit must pin the active path. |
 | 9 | `delegate-check` | `.claude/skills/delegate-check/SKILL.md` | `stay-on-top-of-commitments` (new) | Reviews open delegations — what was handed off, to whom, status, next nudge. Same dual active/catalog status as above. | Same stale `_available/leadership/` duplicate caveat. |
@@ -188,16 +188,16 @@ folder name in every case, because the builder requires it.
 | 14 | `journal` | `.claude/skills/journal/SKILL.md` | `compound-learning` | Morning/evening/weekly journaling with a genuine on/off toggle. | `runtime-path` evidence only. Overlaps candidate 15 — see below. |
 | 15 | `weekly-reflection` | `.claude/skills/weekly-reflection/SKILL.md` | `compound-learning` | Guided reflection on what energised versus drained, and one change for next week. Distinct from `week-review`: how work *felt*, not what got done. Evidence: `test_adoption_effective_behavior.py`, `test_lifecycle_official_capabilities.py`. | **Overlap risk.** `journal`, `weekly-reflection` and `week-review` are three adjacent reflective surfaces. Three separate entries may read as padding. Design-owner call: ship all three with sharply differentiated `value` text, or drop `journal`. Stale `_available/leadership/` duplicate also exists. |
 | 16 | `backup-setup` | `.claude/skills/backup-setup/SKILL.md` | `keep-my-work-recoverable` (new) | Automatic verified backups with tiered retention. Evidence: `test_backup_vault.py` (engine, installer and restore), `test_doctor.py`. | Requires a synced folder or cloud provider — must be stated as a prerequisite, not glossed. |
-| 17 | `backup-now` | `.claude/skills/backup-now/SKILL.md` | `keep-my-work-recoverable` (new) | On-demand verified backup before a risky change. Same evidence. | Small (1.7 KB) but the behaviour is bounded and complete; small is honest here. |
+| 17 | `backup-now` | `.claude/skills/backup-now/SKILL.md` | `keep-my-work-recoverable` (new) | On-demand verified backup before a risky change. Same evidence. | Small (1.7 KB) but the behavior is bounded and complete; small is honest here. |
 | 18 | `backup-restore` | `.claude/skills/backup-restore/SKILL.md` | `keep-my-work-recoverable` (new) | Proves a backup actually restores, without ever overwriting the live vault. Same evidence. | The strongest of the three — "we prove the restore works" is exactly the claim most self-built systems cannot make. |
 
 **Evidence-quality caveat, stated once and applied to all 18.** Automated name-matching from
 skill id to test file is a lower bound, not a verdict: `save-insight` matched zero test files by
 name yet is legitimately backed by `test_learning_capture_command_name.py`, and conversely
 `test_nudge_calendar.py` mentions many skill names only incidentally in calendar-invite strings
-and is **not** behavioural coverage for any of them. Every `evidence` array authored in Wave 2
+and is **not** behavioral coverage for any of them. Every `evidence` array authored in Wave 2
 must be hand-verified by reading the referenced test and confirming it exercises the claimed
-behaviour. Where only `runtime-path` evidence exists, the entry should say so plainly — the
+behavior. Where only `runtime-path` evidence exists, the entry should say so plainly — the
 schema's `verified`/`supported` levels exist precisely so an entry can be honest about this.
 
 ---
@@ -215,7 +215,7 @@ Each has a recommendation. All six are mechanically eligible; the question is ed
 | `scrape` | `.claude/skills/scrape/SKILL.md` | **Exclude** | Depends on Scrapling, which is explicitly *not* part of the default install. Advertising a capability that ships switched off, backed by an optional third-party dependency, is exactly the kind of claim the CFO test rejects. |
 | `dex-level-up` | `.claude/skills/dex-level-up/SKILL.md` | **Exclude** | Recommends unused Dex features — it is Dex's own adoption surface. Lens already performs this function for the user's own system, so the entry would be self-referential. |
 
-Net effect if all six recommendations are accepted: **Wave 2 = 20 entries** (18 + `enable-semantic-search` + `xray`), catalogue total **26**.
+Net effect if all six recommendations are accepted: **Wave 2 = 20 entries** (18 + `enable-semantic-search` + `xray`), catalog total **26**.
 
 ---
 
@@ -237,10 +237,10 @@ source type. All paths below are relative to `.claude/skills/_available/`.
 | `leadership/` | `decision-log`, `delegate-check`, `weekly-reflection` | **Already active and shipped by default** — promoted to Wave 2 above. The `_available/leadership/` copies are stale ~1.4–1.6 KB leftovers superseded by the richer active versions. Wave 3 should treat this pack as empty. |
 | `capabilities/career/` (contract room) | `career-setup` (14.8 KB), `career-coach` (29.5 KB), `resume-builder` (29.6 KB) | Deepest content in the entire dormant set. Activated via the portable contract and `/manage-capabilities`, a *different* mechanism from the role packs — likely needs separate handling from the 9 packs. |
 | `capabilities/quarter_goals/` (contract room) | `quarter-plan` (9.4 KB), `quarter-review` (12.9 KB) | Quarterly tier of the planning hierarchy `daily-plan`/`week-plan` already represent in tranche 1. Arguably the highest-value deferred pair, and awkward to leave out of a "plan my work" story long-term. |
-| `capabilities/companies` (contract room) | none | Declared by the contract with zero skills. Not a catalogue candidate. |
+| `capabilities/companies` (contract room) | none | Declared by the contract with zero skills. Not a catalog candidate. |
 
 **Honesty check for Wave 3, worth flagging now:** 15 of the 27 role-pack skills are under
-2 KB. A catalogue entry with a `value` line, prerequisites, trade-offs and a portable brief
+2 KB. A catalog entry with a `value` line, prerequisites, trade-offs and a portable brief
 attached to a 1.5 KB skill risks the entry promising more than the skill delivers. Wave 3
 should include a depth pass, not just an authoring pass — and it may honestly conclude that
 some thin skills should be deepened before they are advertised, or left out.
@@ -313,7 +313,7 @@ advertises Dex's own updater.
 `diff-list`, `diff-profile`, `diff-remove`
 
 **Reason:** these serve people building Dex, not people using it. The `diff-*` family manages
-publishing and adopting Dex customisation diffs; `skill-score` grades a skill against the
+publishing and adopting Dex customization diffs; `skill-score` grades a skill against the
 internal authoring rubric. Presenting internal tooling as user capability is precisely the kind
 of breadth-over-substance move the CFO test is meant to catch.
 
@@ -371,7 +371,7 @@ Honest accounting of what was and was not executed.
 
 | Check | Command | Result |
 |---|---|---|
-| Lens catalogue builder unit tests | `python3 -m pytest core/tests/test_dex_lens_catalog_generation.py -q` | **16 passed.** Note: these build against a synthetic fixture tree, not the real registry — see finding 1. |
+| Lens catalog builder unit tests | `python3 -m pytest core/tests/test_dex_lens_catalog_generation.py -q` | **16 passed.** Note: these build against a synthetic fixture tree, not the real registry — see finding 1. |
 | Real-registry build (audit probe) | builder's `_build_catalogue` invoked against the real tree | **FAILED** — `dex-doctor` pin drift. Pre-existing on `main`, not caused by this branch. This is the finding, not a regression. |
 | Include/exclude classification completeness | scripted assertion over `.claude/skills/` | **81 of 81 classified, zero duplicates, zero unclassified.** |
 | Skill metadata readability | scripted frontmatter parse | **81 of 81** have a builder-readable single-line `description:`; **81 of 81** git-tracked, zero symlinks. |
@@ -405,7 +405,7 @@ Full CI runs on the pull request; nothing above should be read as a substitute f
 ## What the design owner is being asked to decide
 
 1. **Wave 2 scope** — accept the 18 recommended includes, and rule on the 6 borderline cases
-   (my recommendation nets 20 entries, catalogue total 26).
+   (my recommendation nets 20 entries, catalog total 26).
 2. **The reflective overlap** — `journal`, `weekly-reflection` and `week-review` are three
    adjacent surfaces. Ship all three with sharply differentiated value text, or drop `journal`?
 3. **`know-my-market` as a single-occupant aisle** — accept now, or defer to Wave 3?

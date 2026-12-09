@@ -86,7 +86,7 @@ This feature moves KANON from a silent infrastructure component to a user-contro
 
 | Metric | Current | Target | Confidence |
 |--------|---------|--------|:----------:|
-| User visibility into KANON field risk at project creation | 0% (no UI exists) | 100% of projects on KANON-analysed datasets | H |
+| User visibility into KANON field risk at project creation | 0% (no UI exists) | 100% of projects on KANON-analyzed datasets | H |
 | Reusable pre-groomed dataset views created via UI | 0 | Available for all My Datasets with KANON1 results | H |
 | Project abandonment / support escalations due to unexpected KANON2 drops | [PLACEHOLDER — no baseline logged] | Measurable reduction within 2 sprints post-launch | M |
 | Compliance audit evidence (user-acknowledged risk review) | None | Logged per project, per dataset version | H |

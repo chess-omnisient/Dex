@@ -826,7 +826,7 @@ Most productivity tools are static: you configure them once, use them forever. T
 
 ### Over-promising timelines without checking capacity
 **Pattern:** Committing to dates in meetings without consulting eng
-**Root cause:** Pressure to satisfy stakeholders + optimism bias
+**Root cause:** Pressure to satisfy stakeholders + optimizm bias
 **How to prevent:** Always respond "Let me check with the team" in meetings
 **Trigger:** When someone asks "Can you ship this by Friday?"
 ```

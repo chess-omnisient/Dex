@@ -136,7 +136,7 @@ not in any item) assessed through the real
 verified release catalog through /dex-update, then reassess." Twice circular:
 
 1. **The Capsule exists to make `/dex-update` safe** for a customized vault
-   (`CHANGELOG.md` v-entry "Your customisations get a protected snapshot
+   (`CHANGELOG.md` v-entry "Your customizations get a protected snapshot
    first", and the whole of `docs/plans/2026-07-24-customization-migration-mcp.md`).
    The blocked state is precisely "cannot create the Capsule", so the guidance
    routes the user through the unprotected update — where release-owned files
@@ -175,7 +175,7 @@ assessment's baseline.
 
 - No weakening of the fail-closed vocabulary. `UNKNOWN` stays the honest
   answer wherever proof is genuinely absent; this design adds proof sources,
-  never optimism.
+  never optimizm.
 - No second verification stack. Tag, origin, tree and manifest verification
   reuse `apply_update`'s existing functions; byte comparison reuses
   `release_bytes_match`. New crypto or new trust roots are out.

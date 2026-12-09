@@ -1,0 +1,101 @@
+{
+ "team": "Customer Success",
+ "start": "2026-11-23",
+ "end": "2027-01-15",
+ "show_contacts": false,
+ "holidays": {
+  "SA": {
+   "2026-12-16": "Day of Reconciliation",
+   "2026-12-25": "Christmas Day",
+   "2026-12-26": "Day of Goodwill",
+   "2027-01-01": "New Year’s Day"
+  },
+  "India": {
+   "2026-12-25": "Christmas Day",
+   "2027-01-01": "New Year’s Day"
+  }
+ },
+ "groups": [
+  {
+   "name": "Data Science",
+   "people": [
+    {
+     "name": "Don",
+     "leave": [
+      "2026-11-01..2026-12-11"
+     ],
+     "note": "Off until 11 Dec"
+    },
+    {
+     "name": "Hendrie",
+     "leave": [
+      "2026-11-27..2026-12-28"
+     ],
+     "note": "Off 27 Nov, back 29 Dec"
+    },
+    {
+     "name": "Stef",
+     "leave": [
+      "2026-12-14..2027-01-03"
+     ],
+     "note": "Off 14 Dec, back 4 Jan"
+    },
+    {
+     "name": "Karabo",
+     "leave": [
+      "2026-12-14..2027-01-03"
+     ],
+     "note": "Off 14 Dec, back 4 Jan"
+    },
+    {
+     "name": "Sumit",
+     "note": "Working throughout",
+     "region": "India"
+    }
+   ]
+  },
+  {
+   "name": "Support",
+   "people": [
+    {
+     "name": "Sharon",
+     "leave": [
+      "2026-12-24",
+      "2026-12-31"
+     ]
+    },
+    {
+     "name": "Neels",
+     "leave": [
+      "2026-12-02",
+      "2026-12-17..2026-12-24",
+      "2026-12-31..2027-01-13"
+     ]
+    },
+    {
+     "name": "Marcia",
+     "leave": [
+      "2026-12-28..2027-01-11"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "CoE",
+   "people": [
+    {
+     "name": "Chess",
+     "leave": [
+      "2026-12-14..2027-01-03"
+     ]
+    },
+    {
+     "name": "Aimee",
+     "leave": [
+      "2026-12-14..2027-01-03"
+     ]
+    }
+   ]
+  }
+ ]
+}

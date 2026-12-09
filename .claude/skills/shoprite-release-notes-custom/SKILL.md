@@ -108,7 +108,7 @@ Before formatting, strip out:
 - Bugs that were internally identified rather than client-raised, unless global and high-impact
 - All ClickUp ticket links and IDs. Internal reference only, never shown to the client
 
-Flag anything that's a **pre-announcement** (upcoming change, migration, new environment not yet live). These go in a clearly labelled **Upcoming Changes** section, never mixed into delivered work.
+Flag anything that's a **pre-announcement** (upcoming change, migration, new environment not yet live). These go in a clearly labeled **Upcoming Changes** section, never mixed into delivered work.
 
 If something is ambiguous (decision pending, TBC, awaiting a session outcome), don't guess. List it separately and ask the user how to handle it rather than silently including or excluding it.
 

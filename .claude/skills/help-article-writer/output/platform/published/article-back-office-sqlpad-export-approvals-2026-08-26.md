@@ -4,7 +4,7 @@ status: draft
 author: chess@omnisient.com
 created: 2026-08-26
 collection: Back Office
-collection_note: "'Back Office' isn't in article-information-architecture.md's documented Collection table (Getting Started, Datasets, Uploading Data, Projects, Audience Selections and Activations, Analytics and Modelling, Omnisient Platform/Web App, Admin and Settings, Trust Center, Contact Omnisient). It's a real, established Intercom collection (parent_id 19703896) with 4 sibling articles: Back Office: Reports, Back Office: Companies, Back Office: Users Admin, Back Office: PII Leaks. Flagging per the doc's own guidance rather than reclassifying — worth adding to the taxonomy doc as a deliberate decision, not silently absorbing into Analytics and Modelling."
+collection_note: "'Back Office' isn't in article-information-architecture.md's documented Collection table (Getting Started, Datasets, Uploading Data, Projects, Audience Selections and Activations, Analytics and Modeling, Omnisient Platform/Web App, Admin and Settings, Trust Center, Contact Omnisient). It's a real, established Intercom collection (parent_id 19703896) with 4 sibling articles: Back Office: Reports, Back Office: Companies, Back Office: Users Admin, Back Office: PII Leaks. Flagging per the doc's own guidance rather than reclassifying — worth adding to the taxonomy doc as a deliberate decision, not silently absorbing into Analytics and Modeling."
 article_shape: standalone
 intercom_article_id: 16391390
 intercom_url: https://help.omnisient.com/en/articles/16391390-back-office-sqlpad-export-approvals

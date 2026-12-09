@@ -43,7 +43,7 @@ Hi all,
 @<Name> flagged a Sev 1 <when>. <How it was found, in a clause>, he/they found that <what happens, in plain terms>.
 
 Root cause
-<What the underlying cause actually is, technically but without jargon a non-engineer would stumble on.> <Whether this is a new defect or long-standing default behaviour.> It is Sev 1 because <the reason the severity is justified>, and it affects <scope: who and where>.
+<What the underlying cause actually is, technically but without jargon a non-engineer would stumble on.> <Whether this is a new defect or long-standing default behavior.> It is Sev 1 because <the reason the severity is justified>, and it affects <scope: who and where>.
 
 Exposure
 <What the flaw reaches, and the bound on it: what it does NOT reach.> We have not received any client reports of this issue and are handling it internally for now. Exploiting it requires <what it actually takes>, rather than being reachable through "ordinary use".

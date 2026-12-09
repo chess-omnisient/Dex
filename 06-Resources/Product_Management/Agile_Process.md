@@ -12,7 +12,7 @@
     1. Continuously refines and prioritizes backlog items based on business value, stakeholder input, and user feedback.
     2. Ensures that the backlog reflects the current strategic goals of the business.
 2. **Product Owner Creates User Stories**
-    1. Prioritised projects and work items are broken down into user stories from the end-user's perspective.
+    1. Prioritized projects and work items are broken down into user stories from the end-user's perspective.
 3. **Product Backlog Refinement with Technical Team**
     1. Product Owner and Technical Team collaborate to review and refine user stories.
     2. Estimate effort (story points or duration) and clarify requirements.
@@ -63,7 +63,7 @@ Sprint goals should be aligned to the broader quarterly or business goals and re
 Sprint planning is a collaborative session where the team selects items from the product backlog to commit to for the upcoming sprint.
 
 # How does work get from the Product Backlog into Sprints
-The **Product Backlog** is the single, prioritised list of all work the team could do. It is owned and maintained by the Product Owner, and is the source from which work is pulled into sprints.
+The **Product Backlog** is the single, prioritized list of all work the team could do. It is owned and maintained by the Product Owner, and is the source from which work is pulled into sprints.
 
 **Work flows into a sprint through the following process:**
 1. The Product Owner prioritizes items in the Product Backlog.

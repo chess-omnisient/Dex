@@ -25,8 +25,8 @@ that isolation and do not rewrite another branch's history.
 
 Cursor Cloud is an Ubuntu execution environment. It is suitable for implementation,
 Linux-independent local tests, documentation, GitHub operations, and triggering CI. It is
-**not** proof of native macOS behaviour, native Windows behaviour, Claude Cowork UI
-behaviour, or the macOS-only BB plugin. Those claims require the native GitHub jobs or a
+**not** proof of native macOS behavior, native Windows behavior, Claude Cowork UI
+behavior, or the macOS-only BB plugin. Those claims require the native GitHub jobs or a
 recorded native-host journey.
 
 Do not paste, request, or copy credentials in chat. If a service login is needed, use its
@@ -37,7 +37,7 @@ do not replace Fable with Cursor's model or a self-review.
 ## 2. Product purpose
 
 Dex Everywhere is not merely a packaging exercise. Its purpose is to let people benefit
-from Dex's progress even when they use a different AI host, an older or customised Dex,
+from Dex's progress even when they use a different AI host, an older or customized Dex,
 or a different personal brain such as a bespoke assistant. It must also let people share
 useful, reusable patterns back to the Dex community without exposing personal, company,
 health, financial, family, or other sensitive context.
@@ -54,13 +54,13 @@ The end state must provide:
    deliberately contribute reusable learning back.
 6. Documentation, a supported-platform matrix, and an unreleased Amazon-style press
    release that exactly match the code and evidence.
-7. Preservation of Dex's transaction, ownership, customisation, and safety contracts.
+7. Preservation of Dex's transaction, ownership, customization, and safety contracts.
 
 People may have:
 
 - current stock Dex;
 - an older Dex;
-- a customised Dex;
+- a customized Dex;
 - their own personal brain rather than Dex;
 - sensitive routines which must never be suggested for sharing merely because they look
   reusable.
@@ -303,7 +303,7 @@ Their material original findings were:
 
 1. The required two-way community contribution loop was absent.
 2. Existing users had no post-onboarding path to create the new capability receipt.
-3. Harness truth and Lens catalogue availability were disconnected.
+3. Harness truth and Lens catalog availability were disconnected.
 4. Release mechanics did not attach all host artifacts or provide live install evidence.
 5. DexDiff's old share path transmitted before final consent and lacked structural
    minimisation/withdrawal.
@@ -338,7 +338,7 @@ acceptance contract does not.
 ### P1: raw/private content can leave the machine
 
 `src/capability_exchange/contribution/privacy.py` keeps the entire validated Card whenever
-its regular expressions do not recognise the text as personal. The reviewer reproduced a
+its regular expressions do not recognize the text as personal. The reviewer reproduced a
 full submission containing `This is my private notebook entry`. A nested reference such as
 `file:client-zephyr/weekly.md#snap:secret` also survived into the manifest/payload.
 
@@ -404,7 +404,7 @@ suite and inventory, then commission a fresh independent review.
 6. Push a draft-PR head and wait for exact-head GitHub CI. Both native macOS and native
    Windows portable jobs must be green, as must the twelve-journey macOS fleet canary.
 7. Prove the **Codex** golden journey from detection through onboarding receipt, Doctor,
-   MCP/skills use, safety truth, update/customisation preservation, and staged artifact.
+   MCP/skills use, safety truth, update/customization preservation, and staged artifact.
 8. Record exact commit, commands, counts, job links, and deliberate exclusions.
 
 ### Phase 1B — Claude Code and Cowork
@@ -416,7 +416,7 @@ suite and inventory, then commission a fresh independent review.
    the registry defines them.
 4. A Cursor Ubuntu session may implement and trigger tests, but it cannot itself prove a
    Cowork desktop UI journey. Record a native-host receipt at the exact Core head.
-5. Do not overclaim hook or session-lifecycle behaviour where the host cannot enforce it.
+5. Do not overclaim hook or session-lifecycle behavior where the host cannot enforce it.
 
 ### Phase 1C — remaining portable hosts
 
@@ -527,13 +527,13 @@ cannot intercept the action.
    `core/lifecycle/service.py` → transaction core → portable ownership contract.
 2. Generated files are regenerated, never hand-edited.
 3. Every new top-level path is classified by the portable contract.
-4. User customisation namespaces survive installation and update, including nested
+4. User customization namespaces survive installation and update, including nested
    `*-custom` skill directories.
 5. Inspection is read-only; consent to inspect is not consent to write or transmit.
 6. The exact outgoing contribution bytes are previewed and consented before any network or
    identity action.
 7. No PII or founder-machine/company content is allowlisted around a genuine leak.
-8. Old/customised Dex and non-Dex brains receive truthful capability/version guidance;
+8. Old/customized Dex and non-Dex brains receive truthful capability/version guidance;
    never assume stock current Dex.
 9. Release truth comes from version/tag/CHANGELOG and obtainable artifacts, not from a
    merge or green tests alone.
@@ -570,7 +570,7 @@ branch:
 > commit matches the founder's handoff. Work only on an isolated branch. Preserve all
 > unrelated work. Begin with Phase 1A: merge current `origin/main` normally, reproduce and
 > fix the remaining genuine Core failures test-first, then run the complete Core local
-> verification contract. Prioritise the Codex golden journey. Do not move to Claude
+> verification contract. Prioritize the Codex golden journey. Do not move to Claude
 > Code/Cowork until the Core/Codex head is clean and exact-head native CI is green. Do not
 > merge main, publish, deploy, install for users, change billing, copy credentials, or
 > release. Report exact commits, commands, counts, and CI links; distinguish Ubuntu runner

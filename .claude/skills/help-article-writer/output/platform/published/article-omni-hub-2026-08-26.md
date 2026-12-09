@@ -3,7 +3,7 @@ title: OmniHub
 status: draft
 author: chess@omnisient.com
 created: 2026-08-26
-collection: Analytics and Modelling
+collection: Analytics and Modeling
 article_shape: child
 parent_article: Jupyter Notebook (https://help.omnisient.com/en/articles/8057225-jupyter-notebook)
 ---

@@ -135,7 +135,7 @@ Checking for existing workflows...
   ⚡ /[name] – you already have this! [explain whether to skip, enhance, or replace]
 ```
 
-**2e. Summarise the discovery**
+**2e. Summarize the discovery**
 
 ```
 Here's what I found:
@@ -151,7 +151,7 @@ Ready to see the plan? [Yes] [I want to adjust something]
 
 ---
 
-### Phase 3: Customise
+### Phase 3: Customize
 
 Ask the user targeted questions about how they want the workflow to work. Only ask questions where the methodology has genuine choices – don't ask about things that have obvious defaults.
 
@@ -188,7 +188,7 @@ WORKFLOWS
     Uses: [list data sources]
     Location: .claude/skills/[name]/SKILL.md
 
-BEHAVIOURS
+BEHAVIORS
   [For each approved automatic behavior:]
   After [trigger], Dex will [action].
 

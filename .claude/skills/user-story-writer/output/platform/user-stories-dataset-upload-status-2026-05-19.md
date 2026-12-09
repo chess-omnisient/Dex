@@ -115,7 +115,7 @@ Then the existing data is accessible and the UI displays a contextual note: "Thi
 **AC4: `updating` status is visible in the dataset list**
 Given a dataset is in `updating` state,
 When a user views the dataset list,
-Then the dataset shows an `updating` status badge (distinct colour/icon from `ready`).
+Then the dataset shows an `updating` status badge (distinct color/icon from `ready`).
 
 **AC5: Upload failure does not permanently block `ready`**
 Given a dataset has one upload that failed and no other processing uploads,
@@ -124,7 +124,7 @@ Then the dataset status reverts to `ready` (not `updating`) and the failed uploa
 
 ### Edge Cases
 - Multiple concurrent uploads: dataset stays `updating` until ALL are complete, not just the first
-- Upload is cancelled mid-processing → treat as failed; revert dataset status to `ready` if no other uploads pending
+- Upload is canceled mid-processing → treat as failed; revert dataset status to `ready` if no other uploads pending
 - User adds a second upload while first is still processing → dataset remains `updating`, counter increments
 - Upload pipeline times out → should transition upload to `failed`, not remain indefinitely in `processing`
 

@@ -158,7 +158,7 @@ Archives = historical record, rarely consulted
 
 ```
 07-Archives/
-├── Projects/        # Completed or cancelled projects
+├── Projects/        # Completed or canceled projects
 ├── Plans/           # Weekly plans (auto-archived)
 └── Reviews/         # Daily, weekly, and quarterly reviews (auto-archived)
 ```

@@ -8,13 +8,13 @@ A project is a workspace for data analysis and visualisation. Each project conta
 
 ## Project types
 
-Projects are created from templates. The available templates depend on your organisation's subscriptions and partner agreements.
+Projects are created from templates. The available templates depend on your organization's subscriptions and partner agreements.
 
 | Project type | Description | Refreshable | Subscription | Approver |
 |---|---|---|---|---|
 | **Overlap** | Compare your customer dataset against a partner's shared dataset to identify shared and exclusive customers. | Yes | No | Partner dataset owner |
-| **ACE** | Generate an ACE report using the Strive data universe and one of your own datasets. ACE (Anonymised Campaign Engine) evaluates partnership value and synergy using Omnisient's data — including credit bureau, deeds, CIPC & Home Affairs, and marketing data. | No | Yes | Strive |
-| **Collaborative ACE** | Generate an ACE report using a shared dataset from a partner organisation, Strive data, and your own data. | No | Yes | Internal review |
+| **ACE** | Generate an ACE report using the Strive data universe and one of your own datasets. ACE (Anonymized Campaign Engine) evaluates partnership value and synergy using Omnisient's data — including credit bureau, deeds, CIPC & Home Affairs, and marketing data. | No | Yes | Strive |
+| **Collaborative ACE** | Generate an ACE report using a shared dataset from a partner organization, Strive data, and your own data. | No | Yes | Internal review |
 | **Manual ACE** | Create an ACE report by manually entering project details and configuring the client, demographic, link, and partner tables. | No | Yes | Internal review |
 | **Rainmaker Attribution** | Measure campaign effectiveness by comparing new sales data against a Lookalike or Rainmaker marketing audience. Identifies which new sales are attributable to the campaign by fusing your data with campaign trend and consumer shopping datasets. | No | Yes | Internal review |
 | **Financial Inclusion** | Develop a bespoke credit score using retail features to assess credit risk for loan applicants — supporting credit access for thin-file consumers and improved offers for thick-file consumers. Runs in a cleanroom environment with real-time API access to features or the developed score. | No | Yes | Shoprite |
@@ -22,7 +22,7 @@ Projects are created from templates. The available templates depend on your orga
 | **Custom** | Create a personalised analysis by merging any of your own datasets. | No | Yes | Internal review |
 | **Manual** | Create a project tailored for a specific use case, with an optional Power BI report link. | No | No | Internal review |
 
-> Some project types are only available to organisations with specific partner agreements or active subscriptions. If a template is not visible in your project creation options, contact your account manager.
+> Some project types are only available to organizations with specific partner agreements or active subscriptions. If a template is not visible in your project creation options, contact your account manager.
 
 > **Refreshable projects** allow you to re-run the analysis against updated data without creating a new project. This capability is currently available for Overlap and is being expanded to additional project types.
 
@@ -44,7 +44,7 @@ From the bottomsheet, select the project type you want to create. Each project t
 All project types begin with a project details step where you can:
 
 - Add a project name and description
-- Add users from your organisation and assign their roles
+- Add users from your organization and assign their roles
 
 You are automatically set as the project **Owner**. All additional users default to **Read Only** — you can update this using the role dropdown next to each user's name.
 

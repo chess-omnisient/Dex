@@ -164,7 +164,7 @@ Platform capability mapping:
 
 | Capability | Required? | Status |
 |---|:---:|---|
-| Data Ingestion, Quality & Standardisation | | |
+| Data Ingestion, Quality & Standardization | | |
 | Identity Fabric & Proprietary Data Assets | | |
 | Privacy-Preserving Identity Resolution | | |
 | Clean Room Collaboration Engine | | |

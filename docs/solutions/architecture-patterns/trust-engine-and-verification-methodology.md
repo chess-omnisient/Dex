@@ -84,7 +84,7 @@ single review is not enough. Run two independent skeptics (e.g. an Opus reasonin
 a separate Codex pass), each told to *refute*. Twice during this work the two reviews **split**
 — one "ship", one "do-not-ship" — and **the paranoid verdict was correct both times**,
 catching a genuine TOCTOU flaw (hashed bytes could differ from executed bytes) that the
-optimistic review accepted. Rule: on a security boundary, a split verdict is a "do-not-ship";
+optimiztic review accepted. Rule: on a security boundary, a split verdict is a "do-not-ship";
 converge both to clean before merging. Fail *closed* on every uncertain branch, and never
 describe monkeypatch-level isolation as a "sandbox".
 

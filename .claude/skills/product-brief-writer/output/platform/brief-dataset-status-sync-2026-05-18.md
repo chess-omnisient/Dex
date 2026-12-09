@@ -118,5 +118,5 @@ Any client who triggers a rehydration (cust_id or dedupe field change) currently
 
 **Open questions:**
 - [ ] Is DataCollectionDetails deliberately bypassed during rehydration? If Werner had a reason for excluding it (e.g. the details record is recreated fresh mid-rehydration), Option A breaks things and Option B becomes necessary. **Blocker before dev starts.**
-- [ ] What is the status source for Prepared Datasets? It's the only flow with no documented write behaviour — could be fine, or could have the same bug. Must be checked before closing as Done.
+- [ ] What is the status source for Prepared Datasets? It's the only flow with no documented write behavior — could be fine, or could have the same bug. Must be checked before closing as Done.
 - [ ] Does the UI ever fall back to DataCollections when DataCollectionDetails is missing or stale? If fallback logic already exists, it changes how we test the fix and suggests the read path is more complex than assumed.

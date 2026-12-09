@@ -57,7 +57,7 @@ Approval means shared accountability.
 *   **All code must have automated tests to prove it works as intended**.
 *   New features must include appropriate test coverage.
 *   **Bug fixes must include tests that reproduce the issue and prove the fix**.
-*   Tests should be meaningful and validate behaviour, not just implementation details.
+*   Tests should be meaningful and validate behavior, not just implementation details.
 
 ### 3.4 Test Execution
 *   Tests must run **automatically as part of CI pipelines**.
@@ -86,7 +86,7 @@ Untested code is considered incomplete code.
 *   **High and Critical vulnerabilities must be attended to immediately**.
 *   High/Critical findings must:
     *   Block merges and deployments where possible
-    *   Be prioritised over feature work
+    *   Be prioritized over feature work
     *   Be tracked until remediated or explicitly risk-accepted by technical leadership
 *   Temporary mitigations must be documented if full remediation is not immediately possible.
 
@@ -195,8 +195,8 @@ No exceptions — even for non-production environments.
 
 ### 10.3 Access & Monitoring
 *   Audit logs must be accessible to authorised security and technical staff.
-*   Logs must be monitored for suspicious or anomalous behaviour.
-*   Gaps in audit logging are considered security defects and must be prioritised.
+*   Logs must be monitored for suspicious or anomalous behavior.
+*   Gaps in audit logging are considered security defects and must be prioritized.
 
 If an action is not auditable, it is not acceptable.
 

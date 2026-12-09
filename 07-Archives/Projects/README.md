@@ -1,6 +1,6 @@
 # Archived Projects
 
-Completed or cancelled projects for historical reference.
+Completed or canceled projects for historical reference.
 
 ## What Goes Here
 

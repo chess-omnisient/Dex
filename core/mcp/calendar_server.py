@@ -100,8 +100,12 @@ def get_default_work_calendar() -> str:
                 profile = yaml.safe_load(f)
             
             # Try calendar.work_calendar first
-            if profile.get('calendar', {}).get('work_calendar'):
+            if (profile.get('calendar') or {}).get('work_calendar'):
                 return profile['calendar']['work_calendar']
+
+            # Then work_schedule.work_calendar (where onboarding writes it)
+            if (profile.get('work_schedule') or {}).get('work_calendar'):
+                return profile['work_schedule']['work_calendar']
             
             # Fall back to work_email
             if profile.get('work_email'):

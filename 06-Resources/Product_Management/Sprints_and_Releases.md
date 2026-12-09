@@ -60,8 +60,8 @@
 *   Desktop v2: When previewing a file with an unescaped quote, show error to user
 *   Desktop v2: Make sure customer identifier is a required field when the user chooses own identifier
 *   QA Automation Ticket
-*   Show loading indicator on Predictive Modelling add retro date modal
-*   Change the word "table" to "dataset" on Predictive Modelling
+*   Show loading indicator on Predictive Modeling add retro date modal
+*   Change the word "table" to "dataset" on Predictive Modeling
 *   Email Template Bug
 *   Add Eventhub Events
 *   QA:US EAST: Customer file upload not working
@@ -86,7 +86,7 @@
 *   QA:Meta|Missing Connect Activation Channels and Ad Accounts button
 *   QA:Selection| View action button enabled for selections not in completed State
 *   Project Code not showing in SQLPad breadcrumb
-*   QA:Audience| Audience disappears after closing/cancelling the delete option on delete dialogue
+*   QA:Audience| Audience disappears after closing/canceling the delete option on delete dialog
 *   QA:Audience| View shown as primary action Instead of Retry Share in Not Shared state
 *   QA:Audience: Remove required sharing status option
 *   QA:LAL08|Jupyter table written back as  system-generated dataset
@@ -152,7 +152,7 @@
 *   Fix join issue Scorpion dashboards
 *   TU US Ping ID Integration
 *   BEROCMi 1 | OmniConnect orchestrator migration
-*   BEROCMi 2 | Optimise table distribution index SP conversion
+*   BEROCMi 2 | Optimize table distribution index SP conversion
 *   BEROCMi 3 | Convert Old Dedup Datasets to New Dedup
 *   Intercom <> Clickup Automations
 *   Desktop V2 Session Expires - Long Upload
@@ -187,7 +187,7 @@
 *   SHNS | Create new features SP 869atzq3q
 *   User Role has Access to Full Admin Panel by Default OMN-976
 *   BEROCMi 3 | Convert Old Dedup Datasets to New Dedup larger than a million and Shoprite 869ayw34b
-*   BEROCMi 4 | Optimise SP conversion 869aa5vpn
+*   BEROCMi 4 | Optimize SP conversion 869aa5vpn
 *   CA-US03b | Post Growth review refinements for a 2-party project PowerBI report OMNI-3852
 *   CA-US06 | Change source dataset and rerun overlap OMNI-2793
 *   CA-US06b | Add TU Universe Data to Omnicheck QA process OMN-953

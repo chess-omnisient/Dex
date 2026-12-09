@@ -57,7 +57,7 @@ Fetch logic:
 
 ### Step 1: Resolve and fetch both docs
 
-For each of the two inputs, apply the auto-detection rules above and fetch. Hold the user-story content and the Impl-Plan content in working memory. Do not summarise either back to the PM at this stage – go straight to the checks.
+For each of the two inputs, apply the auto-detection rules above and fetch. Hold the user-story content and the Impl-Plan content in working memory. Do not summarize either back to the PM at this stage – go straight to the checks.
 
 ### Step 2: Extract structured elements
 

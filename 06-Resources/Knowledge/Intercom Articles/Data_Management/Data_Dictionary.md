@@ -114,7 +114,7 @@ Indicates:
 - Potential emerging risk
 
 Higher application frequency can signal:
-- Expansion behaviour
+- Expansion behavior
 - Or financial stress
 
 ---

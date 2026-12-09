@@ -1,7 +1,7 @@
 # PR #141 (brain/vault split) — reconciliation against main
 
 **Date:** 2026-07-23
-**Branch analysed:** `feat/brain-vault-split` (PR #141, 49 commits, opened 2026-07-14, held)
+**Branch analyzed:** `feat/brain-vault-split` (PR #141, 49 commits, opened 2026-07-14, held)
 **Compared against:** `origin/main` @ `72c4172`, latest release tag **v1.69.0**
 **Written on:** `reconcile/brain-vault-split-141` (isolated worktree; no code changed)
 

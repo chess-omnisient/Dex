@@ -65,7 +65,7 @@ The backend aggregation fix makes the status signal accurate. Without this UI fi
 **What this IS:**
 - Sub-dataset count in list view: `X / Y ready`
 - Text-led composite status for partial/failed states — icon is secondary, not sole signal
-- Link from count to detail page (existing behaviour preserved)
+- Link from count to detail page (existing behavior preserved)
 
 **What this is NOT:**
 - A redesign of the datasets table

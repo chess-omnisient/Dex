@@ -64,7 +64,7 @@ Results can be filtered by any segments attached to either dataset.
 
 | Limitation | Detail |
 |---|---|
-| **Transactional and multi-row data** | Overlap is optimised for one record per customer. Data with multiple rows per customer (transactional, claims, diagnosis) must be aggregated to customer level before use. Contact your account manager if you need support with this. |
+| **Transactional and multi-row data** | Overlap is optimized for one record per customer. Data with multiple rows per customer (transactional, claims, diagnosis) must be aggregated to customer level before use. Contact your account manager if you need support with this. |
 | **PII matching** | Both datasets must share at least one common PII column. If none are found, the overlap returns zero results. The platform warns you at setup before you submit. |
 | **Datasets fixed after creation** | Once a project is created, the selected datasets cannot be changed. Create a new project to use different tables. |
 | **No custom reports** | The Power BI report is based on a fixed template. Custom report configurations are not currently available. |

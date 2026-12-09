@@ -111,7 +111,7 @@ Core proof on `616618e45fbe26adc71cc7c3ce5d3bceb090af67` after Cowork CI was gre
 - The BB plugin at `e1d704fd` stayed private and unreleased. `npm install` on Linux refused the Mac-only package. That is the named limit, not a defect
 - Setup preview now carries those same named limits, and the setup script tells Dex to say them in plain words
 
-A later commit that records this proof is a new head and must earn its own green Dex CI. The fleet canary on `616618e4` keeps running and is not cancelled by a later push.
+A later commit that records this proof is a new head and must earn its own green Dex CI. The fleet canary on `616618e4` keeps running and is not canceled by a later push.
 
 GitHub did not schedule Dex CI on `42f2ea30` or `6b8cc267` at the time those heads landed. This note records the green fleet on `616618e4` and is a new head that must earn its own Dex CI.
 

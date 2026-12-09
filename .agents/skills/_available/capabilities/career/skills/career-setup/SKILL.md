@@ -35,7 +35,7 @@ candidate detector; it never supplies consent or writes on the user's behalf.
 
 Return room and MCP readiness, the inputs received and deliberately omitted,
 provenance and unknowns, the exact proposed file set, and a per-file mutation
-state. Each destination must be labelled `not requested`, `awaiting confirmation`,
+state. Each destination must be labeled `not requested`, `awaiting confirmation`,
 `verified from read-back`, or `failed`; never summarize a partially written setup
 as complete. Include hook availability separately from evidence-save status. The
 completion summary must list only verified paths, preserve every pre-existing

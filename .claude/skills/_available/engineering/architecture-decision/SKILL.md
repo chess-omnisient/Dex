@@ -79,7 +79,7 @@ Return a decision brief or ADR containing:
   required by that state;
 - unknowns and contradictions, including their effect on the recommendation;
 - implementation consequences and follow-up evidence, if known; and
-- a clearly labelled recommendation that is not a human decision.
+- a clearly labeled recommendation that is not a human decision.
 
 ## Safety and write boundaries
 

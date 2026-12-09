@@ -1,6 +1,6 @@
 # Omnisient brand reference
 
-The single source of truth for how Omnisient-produced documents, decks, dashboards and help content look and read. Everything here is confirmed fact, not estimation: the colours and logo were confirmed directly, and the typography and token conventions are extracted from the shipped exec reports.
+The single source of truth for how Omnisient-produced documents, decks, dashboards and help content look and read. Everything here is confirmed fact, not estimation: the colors and logo were confirmed directly, and the typography and token conventions are extracted from the shipped exec reports.
 
 Point skills, templates and new team members at this file rather than re-deriving a palette per document.
 
@@ -8,7 +8,7 @@ Point skills, templates and new team members at this file rather than re-derivin
 
 ---
 
-## 1. Colour
+## 1. Color
 
 ### Core brand
 
@@ -59,9 +59,9 @@ Dark values lighten the hues rather than reusing the light ones, so bars keep co
 color-scheme:dark;
 ```
 
-### Client identity colours
+### Client identity colors
 
-A client's colour is permanent once assigned. It must stay identical across every edition and every report so a reader who has learned the legend is never misled.
+A client's color is permanent once assigned. It must stay identical across every edition and every report so a reader who has learned the legend is never misled.
 
 | Client | Light | Dark |
 |---|---|---|
@@ -72,9 +72,9 @@ A client's colour is permanent once assigned. It must stay identical across ever
 | TransUnion | `#e07b39` | `#f0944c` |
 | Platform (not a client) | `#30297E` | `#9085e9` |
 
-When a new client first appears, assign a distinct colour, record it in both this table and the carry-forward comment block at the top of the report HTML, and never let it drift.
+When a new client first appears, assign a distinct color, record it in both this table and the carry-forward comment block at the top of the report HTML, and never let it drift.
 
-### One meaning per colour
+### One meaning per color
 
 This is the rule that most often gets broken, and it actively misleads readers.
 
@@ -82,7 +82,7 @@ This is the rule that most often gets broken, and it actively misleads readers.
 - `--sev1..4` identify a severity band. Nothing else.
 - `--good` / `--warn` / `--bad` say whether a number is good or bad.
 
-Never borrow across families. A chart of priority bands or workflow states uses judgement colours or a neutral ramp, never client or severity colours. Two adjacent charts must never use the same colour for two different meanings.
+Never borrow across families. A chart of priority bands or workflow states uses judgment colors or a neutral ramp, never client or severity colors. Two adjacent charts must never use the same color for two different meanings.
 
 ---
 
@@ -117,13 +117,13 @@ In dark mode, invert a dark-ink logo with `filter:brightness(0) invert(1)` — d
 - a hairline under the header block
 - a footer hairline with tagline and page number
 
-No coloured top chrome bar. That belongs to the legacy navy style only.
+No colored top chrome bar. That belongs to the legacy navy style only.
 
 Components available in `.claude/skills/business-case-custom/scripts/product-deck-lib.cjs`: `addHeader`, `addLead`, `addPanel`, `addPanelRows`, `addPillRow`, `addCardGrid`, `addBanner`, `addFooter`. Prefer the JSON-driven renderer (`build-product-deck.cjs`) over calling primitives in a one-off script.
 
 Budget real height for wrapped text. A one-line lead sentence is about 100 characters; a second line needs roughly 0.2in extra clearance before whatever sits below it, or it collides. Always render to PNG and look before handing anything over.
 
-Icons are simple glyphs (✓, ✕, a number) in coloured rounded-square chips, not true vector icons. That reads as clean and systematic. Don't attempt a literal icon-for-icon recreation of a reference screenshot.
+Icons are simple glyphs (✓, ✕, a number) in colored rounded-square chips, not true vector icons. That reads as clean and systematic. Don't attempt a literal icon-for-icon recreation of a reference screenshot.
 
 ### Dashboards and report HTML
 
@@ -135,7 +135,7 @@ Add a small fixed-position theme toggle that saves to `localStorage` inside a tr
 
 ### The legacy navy style
 
-Dark panels, accent-blue chrome bar, modelled on the original Intercom Pro deck. Exists at `.claude/skills/business-case-custom/references/design-system.md`. Opt-in only, on explicit request for that specific older look. Never blend the two styles in one document.
+Dark panels, accent-blue chrome bar, modeled on the original Intercom Pro deck. Exists at `.claude/skills/business-case-custom/references/design-system.md`. Opt-in only, on explicit request for that specific older look. Never blend the two styles in one document.
 
 ---
 
@@ -148,9 +148,9 @@ En dashes only (–), never em dashes. This applies to every authored artifact: 
 ### Executive reports
 
 - **Verdict first.** Open with the conclusion in one sentence carrying a direction, a magnitude and what is at stake for clients. Qualifications come after, never before.
-- **Trend is mandatory.** Every headline KPI carries a prior-month delta, coloured by whether it is good or bad *for clients*, not by whether the number rose. More fixes shipped is up and good. More open exposure is up and bad.
+- **Trend is mandatory.** Every headline KPI carries a prior-month delta, colored by whether it is good or bad *for clients*, not by whether the number rose. More fixes shipped is up and good. More open exposure is up and bad.
 - **Close with the ask.** An explicit "What we need from EXCO" block of at most 3 decisions or resource requests, each with a named owner.
-- **Carry forward.** Keep a comment block at the top of the HTML holding this month's headline figures and colour assignments, so the next edition has its deltas without re-deriving them.
+- **Carry forward.** Keep a comment block at the top of the HTML holding this month's headline figures and color assignments, so the next edition has its deltas without re-deriving them.
 - **Restraint.** Charts only where shape beats text. Label bars directly rather than adding a legend. Round in headline positions, keep full precision in detail tables.
 - **Squint test.** Render it and look at reduced size. The verdict, the bad numbers and the start of the detail should each be identifiable without reading a word.
 

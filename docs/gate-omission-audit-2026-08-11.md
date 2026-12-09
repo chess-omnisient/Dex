@@ -315,7 +315,7 @@ stdout before it writes.
 **Follow-up, needing the same admin path:** add
 `historic-fleet-darwin-pr-canary` to the required contexts. The real-process
 bridge leg landed in #458 and reports its verdict, but it does not block a
-merge — a weaker position than the gate deserves. The script's union behaviour
+merge — a weaker position than the gate deserves. The script's union behavior
 means adding it by hand is now safe: a later run will preserve it rather than
 remove it.
 
@@ -606,7 +606,7 @@ mechanism: **the check runs, produces output, and reports success without ever
 having exercised the thing it names.** Nobody sees a skip. The job is green, the
 evidence artifact exists, the summary line is printed.
 
-The cheapest defence is the one #458 applied to the bridge canary: make every
+The cheapest defense is the one #458 applied to the bridge canary: make every
 gate state, in its own evidence, what it actually did — a count, a transcript,
 a retained stdout — and assert a floor on that rather than on the absence of
 failures. A gate that cannot say what it ran cannot be trusted to have run.

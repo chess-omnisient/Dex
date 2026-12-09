@@ -1,12 +1,12 @@
 ---
-title: SLA Categorisation
+title: SLA Categorization
 type: reference
 source_task: Standard OPLA Table 1 (Call Priority & Response Times) and Table 2 (Support Hours), supplied by Chess; SLA management and severity reporting review (https://app.clickup.com/9012824942/v/dc/8ck9jve-112572/8ck9jve-80652)
 created: 2026-09-29
 claude_doc: https://claude.ai/code/artifact/7a7ae57b-f001-4bf7-9022-2c0e259d0bac
 ---
 
-# SLA Categorisation
+# SLA Categorization
 
 **As of:** 2026-09-29
 **Related:** [[Support and Incident Process]]
@@ -44,7 +44,7 @@ The platform itself is available 24 hours a day, Monday to Sunday, with an expec
 
 Source: Table 2 of the standard OPLA and the support hours section of the [ClickUp SLA review page](https://app.clickup.com/9012824942/v/dc/8ck9jve-112572/8ck9jve-80652).
 
-## How to categorise a call
+## How to categorize a call
 
 Work down from Severity 1. The first level whose definition fits is the severity, and where two could apply the higher one wins. Severity is assigned at the point of logging in Intercom by the Intercom severity assessor together with the account manager; when the ticket reaches ClickUp, the bug severity assessor runs and adjusts the severity if required.
 
@@ -69,7 +69,7 @@ Rules and examples are drawn from the severity rules and the differences table o
 
 ## Clients on an API SLA
 
-Clients whose contracts carry a separate API SLA are categorised on different definitions and hours, and a service credit of up to 20% of the monthly API fee is payable if availability falls below 99.5% in a calendar month. The API SLA is currently contracted for Standard Bank; FNB and AirVantage are in negotiation. Each call for these clients must be tagged as API at source so the right terms apply.
+Clients whose contracts carry a separate API SLA are categorized on different definitions and hours, and a service credit of up to 20% of the monthly API fee is payable if availability falls below 99.5% in a calendar month. The API SLA is currently contracted for Standard Bank; FNB and AirVantage are in negotiation. Each call for these clients must be tagged as API at source so the right terms apply.
 
 | Severity | API SLA definition | Response time | Resolution |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ Severity 1, 2 and 3 incidents affecting an API SLA client need a post incident r
 
 ## Open questions
 
-These are gaps the source material leaves open. Each needs a decision before the categorisation can be applied consistently.
+These are gaps the source material leaves open. Each needs a decision before the categorization can be applied consistently.
 
 - [ ] When does the Platform versus API tag go live in Intercom and ClickUp? Without it the API SLA terms cannot be applied per call.
 - [ ] Do the standard OPLA "24 hours" and "48 hours" response times for Severity 3 and 4 run through weekends? The API SLA uses business days instead.

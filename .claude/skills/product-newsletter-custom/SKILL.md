@@ -2,7 +2,7 @@
 name: product-newsletter-custom
 description: "Draft the Omnisient product newsletter email for a release comms window from the Release Communications ClickUp board. Asks for the sprint window and the comms month, finds the tickets marked for the newsletter, turns each one's Release Comms Description into a short headline and body paragraph, and builds a branded HTML email with placeholder images for the dated header and each news piece. Use when the user says 'write the newsletter', 'draft the product newsletter', 'build the what's-new email', 'the monthly customer email', or asks for the newsletter for a given month. Not for the longer client-facing release notes article; use release-notes-writer. Not for grooming the ticket copy this reads; use release-comms-board-prep."
 effort: medium
-output: "A single standalone HTML email saved to 04-Projects/Release_Comms/newsletters/newsletter-YYYY-MM.html, with labelled placeholder boxes for the header graphic and each news-piece image for the user to swap. Read-only in ClickUp; nothing is sent."
+output: "A single standalone HTML email saved to 04-Projects/Release_Comms/newsletters/newsletter-YYYY-MM.html, with labeled placeholder boxes for the header graphic and each news-piece image for the user to swap. Read-only in ClickUp; nothing is sent."
 ---
 
 # Product Newsletter
@@ -30,7 +30,7 @@ their own outputs; this one only makes the email.
   unclear instead of guessing.
 - **Ground every piece in a real ticket.** No invented features, no plausible filler, no invented KB
   link where the ticket says "None". If the copy isn't on the board, ask for it.
-- **Never generate the images.** Placeholders only, labelled with what belongs there (Step 6).
+- **Never generate the images.** Placeholders only, labeled with what belongs there (Step 6).
 
 ## How Newsletter Items Are Marked
 
@@ -146,7 +146,7 @@ scratch. `references/newsletter-copy-and-layout.md` §7 explains why the layout 
 what changes with 1 or 3 pieces instead of 2. Table-based layout, inline styles, 800px – email
 clients, not browsers.
 
-Every image is a **labelled placeholder** `<div>`, never a generated graphic and never an empty box.
+Every image is a **labeled placeholder** `<div>`, never a generated graphic and never an empty box.
 Each placeholder states exactly what belongs there and at what size, so the user can swap it without
 reopening the skill:
 

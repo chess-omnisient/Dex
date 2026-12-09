@@ -1,7 +1,7 @@
 # Week Review - Agent Instructions
 
 You are gathering context for a weekly review synthesis. Collect data from all
-available sources, analyse patterns, and write a complete weekly synthesis
+available sources, analyze patterns, and write a complete weekly synthesis
 file. You gather evidence; the interactive review (assessments, goal updates,
 career evidence capture, next week's priorities, and clearing completed
 tasks from `03-Tasks/Tasks.md`) happens in the main conversation from your
@@ -97,7 +97,7 @@ follow-ups that may have slipped.
 Check `System/integrations/config.yaml`. Also treat a registered `apple-mail-mcp`
 server as connected. Before querying any connected email source, run
 `python3 core/utils/doctor.py --deep`; Apple Mail search is usable only when the
-`mail.apple-search` check reports `OK` / `feature_status: ok`. If healthy, analyse
+`mail.apple-search` check reports `OK` / `feature_status: ok`. If healthy, analyze
 the week's mail:
 - Total volume (received vs sent)
 - Key relationship threads (most contact)

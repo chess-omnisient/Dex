@@ -2,7 +2,7 @@
 
 # Assigning User Permissions During Project Creation
 
-User access is configured during the first step of the project creation wizard. You can add users from your organisation and assign their roles before the project is submitted.
+User access is configured during the first step of the project creation wizard. You can add users from your organization and assign their roles before the project is submitted.
 
 ---
 
@@ -21,7 +21,7 @@ You are automatically set as **Owner** when you create a project. All added user
 ## Before you start
 
 - You must be creating a new project — permissions can also be updated after creation if you are the Owner
-- Only users from your organisation appear in search results
+- Only users from your organization appear in search results
 
 ---
 

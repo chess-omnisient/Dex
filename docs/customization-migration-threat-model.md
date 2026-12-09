@@ -20,7 +20,7 @@ must exist first.
 
 - **User-owned vault content** — prose, notes, personal files. Loss or silent modification
   is the unforgivable outcome.
-- **The user's tailoring** — the customizations themselves and their working behaviour.
+- **The user's tailoring** — the customizations themselves and their working behavior.
 - **Secrets** — credential values embedded in scripts, `.mcp.json` env blocks, integration
   configs. Must never enter model-readable output, reports, or logs.
 - **The evidence chain** — capsule bytes, digests, receipts. If evidence can be rewritten,
@@ -79,7 +79,7 @@ migration. This engine capability lands before any migration write path exists.
 
 ### A3 — `verified` requires non-model provenance
 
-Every behavioural contract carries `provenance ∈ {deterministic, user-confirmed,
+Every behavioral contract carries `provenance ∈ {deterministic, user-confirmed,
 model-proposed}`. A verification outcome may be reported as **verified** only when the
 contract's provenance is non-model (`deterministic` or `user-confirmed`). A
 `native-replacement` disposition additionally requires a deterministic witness (a catalog

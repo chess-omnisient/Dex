@@ -84,7 +84,7 @@ Users run queries, trigger downstream jobs, or share datasets they believe are c
 | User-visible signal when upload fails | None | Unmissable badge / warning | H |
 | Trust in dataset status signal | Low (broken by silent failures) | High | M |
 
-**Effort:** Small–Medium. Core logic change is bounded — aggregate child states and propagate to parent. UI surface is additive (badge/count). Estimate: 3–8 story points depending on how the upload relationship is modelled in the DB and whether the fix can reuse the rehydration write path work.
+**Effort:** Small–Medium. Core logic change is bounded — aggregate child states and propagate to parent. UI surface is additive (badge/count). Estimate: 3–8 story points depending on how the upload relationship is modeled in the DB and whether the fix can reuse the rehydration write path work.
 
 **Confidence in estimate:** Low — needs discovery to confirm how upload sub-records relate to the parent in `DataCollections` / `DataCollectionDetails`, and whether the rehydration fix creates a reusable pattern.
 

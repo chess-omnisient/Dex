@@ -50,12 +50,12 @@ Current coverage thresholds (ratchet baseline):
 ## Public Release Health Page
 
 After the main-branch release build and release-branch push both succeed, CI publishes
-`health.html` through the repository's GitHub Pages site. It is labelled **Last successful
+`health.html` through the repository's GitHub Pages site. It is labeled **Last successful
 release build** and follows these honesty rules:
 
 - The page describes one exact package version, source commit, and generated release commit.
 - Its gate matrix distinguishes `passed`, `skipped`, `not-applicable`, and `unknown` evidence.
-- Gates that run only on pull requests are labelled `not run on release build (PR-only)`;
+- Gates that run only on pull requests are labeled `not run on release build (PR-only)`;
   they are never presented as passed by a main-push release.
 - Missing JUnit, coverage, provenance, or changelog input stays `unknown` rather than becoming
   an inferred pass.

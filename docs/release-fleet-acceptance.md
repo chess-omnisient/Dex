@@ -112,7 +112,7 @@ Historic semantic `v*` starting tags have a narrower evidence-only rule. Their
 tag object, commit, tree, version, and channel identity remain exact. When Git
 positively confirms that `System/.release-catalog.json` is absent, the runner
 may record a valid journey protocol only after its runner, executor, and bridge
-hashes match the exact semantic source commit. That surface is labelled
+hashes match the exact semantic source commit. That surface is labeled
 `present-unbound` and `machine_executable: false`; it cannot grant execution
 authority or substitute a similarly versioned distribution package. A catalog
 that exists but is malformed or unreadable fails closed, as does any source

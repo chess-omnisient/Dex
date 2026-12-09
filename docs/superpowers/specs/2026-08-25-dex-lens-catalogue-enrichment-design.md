@@ -1,6 +1,6 @@
-# Dex Lens Catalogue Enrichment Design
+# Dex Lens Catalog Enrichment Design
 
-**Status:** Lens `v0.1.9` released the compatible schema and verifier. Core's signed catalogue-v5 promotion is implemented; live publication follows the protected Core release path.
+**Status:** Lens `v0.1.9` released the compatible schema and verifier. Core's signed catalog-v5 promotion is implemented; live publication follows the protected Core release path.
 
 **Decision:** Phase 1 shipped the active-skill correction through the legacy-compatible
 v2 shape. Phase 2 keeps the historical preview non-publishable and adds a distinct
@@ -14,7 +14,7 @@ subset of Dex.
 Phase 1 publishes every active first-party skill through the existing Lens v2
 contract. Phase 2 discovers skills, MCP servers, scheduled automations, and system
 engines in one normalized model, ranks them, and produces both a permanently
-unsigned example and the signed catalogue version 5 release payload accepted by
+unsigned example and the signed catalog version 5 release payload accepted by
 Lens `v0.1.9`.
 
 ## Verified Baseline
@@ -35,7 +35,7 @@ The baseline is canonical Dex Core `upstream/main` at
   room skills. Exactly 40 active first-party skills are absent.
 - The registry contains 11 job IDs. The canonical user-facing document contains
   eight jobs, although its section heading incorrectly says "The Six Jobs".
-- The live v1.96.8 catalogue already carries an honest generation timestamp as
+- The live v1.96.8 catalog already carries an honest generation timestamp as
   `metadata.produced_at`. The current closed schema rejects an additional
   `generated_at` field.
 - The current Lens schema and Pydantic model use closed capability objects and
@@ -56,9 +56,9 @@ The baseline is canonical Dex Core `upstream/main` at
 - Do not describe `core/ritual_intelligence/` as live; repository architecture
   truth marks it as parked.
 - Do not broaden MCP discovery to integration servers in this change.
-- Do not make the catalogue generator mutate a vault.
+- Do not make the catalog generator mutate a vault.
 
-## Phase 1: Complete Active-Skill Catalogue
+## Phase 1: Complete Active-Skill Catalog
 
 ### Discovery and annotation
 
@@ -101,7 +101,7 @@ exact count is asserted from discovery, not embedded as a permanent product limi
 
 ### One eight-job taxonomy
 
-The catalogue and both byte-identical system documents use these IDs and labels:
+The catalog and both byte-identical system documents use these IDs and labels:
 
 | Job ID | Label |
 | --- | --- |
@@ -123,7 +123,7 @@ eight IDs. The generator rejects any ninth ID or any unknown reference.
 `metadata.produced_at` remains the single generation timestamp in Phase 1. It is
 already generated at build time, timezone-aware, signed, and required by Lens.
 
-The schema-delta document will explicitly say that `produced_at` is the catalogue's
+The schema-delta document will explicitly say that `produced_at` is the catalog's
 generation date. It will not add the redundant `generated_at` alias unless Dex Lens
 chooses a future migration and defines precedence between the two fields.
 
@@ -135,11 +135,11 @@ The default command remains the only publishable path:
 python3 scripts/generate-dex-lens-catalog.py --release-root <release> --output-dir <output>
 ```
 
-It builds the 66-entry active-skill catalogue and calls
+It builds the 66-entry active-skill catalog and calls
 `_validate_against_lens_schema` against the current vendored Lens schema before any
 output is signed or written.
 
-## Phase 2: Four-Class Catalogue and Guarded Preview
+## Phase 2: Four-Class Catalog and Guarded Preview
 
 ### Normalized candidates
 
@@ -242,7 +242,7 @@ Add an explicit preview command-line mode:
 ```text
 python3 scripts/generate-dex-lens-catalog.py \
   --enriched-preview \
-  --lens-schema core/lens-catalog/schemas/dex-lens-catalogue-v2.schema.json \
+  --lens-schema core/lens-catalog/schemas/dex-lens-catalog-v2.schema.json \
   --output-dir <temporary-output>
 ```
 
@@ -325,14 +325,14 @@ Implementation follows red-green-refactor cycles.
 
 Phase 1 tests prove:
 
-- the pre-change catalogue misses 40 active skills;
+- the pre-change catalog misses 40 active skills;
 - discovery includes all 66 first-party active skills and excludes 16 vendor plus 32
   dormant skills;
 - discovery and annotation sets must match exactly;
 - dormant registry entries cannot enter v2 output;
 - the taxonomy is exactly the documented eight IDs;
 - both Jobs-to-Be-Done documents remain byte-identical;
-- the generated catalogue has the discovered active IDs in stable order;
+- the generated catalog has the discovered active IDs in stable order;
 - `produced_at` is present and no unsupported `generated_at` is emitted;
 - the real registry builds and `_validate_against_lens_schema` passes.
 
@@ -347,14 +347,14 @@ Phase 2 tests prove:
 - the released Lens `v0.1.9` schema accepts the enriched example through
   `_validate_against_lens_schema`;
 - a real Ed25519 test signature verifies through the released Lens wheel;
-- the signed production mode emits catalogue version 5 through the normal versioned
+- the signed production mode emits catalog version 5 through the normal versioned
   and `latest` release filenames;
 - the example contains at least one entry of every class;
 - preview mode cannot sign or create release-named artifacts.
 
 ## Delivery and Truthfulness
 
-Phase 1 shipped as signed catalogue version 4 with 66 active skills and remains the
+Phase 1 shipped as signed catalog version 4 with 66 active skills and remains the
 legacy compatibility proof for the Lens transition schema.
 
 Phase 2 is implemented against the released Lens contract. Completion language must
@@ -362,8 +362,8 @@ still distinguish:
 
 - Phase 1 implemented in Core versus actually merged or released;
 - Phase 2 Core discovery implemented versus signed and served by a Core release;
-- a generated example versus a signed published catalogue;
+- a generated example versus a signed published catalog;
 - parked system code versus live capability.
 
-No customer-facing full-Dex claim is valid until catalogue version 5 is signed,
+No customer-facing full-Dex claim is valid until catalog version 5 is signed,
 served from the canonical route, and accepted there by a released Lens build.

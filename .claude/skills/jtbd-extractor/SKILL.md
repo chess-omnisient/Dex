@@ -98,7 +98,7 @@ I want to [motivation/action],
 So I can [expected outcome].
 ```
 
-### Step 5: Categorise Jobs
+### Step 5: Categorize Jobs
 
 Sort jobs into three types:
 - **Functional:** The practical task
@@ -113,7 +113,7 @@ Rate each job on:
 - **Opportunity** = Importance + (Importance - Satisfaction)
 
 Be honest about confidence. If inferring scores from limited data:
-> "Scores are estimated from this research. Validate with quantitative research before prioritising."
+> "Scores are estimated from this research. Validate with quantitative research before prioritizing."
 
 ## Output Template
 
@@ -144,17 +144,17 @@ Be honest about confidence. If inferring scores from limited data:
 ### Functional Jobs
 | Job Statement | Importance | Satisfaction | Opportunity | Evidence |
 |---|---|---|---|---|
-| When [situation], I want to [action], so I can [outcome] | /10 | /10 | | [Quote or behaviour] |
+| When [situation], I want to [action], so I can [outcome] | /10 | /10 | | [Quote or behavior] |
 
 ### Emotional Jobs
 | Job Statement | Importance | Satisfaction | Opportunity | Evidence |
 |---|---|---|---|---|
-| When [situation], I want to feel [emotion], so I can [outcome] | /10 | /10 | | [Quote or behaviour] |
+| When [situation], I want to feel [emotion], so I can [outcome] | /10 | /10 | | [Quote or behavior] |
 
 ### Social Jobs
 | Job Statement | Importance | Satisfaction | Opportunity | Evidence |
 |---|---|---|---|---|
-| When [situation], I want to be seen as [perception] | /10 | /10 | | [Quote or behaviour] |
+| When [situation], I want to be seen as [perception] | /10 | /10 | | [Quote or behavior] |
 
 ---
 
@@ -227,7 +227,7 @@ Be honest about confidence. If inferring scores from limited data:
 1. **Multi-sided products have multi-sided jobs.** For data products: seller, buyer, and end user. For platform: producer teams and consumer teams. Extract jobs for each side.
 2. **Focus on jobs, not features.** "I need a hole" not "Hire a drill." This applies equally to data products ("assess credit risk" not "credit score") and platform ("deploy without waiting" not "CI/CD pipeline").
 3. **Emotional and social jobs often drive decisions.** "I want to feel confident recommending this to my board" (data product) or "I want to be seen as the team that ships fast" (platform) – these are more actionable than feature requests.
-4. **Flag confidence levels.** Low-confidence scores need validation before prioritising.
+4. **Flag confidence levels.** Low-confidence scores need validation before prioritizing.
 5. **Connect to existing context.** The more current your context files are, the better the comparison to existing understanding.
 
 ---

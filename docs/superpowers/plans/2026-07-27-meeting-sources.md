@@ -120,4 +120,4 @@
 
 - [ ] Run `npm run test:scripts`, compare its failures with the documented 11 clean-main failures, and confirm this lane added none.
 - [ ] Run `git diff --check`, inspect `git diff`, and confirm forbidden paths are untouched.
-- [ ] Leave all changes uncommitted and report exact results and judgement calls.
+- [ ] Leave all changes uncommitted and report exact results and judgment calls.

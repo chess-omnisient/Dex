@@ -23,7 +23,7 @@ integration:
     - name: Automatic Meeting Sync
       trigger: "New Granola notes are pulled into 00-Inbox/Meetings/ for processing"
     - name: Transcript Access
-      trigger: "During /process-meetings, fetch full speaker-labelled transcripts per note"
+      trigger: "During /process-meetings, fetch full speaker-labeled transcripts per note"
 ---
 
 <!-- Generated from `.claude/skills/granola-setup/SKILL.md` by `scripts/generate-agents-skills.py`. Do not edit. -->
@@ -41,7 +41,7 @@ Once connected, Dex can:
 **Read (via the official Granola API):**
 - List your Granola notes (title, owner, created/updated dates)
 - Fetch each note's summary, attendees, folder membership, and web link
-- Fetch full speaker-labelled transcripts per note
+- Fetch full speaker-labeled transcripts per note
 
 **Skill Enhancements:**
 - **Process Meetings** (`/process-meetings`) uses Granola as the primary meeting source — notes sync into `00-Inbox/Meetings/`, then get turned into structured meeting notes (decisions, actions, key points)
@@ -203,12 +203,12 @@ Here's what just got enabled:
 
 - **Automatic meeting sync** — your Granola notes flow into 00-Inbox/Meetings/,
   ready to be turned into structured notes.
-- **Transcripts** — full speaker-labelled transcripts are available per meeting.
+- **Transcripts** — full speaker-labeled transcripts are available per meeting.
 - **Meeting Prep** (/meeting-prep) — surfaces your last Granola note and summary
   with each attendee.
 - **Week Review** (/week-review) — includes meeting counts and topics from Granola.
 
-Next step: run **/process-meetings** to pull in and organise your recent meetings.
+Next step: run **/process-meetings** to pull in and organize your recent meetings.
 
 You can re-run /granola-setup anytime to rotate your key or disconnect.
 ```

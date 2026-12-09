@@ -1,7 +1,7 @@
 # Newsletter Copy & Layout
 
 The complete rule set for how the Omnisient product newsletter reads and renders. Derived from the
-September 2026 edition, which is the reference standard. Colours and type come from
+September 2026 edition, which is the reference standard. Colors and type come from
 `06-Resources/Omnisient_Brand.md`; this file does not redefine them, it says how they're used in email.
 
 ---
@@ -136,7 +136,7 @@ external CSS, no `<style>` block relied on for layout. Outlook drops all of it.
 clients often won't load the webfont, so the fallback must be acceptable on its own. Body 15px/1.7,
 headline 19px bold, header title 44px.
 
-**Colour:** `--brand` `#3272B9` and `--brand-dark` `#30297E` from the brand file, as literal hexes
+**Color:** `--brand` `#3272B9` and `--brand-dark` `#30297E` from the brand file, as literal hexes
 (custom properties don't survive email clients). Header and footer gradient runs `#3272B9` →
 `#30297E`. Links `#1a73c7`, underlined. Body text `#333333`, muted `#6B7280`.
 
@@ -148,7 +148,7 @@ one piece, both rows go full width. With three, stack at 100% rather than crammi
 
 ## 8. Image placeholders
 
-Never generate these. Emit a labelled box stating what belongs there and at what size.
+Never generate these. Emit a labeled box stating what belongs there and at what size.
 
 Required per edition:
 
@@ -158,7 +158,7 @@ Required per edition:
 | `img-piece-1` | Product screenshot of piece 1 | 400 × 300 |
 | `img-piece-2` | Product screenshot of piece 2 | 400 × 300 |
 
-Placeholder markup, inline-styled so it renders as a visible labelled box:
+Placeholder markup, inline-styled so it renders as a visible labeled box:
 
 ```html
 <div id="img-piece-1" style="height:300px;background:#e8eefb;border:2px dashed #3272B9;

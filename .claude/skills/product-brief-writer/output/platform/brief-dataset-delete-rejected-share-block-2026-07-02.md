@@ -21,14 +21,14 @@
 - **Dataset owner (Company A):** Wants to delete a dataset they own, but the platform blocks them with a message stating the dataset is being shared — even though the share is in a terminal state (Declined, Deactivated, or Locked).
 
 **What is the problem?**
-When Company A initiates a dataset share to Company B, the platform places a guard on deletion to protect an active collaboration. This is correct behaviour when a share is New or Accepted. But when a share reaches a terminal state — Declined (partner rejected it), Deactivated, or Locked (share duration expired) — no collaboration is happening or can happen. The deletion guard does not account for this: it continues to treat all share states as blocking. Company A cannot delete their own dataset without Omnisient staff manually resolving the stale relationship.
+When Company A initiates a dataset share to Company B, the platform places a guard on deletion to protect an active collaboration. This is correct behavior when a share is New or Accepted. But when a share reaches a terminal state — Declined (partner rejected it), Deactivated, or Locked (share duration expired) — no collaboration is happening or can happen. The deletion guard does not account for this: it continues to treat all share states as blocking. Company A cannot delete their own dataset without Omnisient staff manually resolving the stale relationship.
 
 **Evidence:**
 
 | Source | Signal | Confidence |
 |--------|--------|:----------:|
 | Observed in product | Deletion attempted on Available dataset with rejected share → blocked with share-active error message | confirmed |
-| Platform behaviour | Share rejection does not clear the deletion guard — terminal share state and active share state are treated identically by deletion validation | confirmed |
+| Platform behavior | Share rejection does not clear the deletion guard — terminal share state and active share state are treated identically by deletion validation | confirmed |
 | Self-serve direction | Clients are expected to manage their own dataset lifecycle; this block creates an unexpected hard dependency on staff | indicated |
 
 **Impact of not solving:**

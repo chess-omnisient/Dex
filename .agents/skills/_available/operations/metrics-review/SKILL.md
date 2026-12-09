@@ -80,8 +80,8 @@ Return a review with, for every metric:
 - current value, baseline, and target with matching provenance or explicit unknown;
 - anomaly description, validation steps, persistence result, and confidence;
 - observed facts, inferred explanations, unknowns, stale inputs, and contradictions;
-- any correlation or causal interpretation clearly labelled and evidence-backed; and
-- recommendations and follow-up checks clearly labelled as not human decisions.
+- any correlation or causal interpretation clearly labeled and evidence-backed; and
+- recommendations and follow-up checks clearly labeled as not human decisions.
 
 ## Safety and write boundaries
 

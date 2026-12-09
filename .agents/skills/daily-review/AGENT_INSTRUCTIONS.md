@@ -109,7 +109,7 @@ Check `System/integrations/config.yaml`. If an email integration is enabled and
 its MCP is healthy:
 
 1. Get today's received and sent emails
-2. Analyse: counts, received emails with no matching reply (needs response),
+2. Analyze: counts, received emails with no matching reply (needs response),
    sent emails awaiting a response, action items in received mail ("Can
    you...", "Please...", "By Friday..."), outbound promises in sent mail
    ("I'll send...", "Will follow up...")
@@ -137,7 +137,7 @@ If not connected or unhealthy, skip silently.
 Synthesise from the gathered context: what was accomplished, what moved against
 weekly priorities, what got stuck, what unexpected things came up, and any
 connections discovered. Report evidence and flag contradictions; leave
-judgement calls to the conversation.
+judgment calls to the conversation.
 
 ---
 

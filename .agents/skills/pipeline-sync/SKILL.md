@@ -51,12 +51,12 @@ must be inspected before retry. A tool response alone is never a success receipt
 
 ## Evidence, authority, and recovery
 
-Treat catalogue-visible companion skills and Pipedrive prerequisites as gates,
-not optional context. Before gathering, verify that the catalogue exposes the
+Treat catalog-visible companion skills and Pipedrive prerequisites as gates,
+not optional context. Before gathering, verify that the catalog exposes the
 `pipedrive-setup` companion, that the Pipedrive integration is enabled and
 connected, and that the configured tracker path is readable. If a required
 companion or prerequisite is missing, unavailable, or contradictory, name it
-and stop or degrade to a clearly labelled local-only report; never fake a live
+and stop or degrade to a clearly labeled local-only report; never fake a live
 CRM view.
 
 - Record provenance for every drift row and total: source path or Pipedrive
@@ -65,7 +65,7 @@ CRM view.
   dates; keep missing data as `Unknown`, never invent absent facts, or silently
   choose a direction.
 - A partial read is an incomplete read. When `complete` is false, a warning is
-  present, or a companion returns only part of the catalogue, list every
+  present, or a companion returns only part of the catalog, list every
   unchecked deal and the missing scope, disclose denominator coverage, and do
   not report "no drift" or write based on the partial result.
 - Keep reconciliation read-only until an authorized human decides. A mapping,
@@ -121,10 +121,10 @@ For each row ask which way to resolve (or batch: "take Pipedrive for all numbers
 
 - **Tracker <- Pipedrive:** re-read the tracker, edit the row and any matching per-deal detail block, recompute totals if value/probability changed, update `last_updated` if the tracker has one. Reconcile the matching `05-Areas/Companies/<account>.md` page in the same flow so deal data never drifts between files.
 - **Pipedrive <- Tracker:** build the payload, call the write tool with `dry_run: true`, show it, get the yes, then send with `dry_run: false`. Map stage phrases -> `stage_id` and owner names -> `user_id` using `pipedrive.yaml` (`stage_mapping`/`owner_mapping`); if a mapping is missing, ask rather than guess.
-- **Creating a record** (discover mode, gate on): same discipline. `pipedrive_create_org` first if the organisation doesn't exist, then `pipedrive_create_deal`, each previewed with `dry_run: true` and sent only on an explicit yes.
+- **Creating a record** (discover mode, gate on): same discipline. `pipedrive_create_org` first if the organization doesn't exist, then `pipedrive_create_deal`, each previewed with `dry_run: true` and sent only on an explicit yes.
 - **Mapping persisted:** store the Pipedrive deal id in the tracker's per-deal detail (`- **Pipedrive deal:** <id> - synced <timestamp> - stage: <name>`) and `pipedrive_org_id` + `pipedrive_synced_at` in the company page frontmatter.
 
-## Step 4: Summarise
+## Step 4: Summarize
 
 Build the summary from the read-back receipt for each approved target. Name the
 verified tracker rows, company pages, mappings, or Pipedrive records and report

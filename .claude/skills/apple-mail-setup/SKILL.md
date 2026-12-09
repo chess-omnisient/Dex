@@ -24,7 +24,7 @@ announces failure:
 | Path | Needs | What happens when it's missing |
 |---|---|---|
 | List / read messages | Automation permission | Prompts you – you notice |
-| **Search** | A pre-built local index (default `~/.apple-mail-mcp/index.db`), which requires **Full Disk Access** to build *and* to keep current | **Looks empty – or worse, returns subject/sender hits labelled as body matches.** |
+| **Search** | A pre-built local index (default `~/.apple-mail-mcp/index.db`), which requires **Full Disk Access** to build *and* to keep current | **Looks empty – or worse, returns subject/sender hits labeled as body matches.** |
 
 Because list and read keep working, the integration *looks* healthy. On older server
 versions, search returned nothing. On the current supported release (0.4.3), a missing
@@ -32,7 +32,7 @@ index no longer stays silent: body search falls through to a live Mail query of 
 and sender, then labels those hits as body matches. That is plausible-looking evidence
 for a search that never read a message body.
 
-One reporter ran the silent version for months. The labelled-as-body version is worse
+One reporter ran the silent version for months. The labeled-as-body version is worse
 than silence.
 
 So this setup is not finished when the server is registered. It is finished when the
@@ -182,7 +182,7 @@ Run `apple-mail-mcp status`, then `/dex-doctor`. A recent last-sync time is not 
 to Dex / Claude / Cursor (not only Terminal), quit and reopen that app, then rebuild.
 If Doctor asks you to refresh or rebuild the index, quit every Dex, Claude, or Cursor session that is using Mail search first – a live Mail server holds the search-index lock for its whole life, so the refresh command fails while those sessions stay open.
 
-**Search returns subject-looking hits labelled as body matches:**
+**Search returns subject-looking hits labeled as body matches:**
 On 0.4.3, body search with no usable index falls through to a live Mail query of
 subject and sender. Treat that as broken, not as evidence. Run `/dex-doctor`.
 
@@ -204,5 +204,5 @@ says no index, that hint was the bug, not your query.
   timestamps, integrity, and file permissions-not message text. Mail search results are returned
   to the configured AI client and may be sent to that client's model provider under its normal
   privacy settings; setup must never claim that no mail content leaves the Mac.
-- **Community server:** this is not a first-party Dex integration; behaviour depends on the
+- **Community server:** this is not a first-party Dex integration; behavior depends on the
   server you install

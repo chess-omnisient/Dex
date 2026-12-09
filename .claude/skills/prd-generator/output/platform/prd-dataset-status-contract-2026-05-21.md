@@ -151,7 +151,7 @@ Small–Medium. Discovery spike (1–2 days) to confirm data model, then targete
 
 Add an **Uploads column** to the datasets table that surfaces upload readiness as a ratio (e.g. `4/6`). The **Status column is unchanged** — it continues to reflect the base dataset only. The two columns answer different questions: Status tells the user whether their dataset is usable; Uploads tells them whether all their data is in. Tooltips on both columns make this distinction explicit. The ratio is clickable, opening the existing Manage Dataset History modal — which already shows per-upload status and a delete action. No modal changes required; the click-through surfaces failure context and allows deletion of failed uploads.
 
-### Column Behaviour
+### Column Behavior
 
 | State | Uploads column display | Tooltip |
 |---|---|---|
@@ -186,7 +186,7 @@ flowchart LR
 5. If all uploads resolve to `ready` → the Uploads column shows all uploaded datasets e.g. `6/6`)
 6. If any upload fails → the ratio gains a warning icon; tooltip explains a failure needs attention
 7. User clicks the ratio → Manage Dataset History modal opens
-8. Modal shows each upload with its status clearly labelled (`processing` / `failed`); user can delete a failed upload if needed and re-upload manually
+8. Modal shows each upload with its status clearly labeled (`processing` / `failed`); user can delete a failed upload if needed and re-upload manually
 
 ---
 
@@ -239,7 +239,7 @@ flowchart LR
 ### Operational Risk (Expanded)
 
 - **Blast radius:** Low — this is a read-only UI addition. No changes to status writes, no changes to parent dataset state. A bug renders a wrong ratio or missing column; it does not affect data or downstream flows.
-- **Backward compatibility:** Additive change to the datasets table — no existing columns or behaviours change.
+- **Backward compatibility:** Additive change to the datasets table — no existing columns or behaviors change.
 - **Migration safety:** No migration required. The column reads existing child record data.
 - **Multi-tenancy:** All tenants see the column when applicable. No tenant-specific logic.
 - **On-call burden:** Minimal. The column is a synchronous read; no new async jobs, polling, or webhooks.

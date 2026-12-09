@@ -93,7 +93,7 @@ There is no enforced contract — which table is authoritative depends on which 
 
 ### In Scope
 - Propagate status updates to `[dat].[DataCollectionDetails]` when `[dat].[DataCollections]` is updated during rehydration (cust_id change trigger, dedupe field change trigger)
-- Investigate Prepared Datasets flow — identify status source and document write behaviour
+- Investigate Prepared Datasets flow — identify status source and document write behavior
 - Document the authoritative status write rule for all 5 dataset lifecycle flows (acceptance criterion for Done)
 
 ### No-Gos
@@ -145,7 +145,7 @@ flowchart TD
 
 1. Client triggers a cust_id or dedupe field change in the Datasets module
 2. Hydration service detects the change and initiates dataset rebuild
-3. Hydration service writes status `Processing` to `[dat].[DataCollections]` *(existing behaviour)*
+3. Hydration service writes status `Processing` to `[dat].[DataCollections]` *(existing behavior)*
 4. **[New]** Hydration service also writes status `Processing` to `[dat].[DataCollectionDetails]`
 5. UI reads from `[dat].[DataCollectionDetails]` → displays `Processing` to the user
 6. Rehydration completes; hydration service writes `Ready` to both tables

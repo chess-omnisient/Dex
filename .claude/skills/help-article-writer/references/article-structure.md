@@ -234,7 +234,7 @@ split them, so the reader can confirm they've completed one thing before moving 
 Use footnote markers (¹ ²) to attach an edge case or caveat to a specific table cell, instead of
 breaking the table's scannability with an inline aside or an extra column that's mostly empty.
 
-> "✅¹ ... ¹ Greyed out if the partner has not enabled selections on their dataset share
+> "✅¹ ... ¹ Grayed out if the partner has not enabled selections on their dataset share
 > agreement." — the wording follows `article-tone-and-voice.md`'s hedging rule (a fully
 > deterministic if-then doesn't get a "may").
 

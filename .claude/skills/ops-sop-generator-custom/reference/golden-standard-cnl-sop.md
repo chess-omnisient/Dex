@@ -33,7 +33,7 @@ This SOP defines how the Data Science team (Customer Success) reviews and action
 * * *
 
 ## Background
-The Company Notebook Library lets Omnisient platform users (including staff and clients) share approved notebooks across their organisation. Any analyst can submit a notebook for inclusion via **Promote to Library** in the Jupyter file browser (in a project context). Before submitting, users must read and confirm a set of declarations (see User Declaration below).
+The Company Notebook Library lets Omnisient platform users (including staff and clients) share approved notebooks across their organization. Any analyst can submit a notebook for inclusion via **Promote to Library** in the Jupyter file browser (in a project context). Before submitting, users must read and confirm a set of declarations (see User Declaration below).
 
 Submitted notebooks enter a review queue managed through the Back Office. Approval requests are routed to **Customer Success (Data Science)** and **Support**. Approved notebooks become available to all users in the requester's company via the Notebook Library panel in Jupyter.
 
@@ -64,7 +64,7 @@ Promoted notebooks are reviewed by the Omnisient Data Science team before becomi
 
 **No prohibited data** — To the best of my knowledge, this notebook contains only code. It does not include, embed, or reference any partner data, personal information, derived outputs, or identifying attributes.
 
-**No re-identification attempt** — To the best of my knowledge, this notebook does not contain logic, queries, or techniques designed or likely to re-identify individuals from anonymised or pseudonymised datasets.
+**No re-identification attempt** — To the best of my knowledge, this notebook does not contain logic, queries, or techniques designed or likely to re-identify individuals from anonymized or pseudonymized datasets.
 
 **No malicious purpose** — I am not submitting this notebook to exfiltrate data, circumvent access controls, or for any purpose that would harm individuals, partners, or Omnisient's platform.
 
@@ -80,7 +80,7 @@ Navigate to **Back Office > Notebook Approvals** to view the review queue.
 | Notebook Name | Filename of the submitted `.ipynb` |
 | Requester Name | Name of the user who submitted |
 | Requester Email | Email of the submitter |
-| Company Name | The requester's organisation |
+| Company Name | The requester's organization |
 | Project Code | The project from which the notebook was promoted |
 | Requested Date | Date the submission was made |
 | Status | `Pending Approval` , `Rejected` or `Approved` |
@@ -107,7 +107,7 @@ Click **Download** and open the file in a local Jupyter environment or notebook 
 Scan all cells for hardcoded data values, printed outputs, embedded dataframes, or inline results. Check for references to partner datasets, PII fields (names, emails, IDs, phone numbers), or derived scores. A notebook submitted with outputs still present should be declined — users are required to clear all outputs before promoting.
 
 **2\. No re-identification logic**
-Look for joins on quasi-identifiers (e.g. age + gender + postcode combinations), statistical inference across multiple attributes, or linkage attacks on anonymised data. Simple analytics and modelling code with no identifying inputs are acceptable.
+Look for joins on quasi-identifiers (e.g. age + gender + postcode combinations), statistical inference across multiple attributes, or linkage attacks on anonymized data. Simple analytics and modeling code with no identifying inputs are acceptable.
 
 **3\. No malicious purpose**
 Look for data exfiltration patterns: writing files to external paths, HTTP calls to external endpoints, credentials embedded in code, or logic designed to circumvent row-level security.
@@ -122,7 +122,7 @@ Use the **⋮ action menu** to select **Approve** or **Decline**.
 If the notebook passes all four checks:
 1. Select **Approve** from the action menu.
 2. Status updates to `Approved` in the queue.
-3. The notebook is published to the requester's organisation's Company Notebook Library — visible to all users in the Notebook Library panel in Jupyter.
+3. The notebook is published to the requester's organization's Company Notebook Library — visible to all users in the Notebook Library panel in Jupyter.
 4. The requester receives an email notification confirming approval.
 
 * * *

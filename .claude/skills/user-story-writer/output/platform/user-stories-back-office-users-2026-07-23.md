@@ -109,7 +109,7 @@ Then a tooltip appears next to "Is Admin Contact?", and the other field now read
 Given a Back Office admin views the Manage Companies detail view,  
 When they look at the Default Company and Admin Contact icons,  
 Then both icons display the colors specified in the latest Figma design.  
-*Source: new AC — "Manage companies detail view - Default company & Admin contact icon colour should reflect designs."*
+*Source: new AC — "Manage companies detail view - Default company & Admin contact icon color should reflect designs."*
 
 **AC13: Manage Companies detail view context menu — disabled tooltips and updated icon**
 Given a Back Office admin opens the context menu in the Manage Companies detail view,  

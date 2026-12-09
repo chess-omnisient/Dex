@@ -37,7 +37,7 @@ Each creates a methodology document that others can adopt individually via `/dif
 2. Build candidate workflow clusters based on shared folders, skill references, hook chains, and observed usage sequences
 3. Score each candidate for:
    - distinctiveness — does it represent a meaningfully different job to be done?
-   - evidence density — is there enough real usage/customisation here to make it credible?
+   - evidence density — is there enough real usage/customization here to make it credible?
    - transferability — would another Dex user understand why this matters and want to adopt it?
    - novelty — does it show something differentiated rather than generic Dex usage?
    - standalone strength — would this still feel useful if published as its own workflow?
@@ -65,7 +65,7 @@ Each creates a methodology document that others can adopt individually via `/dif
 
    Adjust these groupings? [Looks good] [Merge some] [Split one]
    ```
-7. Before showing the groupings, explain the judgement clearly:
+7. Before showing the groupings, explain the judgment clearly:
    - say that Dex chose the number of workflows based on strength, not quota
    - call out any important merges, splits, or dropped candidates when useful
    - make it legible why this set is the right shape for publishing
@@ -87,7 +87,7 @@ Every published workflow should be:
 
 If a workflow does not clear this bar, merge it or drop it.
 
-## Reviewer Judgement
+## Reviewer Judgment
 
 When reviewing descriptions for implementation leakage:
 

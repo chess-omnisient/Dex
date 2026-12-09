@@ -139,6 +139,12 @@ The ideas below demonstrate the level of detail you'll see when you capture your
 - Any specific examples or use cases you have in mind
 
 *The AI will handle the technical details and feasibility assessment - you focus on describing the problem clearly!*
+- **[idea-006]** Work MCP sync stamps use em dashes, violating house style
+  - **Score:** 0 (not yet ranked - run `/dex-backlog` to calculate)
+  - **Category:** system
+  - **Captured:** 2026-11-18
+  - **Description:** create_task and the person-page sync write the line "*Synced from 03-Tasks/Tasks.md — YYYY-MM-DD HH:MM*" using an em dash (—). The process-meetings skill and the user's global writing rules both ban em dashes in everything written to the vault, so every synced meeting note and person page ends up carrying a style violation that Dex itself introduced and that cannot be fixed by hand (the next sync overwrites it). Fix: emit an en dash with spaces (" – ") in the sync stamp, and make the sync matcher tolerate both characters so existing stamped files keep matching.
+
 
 ---
 

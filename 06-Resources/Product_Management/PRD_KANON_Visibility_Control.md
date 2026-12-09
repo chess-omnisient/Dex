@@ -203,7 +203,7 @@ Displayed to the data owner when they receive a project approval request. Shows 
 
 ### Edge Cases
 
-| Scenario | Behaviour |
+| Scenario | Behavior |
 |----------|-----------|
 | **No report found** | Block "Continue". Offer "Go to Own Data Prep" or "Select another table". Provide link to (re)registration. |
 | **Report older than N days or schema hash mismatch** | Prompt user to use the latest report or re-hydrate the dataset. |

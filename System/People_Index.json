@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "built_at": "2026-11-10T13:22:39.202229",
-  "total": 35,
+  "built_at": "2026-11-18T07:16:44.697128",
+  "total": 39,
   "by_type": {
-    "internal": 32,
+    "internal": 36,
     "external": 3,
     "cpo_network": 0
   },
@@ -156,6 +156,20 @@
     },
     {
       "aliases": [],
+      "company": "Omnisient",
+      "email": null,
+      "emails": [],
+      "first_name": "julian",
+      "last_interaction": null,
+      "name": "Julian Diaz",
+      "path": "05-Areas/People/Internal/Julian_Diaz.md",
+      "role": null,
+      "status": "populated",
+      "tags": [],
+      "type": "internal"
+    },
+    {
+      "aliases": [],
       "company": "Internal",
       "email": null,
       "emails": [],
@@ -179,6 +193,20 @@
       "path": "05-Areas/People/Internal/Kirk.md",
       "role": null,
       "status": "stub",
+      "tags": [],
+      "type": "internal"
+    },
+    {
+      "aliases": [],
+      "company": "Omnisient",
+      "email": null,
+      "emails": [],
+      "first_name": "marcia",
+      "last_interaction": null,
+      "name": "Marcia",
+      "path": "05-Areas/People/Internal/Marcia.md",
+      "role": null,
+      "status": "populated",
       "tags": [],
       "type": "internal"
     },
@@ -237,6 +265,20 @@
       "name": "Neels Oosthuizen",
       "path": "05-Areas/People/Internal/Neels_Oosthuizen.md",
       "role": "Engineer",
+      "status": "populated",
+      "tags": [],
+      "type": "internal"
+    },
+    {
+      "aliases": [],
+      "company": "Omnisient",
+      "email": null,
+      "emails": [],
+      "first_name": "nisarg",
+      "last_interaction": null,
+      "name": "Nisarg Vinod",
+      "path": "05-Areas/People/Internal/Nisarg_Vinod.md",
+      "role": "MENA team",
       "status": "populated",
       "tags": [],
       "type": "internal"
@@ -391,6 +433,20 @@
       "name": "Thomas",
       "path": "05-Areas/People/Internal/Thomas.md",
       "role": "Team Lead, Engineering",
+      "status": "populated",
+      "tags": [],
+      "type": "internal"
+    },
+    {
+      "aliases": [],
+      "company": "Omnisient",
+      "email": null,
+      "emails": [],
+      "first_name": "tim",
+      "last_interaction": null,
+      "name": "Tim",
+      "path": "05-Areas/People/Internal/Tim.md",
+      "role": null,
       "status": "populated",
       "tags": [],
       "type": "internal"

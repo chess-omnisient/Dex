@@ -55,7 +55,39 @@ Treat the dashboard HTML as the **template of record**. When starting a new mont
 
 This is the single most important rule from building past editions: **never guess a ticket's facts.**
 
-- Every ticket's created/resolved timestamps, root cause, resolution, severity, and ticket type must come from the actual Intercom conversation or ClickUp task – fetched live, not inferred from a title.
+### Severity and status come from ClickUp. Never from Intercom. No exceptions.
+
+**ClickUp is the only source of truth for a ticket's severity and status.** Intercom's
+`Severity level` attribute and its ticket state (`submitted`, `open`, SLA badges) are the
+intake values. Engineering triages in ClickUp afterwards and routinely changes both, and
+that change is never written back to Intercom. An Intercom conversation left sitting in
+`open` with `Severity level: Sev 1` is perfectly normal for a ticket that ClickUp has as a
+**closed Sev 3**. Reading severity or status off Intercom produces a report that invents
+critical incidents and reports fixed work as outstanding.
+
+For every ticket, find its ClickUp task and take:
+- **Severity** from the `New Severity Level` custom field (not the `sev N` tag, not the
+  `Bug Severity` field, both of which can lag), falling back to the `sev N` tag only when
+  `New Severity Level` is unset.
+- **Status** from the task `status`. Note `carry over` is a real status meaning open and
+  rolling into next month, distinct from `Closed`.
+- **Resolved date** from `date_closed`, cross-checked against the thread (see the
+  `clickup_close_date_caveat` in the previous month's provenance file).
+- **SLA verdict** from the `SLA Breached` checkbox and the "Within SLA" box in the task's
+  closing sign-off, where present, as corroboration for the computed business-days figure.
+
+ClickUp tasks created from Intercom carry the Intercom ID in the task name
+(`🔧 Intercom Ticket #<id>: ...`), so match on that ID rather than on the title.
+
+**When a ticket has no ClickUp task** (handled entirely in Intercom, common for service
+requests and quick account-management fixes), say so explicitly in the provenance file and
+derive status from the conversation's own resolution message. Never carry an Intercom
+`Severity level` into the report for such a ticket: either source it from a prior edition
+that recorded it, or mark it `N/A` and flag the gap.
+
+- Every ticket's created timestamp, root cause and resolution narrative may come from the
+  Intercom conversation; severity, status and resolved date must come from ClickUp per the
+  rule above – all fetched live, never inferred from a title.
 - If the user gives a URL and it turns out to point to the wrong conversation, say so and find the right one via `mcp__claude_ai_Intercom__search` (search on distinctive phrases from the ticket description) rather than silently proceeding with the wrong source.
 - If a user-provided fact (a date, a severity) conflicts with what you find in the actual system, ask or flag it rather than quietly overwriting.
 - Track each ticket's true origin system (Intercom vs ClickUp) – don't assume; the source column/attribution has been wrong from assumption more than once in past editions.
@@ -70,8 +102,8 @@ This is the single most important rule from building past editions: **never gues
   - Technical Issue / Bug – `--chip-bug`
   - Platform Support Query – `--chip-plat`
   - Data Science Query – `--chip-dsq`
-- **Severity**: Sev 1 (critical) → Sev 4 (low), plus `N/A` (`--unknown` grey) for tickets where severity genuinely doesn't apply (e.g. external-dependency investigations, not faults on Omnisient's side).
-- **Status**: `Closed` (green pill) or `In progress` (amber pill) – no other states in the detail table.
+- **Severity**: Sev 1 (critical) → Sev 4 (low), plus `N/A` (`--unknown` grey) for tickets where severity genuinely doesn't apply (e.g. external-dependency investigations, not faults on Omnisient's side). **Read it from ClickUp's `New Severity Level` field only** – see *Ticket sourcing discipline*.
+- **Status**: `Closed` (green pill), or an amber pill for anything still open. Label the amber pill with ClickUp's own status word rather than a generic one: `Carry over` when ClickUp says `carry over` (open and rolling into next month), otherwise `In progress`. Do not map a ClickUp status onto a different word for tidiness, and do not use Intercom's ticket state at all.
 - **Bucket** (drives the header tag and several KPIs – every tracked ticket falls into exactly one):
   - **New this month** – created within the reporting month.
   - **Carried over** – created before the reporting month, still open *or* closed within it. (A ticket created last month and closed this month is still "carried over," not "new.")
@@ -229,7 +261,8 @@ Before reporting the task done:
 
 - [ ] Every number in the Ticket Stats KPI tiles reconciles: Total = new + carried-over + service-requests; Open + Closed = Total; Sev band counts + "N/A"/unknown count = Total.
 - [ ] Every chart's totals (by type, by severity, by week) sum to the same Total Tickets figure (or the explicitly-narrower subset the chart is scoped to – e.g. "new this month" charts summing to the new-this-month count, not the grand total).
-- [ ] Every ticket's facts (dates, severity, type, description) were pulled from a live Intercom/ClickUp lookup this session or a prior one already confirmed – not guessed.
+- [ ] Every ticket's facts (dates, severity, type, description) were pulled from a live lookup this session or a prior one already confirmed – not guessed.
+- [ ] **Severity and status for every ticket came from its ClickUp task, never from Intercom.** For each ticket, name the ClickUp task id you read them from, or state explicitly that no ClickUp task exists. An Intercom `Severity level` or ticket state appearing anywhere in the report is a failed build.
 - [ ] Dashboard HTML and Slides HTML agree on every ticket's data (title, dates, severity, type, status) – a discrepancy here is the most common regression when only one file gets updated.
 - [ ] Both HTML files rendered via headless screenshot and visually checked for overflow/clipping after any layout-affecting change.
 - [ ] If a PPTX exists and was touched, it passed the strict-open test (PowerPoint/AppleScript, LibreOffice, or COM depending on platform) and was screenshot-verified.
@@ -239,7 +272,7 @@ Before reporting the task done:
 
 ## House style: no em dashes
 
-Never use an em dash (—) in anything this skill writes: output shown to the user,
+Never use an em dash (U+2014) in anything this skill writes: output shown to the user,
 drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
 
 Use the punctuation the sentence actually wants instead:
@@ -250,7 +283,7 @@ Use the punctuation the sentence actually wants instead:
 - "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
 
 Do not blanket-swap every em dash to an en dash: pick per sentence.
-In HTML write `&ndash;`, never `&mdash;`.
+In HTML write `&ndash;`, never the em-dash entity (`&` + `mdash;`).
 
-Before presenting or saving anything, scan it for the — character and the
-`&mdash;` entity and fix every instance, including any that were already there.
+Before presenting or saving anything, scan it for the U+2014 character and the
+em-dash entity, and fix every instance, including any that were already there.

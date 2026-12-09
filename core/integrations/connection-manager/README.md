@@ -75,7 +75,7 @@ presence provider. Do not restore an environment bypass to make this convenient.
 
 The store is designed so that nothing fails silently and nothing user-recoverable is ever destroyed:
 
-| Failure | Behaviour |
+| Failure | Behavior |
 |---------|-----------|
 | Corrupt/truncated token file | Quarantined as `<name>.json.corrupt-<timestamp>` (never deleted), connection becomes `needs_reauth` with `error: token_file_corrupt`, the health sweep keeps going, `get-token`/`dex-call` exit 3 with a reconnect message. |
 | Corrupt/missing/wiped registry | Quarantined as `connections.json.corrupt-<timestamp>` and rebuilt from the encrypted token files (provider, alias, scopes, expiry, auth mode recovered). `status` prints a visible warning with counts. `_defaults` is not recoverable; multi-account users may need to re-pick a default. |

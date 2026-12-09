@@ -83,7 +83,7 @@ truth.
 
 **What to build.**
 1. Extract the marker table out of `sqlite_snapshot.py` into a data file (a JSON marker
-   descriptor under `core/data/`), leaving the Python behaviour unchanged.
+   descriptor under `core/data/`), leaving the Python behavior unchanged.
 2. Add a small CJS reader in the migrator's P0 preflight that consumes the same file.
 3. On detection: **refuse by default** with a plain-English explanation and the two safe options
    (move the vault out of the synced folder, or pause syncing for the duration). Allow an
@@ -185,7 +185,7 @@ operation is an additive change, but decide deliberately whether it lands as `1.
 the existing operation set before writing code.
 
 **Size.** ~400–600 lines plus journey tests. **Delegate to Codex** (Sol — this is the one with
-real design judgement in it, and it ships to users).
+real design judgment in it, and it ships to users).
 
 ---
 

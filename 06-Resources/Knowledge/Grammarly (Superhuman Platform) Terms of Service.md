@@ -23,7 +23,7 @@ These Terms do not apply to enterprise-tier products governed by the Customer Bu
 
 For EEA residents, Sections 12.1-12.8 do not apply.
 
-**Auto-renewal notice:** Paid subscriptions automatically renew unless cancelled per Section 8.8.
+**Auto-renewal notice:** Paid subscriptions automatically renew unless canceled per Section 8.8.
 
 ---
 

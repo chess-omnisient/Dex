@@ -130,7 +130,7 @@ voice — it should read the same whether it's six days old or two years old.
 > standard on every BI Viz project."
 > **Better:** "The BI Viz project template pre-aggregates credit score, affordability, DTI, and
 > affluency segment, giving fast, stable filtering on these fields. Credit score, affordability,
-> and DTI are presented as labelled bands rather than raw numbers."
+> and DTI are presented as labeled bands rather than raw numbers."
 
 Announcement/changelog framing has exactly one legitimate home: **release notes**, which are a
 distinct article type with their own guidelines — see `release-notes-tone-and-structure.md` and the
@@ -172,10 +172,10 @@ suggests the outcome is still up in the air even once the condition is met. The 
 earned when the outcome isn't fully pinned down by what's stated — real approver/human discretion,
 real variability, or conditions the article doesn't (and can't) fully enumerate.
 
-> **Bad:** "May be greyed out if the partner has not enabled selections on their dataset share
+> **Bad:** "May be grayed out if the partner has not enabled selections on their dataset share
 > agreement." This reads as a hedge but describes a fully deterministic UI state — if that one
-> setting is off, the option is *always* greyed out, not sometimes.
-> **Good:** "**Greyed out** if the partner has not enabled selections on their dataset share
+> setting is off, the option is *always* grayed out, not sometimes.
+> **Good:** "**Grayed out** if the partner has not enabled selections on their dataset share
 > agreement." (Present tense, no "may" — see the present-tense rule above.)
 > **Correct use of "may":** "A project may be rejected during approval" — the outcome depends on
 > the approver's judgment, not on one stated condition that would fully determine it either way.

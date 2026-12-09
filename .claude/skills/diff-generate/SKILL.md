@@ -5,7 +5,7 @@ description: "Package one workflow – how you use Dex for a specific job – in
 
 ## What This Command Does
 
-**In plain English:** You've built a workflow in Dex that works well. This command scans your vault, identifies what you've customised, and writes a methodology document describing how it works. That document can be published to heydex.ai/diff so others can adopt a similar setup using `/diff-adopt`.
+**In plain English:** You've built a workflow in Dex that works well. This command scans your vault, identifies what you've customized, and writes a methodology document describing how it works. That document can be published to heydex.ai/diff so others can adopt a similar setup using `/diff-adopt`.
 
 **When to use it:**
 - You want to share a workflow with someone else
@@ -31,7 +31,7 @@ description: "Package one workflow – how you use Dex for a specific job – in
 
 ## Process
 
-### Step 1: Discover Customisations
+### Step 1: Discover Customizations
 
 Scan these locations for custom components:
 
@@ -51,7 +51,7 @@ To identify what's custom vs. baseline dex-core:
 Present findings:
 
 ```
-I found these customisations in your vault:
+I found these customizations in your vault:
 
 Skills ([count] custom):
   [skill-name]  - [one-line description]
@@ -91,11 +91,11 @@ For the selected components, generate a methodology YAML following the v2.0 sche
 - **`methodology.solution`**: What does the workflow do end to end? Describe the experience, not the code.
 - **`methodology.user_experience.commands`**: For each skill: name, trigger, description, realistic example input/output.
 - **`methodology.vault_structure`**: For each folder the skills reference: purpose, typical path, required/optional.
-- **`methodology.data_patterns`**: For each data format expected: description, realistic example (anonymised).
+- **`methodology.data_patterns`**: For each data format expected: description, realistic example (anonymized).
 - **`methodology.integrations`**: For each MCP or tool: name, examples, value add, required/optional.
 - **`methodology.behaviors`**: For each automatic action: what happens, when, automatic or manual.
 
-**Anonymise real data.** Use realistic but anonymised names, companies, and dates in examples.
+**Anonymize real data.** Use realistic but anonymized names, companies, and dates in examples.
 
 ### Step 4: Ask for Identity Fields
 
@@ -149,7 +149,7 @@ The script opens a browser review page. Tell the user that page is where they ca
 
 ## Important Rules
 
-- **Anonymise real data.** Never include real customer names, deal values, or sensitive context in examples.
+- **Anonymize real data.** Never include real customer names, deal values, or sensitive context in examples.
 - **Describe, don't copy.** The methodology describes how the workflow works, it doesn't contain literal skill code.
 - **Err toward inclusion.** If a component might be related, include it and let the user remove it.
 - **Use the v2.0 schema.** Always set `dexdiff_schema: "2.0"`. See `04-Projects/DexDiff/design/methodology-schema.md` for the full spec.

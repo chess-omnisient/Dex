@@ -33,8 +33,8 @@ Connect your Pipedrive CRM to Dex. This gives Dex a **live view of your pipeline
 
 - **Hybrid source of truth.** Pipedrive owns the canonical *numbers* (stage, value, probability, close date, owner, activities). Your local pipeline tracker note (default `04-Projects/Pipeline_Tracker.md`, configurable via `tracker_path` in `System/integrations/pipedrive.yaml`) keeps the *strategy* (per-deal narrative, coverage, positioning) and **defines the focus list**: the deals you're actively working drive which Pipedrive deals Dex syncs.
 - **Confirm every write.** Nothing is written to the CRM without Dex showing you the exact payload first (the write tools support `dry_run` previews).
-- **Creation is opt-in.** By default Dex can only annotate and update deals that already exist. If you want Dex to be able to *create* deals or organisations, that is a separate, deliberate switch (`writes.allow_create`), because many CRMs are shared with colleagues.
-- **Scope = your focus list**, mapped deal-by-deal in `/pipeline-sync`. There is no blanket auto-sync of the whole organisation.
+- **Creation is opt-in.** By default Dex can only annotate and update deals that already exist. If you want Dex to be able to *create* deals or organizations, that is a separate, deliberate switch (`writes.allow_create`), because many CRMs are shared with colleagues.
+- **Scope = your focus list**, mapped deal-by-deal in `/pipeline-sync`. There is no blanket auto-sync of the whole organization.
 
 ## What This Enables
 
@@ -169,7 +169,7 @@ Leave any mapping the user is unsure about empty; reconciliation degrades gracef
 Ask:
 
 ```
-One more choice: do you want Dex to be able to CREATE deals and organisations
+One more choice: do you want Dex to be able to CREATE deals and organizations
 in Pipedrive, or only update existing ones?
 
 Default is update-only. If your Pipedrive is shared with colleagues, an

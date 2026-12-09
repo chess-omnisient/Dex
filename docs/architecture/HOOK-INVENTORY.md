@@ -5,7 +5,7 @@ This is the #506 follow-up inventory. It classifies every file under
 what to leave. **Do not mass-migrate hooks.**
 
 The harness is not the product. Claude Code remains the reference for Dex's
-complete automatic in-chat behaviour (**Tier 3 Full**). The shared guarantees
+complete automatic in-chat behavior (**Tier 3 Full**). The shared guarantees
 other clients need — session boot context, person context, and destructive-action
 decisions — live in `core/context/` and `core/gates/`. They are available both
 as Work MCP tools and through the generated portable plugin. Codex and Claude

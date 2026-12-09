@@ -32,7 +32,7 @@ context coverage, unresolved carry-over items, and the user's chosen goals with
 pillars, success criteria, milestones, owners, and unknowns. Do not invent
 capacity, dates, percentages, or alignment. End with a per-operation mutation
 ledger covering profile configuration, any archive, and the active goals file.
-Only read-back-matched paths may be labelled verified; conflicts, declined writes,
+Only read-back-matched paths may be labeled verified; conflicts, declined writes,
 and partial failures remain explicit and must not be summarized as a completed
 quarter plan.
 

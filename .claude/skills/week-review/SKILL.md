@@ -58,7 +58,7 @@ pattern discussion, goal updates, career evidence capture, next week's priority
 confirmation, the Dex Inbox check (Step 0.5), clearing completed tasks from
 `03-Tasks/Tasks.md` after confirm (the delegated summary names this step), and
 the `/identity-snapshot` run that follows the synthesis. The subagent gathers
-evidence; it does not make judgements.
+evidence; it does not make judgments.
 
 ## Purpose
 

@@ -102,7 +102,7 @@ Users consume, share, or build on datasets they believe are complete and stable 
 | Flows with documented status contract | 0 / 5 | 5 / 5 | H |
 | Prepared Datasets status accuracy | Unknown | Defined + correct | M |
 
-**Effort:** Small–Medium. Status aggregation logic is bounded. UI is additive (badge/count). Estimate: 3–8 story points depending on how upload sub-records are modelled and whether the rehydration fix creates a reusable propagation pattern.
+**Effort:** Small–Medium. Status aggregation logic is bounded. UI is additive (badge/count). Estimate: 3–8 story points depending on how upload sub-records are modeled and whether the rehydration fix creates a reusable propagation pattern.
 
 **Confidence in estimate:** Low — needs a 1-day discovery spike to confirm the data model before sizing. Could collapse to 3 points if the Sprint 6 write-path pattern is reusable.
 

@@ -55,7 +55,7 @@ For a vault **without** `.dex/brain.git`:
   built-in update instructions describe the Git route, but their pre-merge safety
   check cannot approve today's releases, so that route stops with
   `blocked-query-mismatch` — and pushing past that refusal deletes the very files
-  the check protects (see the warning below). The bridge recognises these exact
+  the check protects (see the warning below). The bridge recognizes these exact
   older releases and carries their file-protection rules with it.
 
 ## The fallback route (safe, reversible, one time)
@@ -129,7 +129,7 @@ any vault that already has a `.dex/brain.git` folder. These installs need one
 bridge is intentionally not a raw Git merge: it fetches only the pre-pinned
 foundation release, proves its annotated tag, commit, and tree, then uses that
 foundation's existing topology and receipt-backed transaction service. It
-recognises the exact published older releases (back to the earliest supported
+recognizes the exact published older releases (back to the earliest supported
 trees) and carries their file-protection rules with it, so nothing a person
 wrote is part of what it may replace.
 

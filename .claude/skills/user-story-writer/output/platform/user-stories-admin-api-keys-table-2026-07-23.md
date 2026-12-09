@@ -79,9 +79,9 @@ Then it is visually distinct from any loading/skeleton state (no flicker between
 - [x] **Independent** — Pure UI change to the actions column; no dependency on Story 1 or Story 3
 - [x] **Negotiable** — Icon vs. text label, exact placement flexible per Figma
 - [x] **Valuable** — Removes an unnecessary click (open menu → select delete) for what is likely the only action on this table
-- [x] **Estimable** — Single component swap (actions menu → delete button) plus the existing delete dialogue
+- [x] **Estimable** — Single component swap (actions menu → delete button) plus the existing delete dialog
 - [x] **Small** — One table, one action
-- [x] **Testable** — Clear before/after UI state and a deterministic dialogue-open behavior
+- [x] **Testable** — Clear before/after UI state and a deterministic dialog-open behavior
 
 ### Acceptance Criteria
 
@@ -89,31 +89,31 @@ Then it is visually distinct from any loading/skeleton state (no flicker between
 Given a user views a row in the API Keys table,
 When they look at the actions column,
 Then a "delete" button is shown in place of the previous actions menu (per Figma node 8-911).
-*Source ticket AC2: "A 'delete' button replaces the actions menu and opens the delete dialogue."*
+*Source ticket AC2: "A 'delete' button replaces the actions menu and opens the delete dialog."*
 
-**AC2: Delete button opens the delete confirmation dialogue**
+**AC2: Delete button opens the delete confirmation dialog**
 Given a user clicks the "delete" button on a specific API key row,
 When the click registers,
-Then the existing delete confirmation dialogue opens, scoped to that specific key.
+Then the existing delete confirmation dialog opens, scoped to that specific key.
 
 **AC3: Delete action is keyboard/screen-reader accessible**
 Given a user navigates the table via keyboard,
 When they tab to a row's "delete" button and activate it,
-Then the same dialogue opens as with a mouse click.
+Then the same dialog opens as with a mouse click.
 
 ### Edge Cases
-- **Row for a key that's already been deleted/revoked between page load and click** → show an error/toast and refresh the table rather than opening a dialogue for a key that no longer exists
-- **Rapid double-click on "delete"** → single dialogue open, not duplicate dialogues or duplicate delete requests
+- **Row for a key that's already been deleted/revoked between page load and click** → show an error/toast and refresh the table rather than opening a dialog for a key that no longer exists
+- **Rapid double-click on "delete"** → single dialog open, not duplicate dialogs or duplicate delete requests
 - **User lacks permission to delete a specific key** (e.g., a key owned by another admin) → confirm whether "delete" is hidden, disabled, or always available for any platform user on this table (not specified in source ticket)
 - **No other actions currently exist on this menu besides delete** — confirm this is true; if the actions menu currently exposes anything beyond delete (e.g., "regenerate," "view details"), those actions need a new home before the menu can be fully replaced
 
 ### Technical Notes
 - Confirm the actions menu being replaced doesn't currently expose any action other than delete — if it does, this story's scope needs to grow or those actions need an alternate placement (flag with design/PM before estimating)
-- Reuse the existing delete confirmation dialogue rather than building a new one — ticket implies it already exists ("opens the delete dialogue")
+- Reuse the existing delete confirmation dialog rather than building a new one — ticket implies it already exists ("opens the delete dialog")
 - Permission/visibility rules for "delete" per key are not defined in the source ticket — flag with PM/engineering before estimating
 
 ### Out of Scope
-- The internal behavior/API call of the delete confirmation dialogue itself (assumed to already exist and work — this story only wires up the new entry point)
+- The internal behavior/API call of the delete confirmation dialog itself (assumed to already exist and work — this story only wires up the new entry point)
 - Any other actions menu on other tables in the Admin module
 
 ---

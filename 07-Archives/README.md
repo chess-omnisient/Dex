@@ -4,7 +4,7 @@ Historical records and completed work.
 
 ## Subfolders
 
-- **Projects/** — Completed or cancelled projects
+- **Projects/** — Completed or canceled projects
 - **Plans/** — Daily and weekly plans (auto-archived)
 - **Reviews/** — Daily, weekly, and quarterly reviews (auto-archived)
 

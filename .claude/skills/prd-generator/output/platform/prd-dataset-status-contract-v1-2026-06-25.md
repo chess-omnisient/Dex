@@ -10,7 +10,7 @@
 
 ## Context
 
-- **Strategic fit:** Self-service is the platform direction — let clients resolve their own dataset state without contacting Omnisient staff. This feature surfaces upload state in the product so owners self-serve rather than raising a support request. Underpins Omnisient's #1 core capability, Data Ingestion, Quality & Standardisation.
+- **Strategic fit:** Self-service is the platform direction — let clients resolve their own dataset state without contacting Omnisient staff. This feature surfaces upload state in the product so owners self-serve rather than raising a support request. Underpins Omnisient's #1 core capability, Data Ingestion, Quality & Standardization.
 - **Related surface:** Web App › Datasets › My Datasets › Available. Builds directly on the parent/child dataset status model.
 - **Operational:** Series-B-stage org maturing its platform surfaces and reducing manual, staff-assisted support — the column removes a recurring "why does my dataset say Ready when my upload isn't?" support touchpoint by adding in a new "uploads" column.
 - **Quarterly priority:** Platform strategy/goals docs not yet finalised. Flag: confirm this PRD maps to a current platform OKR.
@@ -49,7 +49,7 @@ A dataset increasingly accumulates multiple co-existing uploads under one parent
 
 **Existing uploads.** The column must compute correctly for datasets that already exist, including their historical uploads — not only uploads created after launch.
 
-**Parent unaffected.** The Parent status stays Ready regardless of the fraction. The only thing that flips the Parent to Processing is a Customer Identifier change (existing behaviour, out of scope here).
+**Parent unaffected.** The Parent status stays Ready regardless of the fraction. The only thing that flips the Parent to Processing is a Customer Identifier change (existing behavior, out of scope here).
 
 **On 0/1.** The only way 0/1 occurs is a dataset with a single upload that has been marked for deletion: in that case the Parent shows Marked for Deletion and the fraction reads 0/1 (the upload is still counted until it is purged). It is otherwise not expected, because a registered dataset's founding upload was already taken to Ready by the registration flow.
 
@@ -57,7 +57,7 @@ A dataset increasingly accumulates multiple co-existing uploads under one parent
 
 The fraction always renders. Alongside it, an icon must show when an upload needs attention — using the existing-style attention icons (the same family used for PII leaks and high error rates today). Icons stack when more than one category is present.
 
-A tooltip / hover on the column summarises the breakdown in words (e.g. "2 of 3 uploads ready · 1 requires review").
+A tooltip / hover on the column summarizes the breakdown in words (e.g. "2 of 3 uploads ready · 1 requires review").
 
 ---
 
@@ -88,7 +88,7 @@ Adjacency: touching Datasets → also consider existing uploads. Read-from here,
 ### No-Gos
 
 - No change to the Parent status model. Parent stays Ready; the fraction does not drive Parent status.
-- No change to upload/review/PII machinery, status names, or the Customer-Identifier→Processing behaviour.
+- No change to upload/review/PII machinery, status names, or the Customer-Identifier→Processing behavior.
 - No new per-upload management UI — reuse the existing dataset history modal.
 - No changes to downstream access controls in Own Data Prep tools or project usage.
 - No auto-deletion or auto-resolution of stuck uploads — denominator only changes on actual deletion.

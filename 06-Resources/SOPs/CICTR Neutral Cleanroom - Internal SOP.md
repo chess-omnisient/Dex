@@ -98,10 +98,10 @@ Both types support Risk Band and Customer Age filters, multi-select, applied rep
 | Issue | Likely cause | Fix |
 |---|---|---|
 | Project will not create or initialise | No Universe dataset, or it does not follow the CMF schema | Load a Universe dataset in the CMF schema, then create the project. No matches against it is expected. |
-| Bureau data looks out of date | Bureau datasets refresh monthly | Expected behaviour. Set client expectations on the reporting window. |
+| Bureau data looks out of date | Bureau datasets refresh monthly | Expected behavior. Set client expectations on the reporting window. |
 | The pipeline halts at Client_Reference enrichment | The CMF has no matching entry in TransUnion's Client Reference Lookup | Resolve the lookup entry with TransUnion before rerunning. Contact: [name or channel]. |
 | The CMF upload is rejected | Fields are out of spec against the CMF data contract | The client maps the flagged fields to accepted schema fields, then re-uploads. |
-| Baseline comparison is greyed out in the report | No campaign in the CMF has `is_baseline_reference = 1` | Expected. Baseline mode needs a baseline reference campaign in the CMF. |
+| Baseline comparison is grayed out in the report | No campaign in the CMF has `is_baseline_reference = 1` | Expected. Baseline mode needs a baseline reference campaign in the CMF. |
 | TransUnion objects to sharing their dataset at all | They read the request as sharing their bureau data with the client directly | Say: "TransUnion shares its bureau data with Omnisient only. The client never receives it and sees only the finished report." |
 | The client asks where the download button is | Manual Enablement reports have no download, print or export control | Expected. Client-side PDF export is backlogged for the self-service version. |
 

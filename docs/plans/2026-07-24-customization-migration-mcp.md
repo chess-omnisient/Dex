@@ -24,12 +24,12 @@ Build a deterministic **Customization Migration module** that:
 
 1. rigorously assesses the existing Dex before an upgrade;
 2. creates an immutable, content-addressed **Customization Capsule** containing exact evidence,
-   dependency relationships, behavioural contracts, and safe-to-read source material;
+   dependency relationships, behavioral contracts, and safe-to-read source material;
 3. exposes a narrow interface through a local MCP server so Claude can reliably inspect every
    captured customization and propose its new implementation;
 4. refuses to proceed until every captured customization has exactly one explicit disposition;
 5. stages regenerated customizations away from the live vault;
-6. verifies their behaviour against the pre-upgrade contracts;
+6. verifies their behavior against the pre-upgrade contracts;
 7. activates only an explicitly approved, hash-bound preview through Dex's existing lifecycle
    transaction engine; and
 8. records receipts and supports exact rewind.
@@ -49,7 +49,7 @@ The intended product promise is:
 
 ### 1.1 File preservation is not experience preservation
 
-A heavily customised Dex may contain:
+A heavily customized Dex may contain:
 
 - edits to shipped skills;
 - entirely new skills;
@@ -63,7 +63,7 @@ A heavily customised Dex may contain:
 - changes to templates and configuration;
 - hard-coded references to old paths;
 - dependencies on executables, packages, applications, permissions, or credentials;
-- intentional deletion or disabling of shipped behaviour; and
+- intentional deletion or disabling of shipped behavior; and
 - local conventions that exist only in prose.
 
 Copying those files into a preserved folder does not make the new Dex use them. A renamed skill
@@ -89,14 +89,14 @@ The current foundation is strong but incomplete:
   modified shipped paths, and resume or restore after interruption.
 
 What is missing is a complete model of **what the customization does**, **what it depends on**,
-and **how to prove that the equivalent behaviour exists after migration**.
+and **how to prove that the equivalent behavior exists after migration**.
 
 ### 1.3 The product risk
 
 Without this layer, Dex can truthfully say “your data was not overwritten” but cannot truthfully
 say “your Dex still works the way you shaped it.”
 
-For lightly customised installs, the existing flow may be enough. For deeply customised
+For lightly customized installs, the existing flow may be enough. For deeply customized
 installs, it is not an acceptable promise.
 
 ---
@@ -131,7 +131,7 @@ No customization disappears merely because Claude omitted it from a response.
 
 ### 2.2 Success measures
 
-For a rehearsal set of deeply customised real-shaped vaults:
+For a rehearsal set of deeply customized real-shaped vaults:
 
 1. **100% accounting:** every detected customization has exactly one disposition.
 2. **Zero unapproved live writes:** no live-vault mutation occurs before an exact preview is
@@ -140,8 +140,8 @@ For a rehearsal set of deeply customised real-shaped vaults:
    be recovered from the capsule.
 4. **No secret disclosure:** secrets and credential values never enter model-readable capsule
    sections or MCP responses.
-5. **Behavioural proof:** every customization marked `verified` has a passing pre-declared
-   behavioural contract.
+5. **Behavioral proof:** every customization marked `verified` has a passing pre-declared
+   behavioral contract.
 6. **Honest uncertainty:** unprovable intent, missing dependencies, unsafe tests, or ambiguous
    mappings remain blocked or require review.
 7. **Exact rewind:** activation can be rewound from the receipt while its snapshot is retained.
@@ -234,7 +234,7 @@ A shim is permitted only where an immediate rewrite cannot be safely proved. Eve
 
 - why it exists;
 - what old assumption it preserves;
-- its behavioural check;
+- its behavioral check;
 - its removal condition; and
 - an expiry/review release.
 
@@ -279,7 +279,7 @@ Suggested internal files:
 | `inventory.py` | Release-vs-live customization discovery |
 | `references.py` | Dependency and path-reference extraction |
 | `sensitivity.py` | Secret/sensitive-content classification and model-readability policy |
-| `behaviour.py` | Behavioural-contract models and safe test classification |
+| `behaviour.py` | Behavioral-contract models and safe test classification |
 | `capsule.py` | Capsule preview, creation, validation, and bounded reads |
 | `planning.py` | Exact-set disposition and dependency validation |
 | `staging.py` | Candidate validation and isolated staging plan |
@@ -353,7 +353,7 @@ only recovery or provenance record for an active migration.
 ├── evidence/
 │   ├── customizations.json
 │   ├── dependencies.json
-│   ├── behaviours.json
+│   ├── behaviors.json
 │   ├── exclusions.json
 │   └── environment.json
 ├── blobs/
@@ -393,7 +393,7 @@ The canonical manifest should include:
 - evidence digest;
 - customization count;
 - dependency count;
-- behavioural-contract count;
+- behavioral-contract count;
 - restricted-item count;
 - excluded scope with reasons;
 - completeness verdict;
@@ -424,7 +424,7 @@ Every detected customization receives one record:
   "evidence": {
     "change_type": "stock-modified",
     "references": ["dep-..."],
-    "behaviour_contracts": ["beh-..."]
+    "behavior_contracts": ["beh-..."]
   },
   "required_disposition": true
 }
@@ -456,9 +456,9 @@ The assessor should capture, where safely provable:
 Each relationship records its evidence source, extractor, confidence class, and whether it was
 statically proved or heuristically inferred.
 
-### 5.6 Behavioural contracts
+### 5.6 Behavioral contracts
 
-Behavioural contracts describe what must remain true, not exact old implementation details.
+Behavioral contracts describe what must remain true, not exact old implementation details.
 
 Examples:
 
@@ -502,7 +502,7 @@ Inspect:
 7. folder remapping and custom top-level paths;
 8. templates and user configuration;
 9. launch agents/background jobs owned by Dex;
-10. Obsidian settings relevant to Dex behaviour;
+10. Obsidian settings relevant to Dex behavior;
 11. installed capability rooms;
 12. deleted shipped files;
 13. unclassified paths;
@@ -534,7 +534,7 @@ Extend Doctor's current five-group register without changing its authority:
 3. **Needs interpretation** — purpose or mapping is not yet provable.
 4. **Blocked** — missing baseline, unsafe content, unavailable dependency, or unsupported
    target.
-5. **No longer needed** — candidate for retirement because equivalent native behaviour exists;
+5. **No longer needed** — candidate for retirement because equivalent native behavior exists;
    this remains a proposal until approved.
 
 These are customization-migration groups inside the larger Doctor adoption surface, not a
@@ -630,9 +630,9 @@ Every customization must receive exactly one:
 | Disposition | Meaning |
 |---|---|
 | `carry-forward` | Existing implementation already lives in a supported seam and remains compatible |
-| `rewrite` | Recreate the behaviour using the new Core and supported extension seams |
+| `rewrite` | Recreate the behavior using the new Core and supported extension seams |
 | `compatibility-shim` | Temporarily preserve an old interface with a documented removal condition |
-| `native-replacement` | New Core already provides the behaviour; retire only after equivalence is verified and approved |
+| `native-replacement` | New Core already provides the behavior; retire only after equivalence is verified and approved |
 | `keep-disabled` | Preserve the user's intentional deletion/disablement |
 | `manual-review` | Human decision or safe manual verification required |
 | `blocked` | Missing evidence, unsafe content, unavailable dependency, or unsupported target |
@@ -665,7 +665,7 @@ Claude produces a candidate containing:
 - proposed target paths;
 - full candidate bytes and digests;
 - dependency remapping;
-- behavioural-contract mapping;
+- behavioral-contract mapping;
 - declared new permissions or trust requirements;
 - confidence;
 - unresolved questions; and
@@ -708,14 +708,14 @@ Run in order:
 5. import/syntax checks;
 6. target-release compatibility checks;
 7. static trust and permission delta;
-8. isolated-fixture behavioural checks;
+8. isolated-fixture behavioral checks;
 9. explicitly approved read-only live checks;
 10. manual checks.
 
 Any failed required check blocks activation. `UNKNOWN` remains visible and blocks any claim of
 verified equivalence.
 
-### 9.3 Behaviour comparison
+### 9.3 Behavior comparison
 
 Where safe, capture a before/after receipt:
 
@@ -744,7 +744,7 @@ The user sees:
 - every live path written;
 - every old path retained or retired;
 - every new permission/trust request;
-- verification verdict per behavioural contract;
+- verification verdict per behavioral contract;
 - blocked/manual items;
 - exact approval token;
 - snapshot retention and rewind status.
@@ -1001,7 +1001,7 @@ Deliver:
 - sensitivity classification;
 - assessment report;
 - fixture corpus representing light, medium, and extreme customization;
-- `UNKNOWN` behaviour for missing/ambiguous baseline;
+- `UNKNOWN` behavior for missing/ambiguous baseline;
 - performance budget.
 
 Doctor can render the result, but capsule creation remains unavailable.
@@ -1053,7 +1053,7 @@ Deliver:
 
 ### Lane F — Verification engine
 
-**Goal:** prove behaviour to the strongest safe level.
+**Goal:** prove behavior to the strongest safe level.
 
 Deliver:
 
@@ -1101,8 +1101,8 @@ Deliver:
 Deliver:
 
 - synthetic hostile fixture suite;
-- copies of at least two real-shaped customised vaults;
-- one copy of a genuinely heavily customised vault with explicit authorisation;
+- copies of at least two real-shaped customized vaults;
+- one copy of a genuinely heavily customized vault with explicit authorisation;
 - before/after workflow scorecard;
 - forced interruption at every write phase;
 - restore rehearsal;
@@ -1145,7 +1145,7 @@ Every write-capable PR receives:
 - schema closure;
 - stable IDs;
 - baseline classification;
-- parser/extractor behaviour;
+- parser/extractor behavior;
 - exact-set dispositions;
 - dependency closure;
 - sensitivity policy;
@@ -1209,7 +1209,7 @@ Every write-capable PR receives:
 
 ### 16.5 Outcome-level rehearsal
 
-The release gate is not “tests pass.” On a copy of a deeply customised vault:
+The release gate is not “tests pass.” On a copy of a deeply customized vault:
 
 - enumerate the actual custom workflows with the owner;
 - capture the capsule;
@@ -1301,7 +1301,7 @@ or capsule identifiers.
 - Supporting every programming language through deep semantic analysis.
 - Automatically deleting old customizations or compatibility shims.
 - Automatically granting trust to regenerated MCP code.
-- Guaranteeing equivalent behaviour where the old system itself cannot be executed or
+- Guaranteeing equivalent behavior where the old system itself cannot be executed or
   understood safely.
 
 ---
@@ -1348,7 +1348,7 @@ Fable should explicitly accept, revise, or reject:
    unsafe-unverified.
 9. **Activation rule:** verified staging plus exact approval through the lifecycle transaction
    engine.
-10. **Rollout bar:** no strong user promise before a deeply customised real-vault rehearsal.
+10. **Rollout bar:** no strong user promise before a deeply customized real-vault rehearsal.
 
 Recommended default: accept all ten and let implementation research refine schemas, limits, and
 extractor coverage without weakening the trust contract.
@@ -1362,7 +1362,7 @@ Do not start with the MCP server.
 Start with a read-only vertical slice:
 
 1. define the capsule and customization schemas;
-2. compare one verified release against one synthetic customised vault;
+2. compare one verified release against one synthetic customized vault;
 3. detect three linked changes: modified skill → custom script → remapped folder;
 4. emit stable IDs, dependency evidence, and completeness verdict;
 5. prove an omitted item makes exact-set plan validation fail;

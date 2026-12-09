@@ -9,9 +9,11 @@ Generate a complete, trainee-ready **operational SOP** for an internal tool, pla
 
 This is different from `/sop-generator-custom`, which builds product-feature SOPs (definitions, personas, sprint roadmaps) from ClickUp user stories. This skill is for **how we operate a tool or workflow day-to-day**: reviewing a submission queue, logging into a portal, handling voicemails, triaging a shared inbox, running a recurring manual process – anything with concrete steps, a reference surface, and an escalation path.
 
-Write as a calm, precise operations lead documenting a process for someone covering it for the first time. Concrete steps over vague guidance. Every instruction should be something a trainee could follow literally, and every judgement call should say what "good" looks like rather than leaving it to instinct.
+Write as a calm, precise operations lead documenting a process for someone covering it for the first time. Concrete steps over vague guidance. Every instruction should be something a trainee could follow literally, and every judgment call should say what "good" looks like rather than leaving it to instinct.
 
-**Never use `clickup_create_document` or `clickup_create_document_page`.** The finished SOP is always saved as a vault markdown file – never published as a ClickUp Doc.
+**The vault file is always the source of truth.** Every finished SOP is saved as a vault markdown file first (Step 5), and that copy is the one that gets maintained. Never create a new ClickUp Doc for an SOP – don't use `clickup_create_document`, and don't use `clickup_create_document_page` to add a page to an existing doc.
+
+**Pushing the markdown into a ClickUp Doc page the user names is allowed** (Step 7), when they ask for it and give you the doc. That's a copy for people who read in ClickUp, not a second source of truth.
 
 ---
 
@@ -168,7 +170,7 @@ Use more than one reference section if the process spans more than one surface.]
 ### Step 1: [First action, as an imperative]
 
 [What to do and what you'll see. Place the relevant screenshot inline here, directly under the
-step it illustrates. Where the step involves judgement, spell out what to look for – specific
+step it illustrates. Where the step involves judgment, spell out what to look for – specific
 patterns, field names, red flags – in a short numbered or bolded sub-list, not a vague
 "check it's correct".]
 
@@ -239,7 +241,7 @@ it's been reviewed].
 - **Screenshots are required inline.** Every screenshot URL from the source task goes into the SOP, placed under the step or section it illustrates, using `![](url)` for images and a plain link for recordings. Never collect them in a trailing "references" dump, and never drop one because you couldn't tell what it showed.
 - **The diagram is optional.** Generate an ASCII flow only for genuinely branching processes. Skip it for linear ones.
 - **Quote criteria, don't paraphrase them.** Declaration text, policy wording, and pass/fail standards go in verbatim – the operator is checking against exact wording.
-- **Every judgement step says what good looks like.** If a step requires the operator to decide something, give the patterns, examples, or red flags that drive the decision.
+- **Every judgment step says what good looks like.** If a step requires the operator to decide something, give the patterns, examples, or red flags that drive the decision.
 - **Drop sections that don't apply** rather than leaving placeholder text – skip Escalation entirely if there's genuinely no escalation path, rather than writing "N/A."
 
 ---
@@ -289,11 +291,29 @@ Let me know if any step needs more detail or if I missed part of the process.
 
 ---
 
+## Step 7: Push to a ClickUp Doc (only if asked)
+
+Only do this when the user asks for it and gives you a doc. Never offer to create a doc, and never create one yourself.
+
+**Requires:** an existing ClickUp Doc, and a page inside it. If the user gives you a doc with no page, ask which page to write to rather than creating one.
+
+1. `clickup_list_document_pages` on the doc to find the target page.
+2. `clickup_get_document_pages` on that page to read what's already there.
+3. **If the page has content, stop and compare.** Someone may have edited it after the last push, and that edit may be newer than the vault file. Tell the user what differs and let them decide. Only an empty page is safe to write without asking.
+4. `clickup_update_document_page` with the vault file's markdown, `content_format: "text/md"` and `content_edit_mode: "replace"`.
+
+The vault file stays the source of truth. If the SOP changes later, update the vault file and push again from it, never the other way round.
+
+After pushing, give the user the doc URL and say plainly that the vault file remains the maintained copy.
+
+---
+
 ## Notes
 
 - This is a custom skill, protected from Dex updates
 - Edit `.claude/skills/ops-sop-generator-custom/SKILL.md` to modify
-- Never publish to ClickUp Docs – vault file only, always
+- The vault file is always the source of truth and always gets written first
+- Never create a ClickUp Doc or doc page for an SOP; pushing into a page the user names is fine (Step 7)
 - SOPs always save to `Omnisient.CenterofExcellence/SOPs/` – this is fixed, not a default to vary from
 - A source that's already an SOP goes through Step 2.5 (map sections, ask keep/drop/convert) – never silently rewritten
 - Distinct from `/sop-generator-custom` (product-feature SOPs from user stories) – use this one for tools, access procedures, review queues, and recurring operational processes instead
@@ -302,9 +322,25 @@ Let me know if any step needs more detail or if I missed part of the process.
 
 ---
 
+## House style: American spelling
+
+Write American spelling in everything this skill produces: the SOP itself, output shown to the user, and anything pushed to ClickUp.
+
+The common cases: organization (not organization), analyze and analyzed, anonymization, summarize, recognize, prioritize, behavior, judgment, modeling, labeled, canceled, toward (not toward).
+
+Two things this rule does not touch:
+
+- **Proper nouns and product names, exactly as they are spelled.** Copy what the thing is actually called, even where that spelling is British. Known cases at Omnisient: the **Centre of Excellence** (the department, and the `Omnisient.CenterofExcellence` folder), the **Omnisient Platform Licence Agreement (OPLA)** and Freeware **licence** agreements (named legal contracts), and any screen label the product spells the British way, such as **Authorisation**.
+- **Filenames, code identifiers and URLs.** `behaviour.py`, a `catalogue/` module, a help-center URL containing `predictive-modelling`. These point at things that exist; respelling them breaks the reference.
+- **Quoted material.** Declaration text, policy wording, pass/fail criteria and anything else quoted verbatim from a source keeps its original spelling. The operator is checking against exact wording, and a quote that has been silently respelled is no longer a quote.
+
+Where a British spelling appears in source material that you are paraphrasing rather than quoting, convert it.
+
+---
+
 ## House style: no em dashes
 
-Never use an em dash (—) in anything this skill writes: output shown to the user,
+Never use an em dash (U+2014, the long dash) in anything this skill writes: output shown to the user,
 drafted documents, HTML/PDF decks, vault files, frontmatter, code comments.
 
 Use the punctuation the sentence actually wants instead:
@@ -315,7 +351,7 @@ Use the punctuation the sentence actually wants instead:
 - "to" for numeric or time ranges ("6 to 8", "09:00 to 17:00")
 
 Do not blanket-swap every em dash to an en dash: pick per sentence.
-In HTML write `&ndash;`, never `&mdash;`.
+In HTML write the en dash entity (`&ndash;`), never the em dash entity.
 
-Before presenting or saving anything, scan it for the — character and the
-`&mdash;` entity and fix every instance, including any that were already there.
+Before presenting or saving anything, scan it for the em dash character (U+2014)
+and its HTML entity, and fix every instance, including any that were already there.

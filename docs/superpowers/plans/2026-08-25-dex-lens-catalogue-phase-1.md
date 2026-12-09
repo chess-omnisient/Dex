@@ -1,12 +1,12 @@
-# Dex Lens Catalogue Phase 1 Implementation Plan
+# Dex Lens Catalog Phase 1 Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Make the current Dex Lens v2 catalogue publish all 66 active first-party skills, exclude dormant and vendored skills, use the documented eight Jobs to Be Done, and continue to validate against the current Lens schema.
+**Goal:** Make the current Dex Lens v2 catalog publish all 66 active first-party skills, exclude dormant and vendored skills, use the documented eight Jobs to Be Done, and continue to validate against the current Lens schema.
 
 **Architecture:** Discovery owns which active skills exist; `registry.json` owns reviewed annotations. The generator compares those sets exactly, emits only active entries through the unchanged v2 wire format, and treats `metadata.produced_at` as the generation date.
 
-**Tech Stack:** Python 3.12, pytest, JSON Schema, Ed25519 catalogue signing, Markdown system documentation.
+**Tech Stack:** Python 3.12, pytest, JSON Schema, Ed25519 catalog signing, Markdown system documentation.
 
 ---
 
@@ -53,7 +53,7 @@
 ### Task 4: Prove Phase 1 is publishable
 
 **Files:**
-- Regenerate only temporary catalogue artifacts; do not commit signed output.
+- Regenerate only temporary catalog artifacts; do not commit signed output.
 
 1. Run the real-registry signed-generation test.
 2. Run the generator into a temporary directory with a temporary test signing key and confirm `_validate_against_lens_schema` accepts the exact generated envelope.

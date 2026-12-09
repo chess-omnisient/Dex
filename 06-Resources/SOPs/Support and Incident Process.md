@@ -9,7 +9,7 @@ created: 2026-09-29
 
 ## 1. Introduction
 
-This SOP describes how a client issue moves from first contact to closure at Omnisient: the channels a client or colleague can use, how Support turns an Intercom conversation into a categorised, severity-rated ticket, how that ticket is routed into ClickUp, how Engineering investigates and closes it, and when a Sev 1 issue escalates into the formal incident management process.
+This SOP describes how a client issue moves from first contact to closure at Omnisient: the channels a client or colleague can use, how Support turns an Intercom conversation into a categorized, severity-rated ticket, how that ticket is routed into ClickUp, how Engineering investigates and closes it, and when a Sev 1 issue escalates into the formal incident management process.
 
 The routed process (ticket categories, the live toll-free line, separate ClickUp boards per category) went live in 2026 and replaced the earlier flow where every ticket landed on a single Bug Board as Sev 3. Where a gap from the old flow still applies, it's called out in the relevant step. WhatsApp is outstanding.
 
@@ -56,7 +56,7 @@ When converting an Intercom conversation to a ticket, pick one of four categorie
 | --- | --- | --- | --- |
 | Technical issue / bug | The platform isn't functioning as intended: errors, failures, performance issues, outages, data not processing or displaying correctly. Anything the client believes is broken, regardless of root cause. Not for how-to questions or feature requests. | Sev 1 to 4 | Bug Board |
 | Platform feature request | New functionality or an improvement to an existing feature. Not for defects or how-to questions. | Sev 4 | Intake Console form |
-| Platform support query | The platform works as designed but the user needs help: how-do-I questions, configuration, access or permissions, clarification on expected behaviour. | Sev 3 to 4 | Platform Support list |
+| Platform support query | The platform works as designed but the user needs help: how-do-I questions, configuration, access or permissions, clarification on expected behavior. | Sev 3 to 4 | Platform Support list |
 | Data science query | Models, outputs, data logic, methodology or DS-led engagements. Needs the Data Science team, not platform engineering. | No severity | Customer Success sprint folder |
 
 ### Step 4 – Set severity before converting to a ticket

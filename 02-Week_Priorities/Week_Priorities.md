@@ -12,7 +12,7 @@
    - Note: Sprint release notes from [[Olivia_Landsberg|Olivia]] and [[Tristian|Tristan]] are outstanding; reading from the comms board is the agreed interim workaround
    - Linked task: ^task-20261026-001
 
-2. **Build the standardised HTML client report template and Claude skill** — **Customer Experience** ^week-2026-W44-p2
+2. **Build the standardized HTML client report template and Claude skill** — **Customer Experience** ^week-2026-W44-p2
    - Success criteria: Template built from Steph's sample against the Omnisient guidelines, Claude skill generated from it, shared for the CoE repo
    - Source: [[2026-10-26 - Aimee Chess Check-in]] — Customer Success is producing HTML reports with no shared template, so Henry's and Steph's look different
    - Linked task: ^task-20261026-002

@@ -41,3 +41,15 @@
 {"event":"task_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-10T11:22:33.236411+00:00"}
 {"event":"person_page_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-10T11:22:39.098205+00:00"}
 {"event":"person_page_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-10T11:22:39.205225+00:00"}
+{"event":"task_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:07:53.721783+00:00"}
+{"event":"task_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:07:57.279894+00:00"}
+{"event":"task_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:08:01.660842+00:00"}
+{"event":"task_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:08:05.107956+00:00"}
+{"event":"task_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:08:08.708941+00:00"}
+{"event":"task_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:08:12.616109+00:00"}
+{"event":"person_page_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:08:15.548151+00:00"}
+{"event":"task_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:08:19.154852+00:00"}
+{"event":"person_page_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:08:21.857093+00:00"}
+{"event":"person_page_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:08:24.382037+00:00"}
+{"event":"idea_captured","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:09:30.451737+00:00"}
+{"event":"person_page_created","outcome":"not_sent","reason":"analytics_disabled","timestamp":"2026-11-18T05:16:44.702621+00:00"}

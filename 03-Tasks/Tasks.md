@@ -6,6 +6,15 @@ Your task backlog organized by priority.
 
 
 ## P1 - Important (max 5)
+- [ ] **Send reminder emails before the Sunday release for Server and Desktop Connect updates to Shoprite, Altron HealthTech/Lisa, and MAF (MENA)** | 05-Areas/People/Internal/Jacques-Phillip_Hechter.md 00-Inbox/Meetings/2026-11-18 - Sprint 11 Release Comms Wrap-Up.md ^task-20261118-056
+	- Pillar: Customer Experience | Priority: P1
+
+- [ ] **Edit the Analytics Studio beta article to remove the copy restriction reference, without broader publicity** | 00-Inbox/Meetings/2026-11-18 - Sprint 11 Release Comms Wrap-Up.md ^task-20261118-055
+	- Pillar: Customer Experience | Priority: P1
+
+- [ ] **Update the Desktop Connect article for the two-step hash-and-download review and include it in release notes** | 00-Inbox/Meetings/2026-11-18 - Sprint 11 Release Comms Wrap-Up.md ^task-20261118-054
+	- Pillar: Customer Experience | Priority: P1
+
 - [ ] **Finalise the legal contracting tool comparison and capture the unique-number workaround options for the Friday recommendation** | 00-Inbox/Meetings/2026-11-10 - Aimee Chess Check-in.md ^task-20261110-043
 	- Pillar: Customer Experience | Priority: P1
 
@@ -40,6 +49,18 @@ Your task backlog organized by priority.
 
 
 ## P2 - Normal (max 10)
+- [ ] **Peer review the Server Connect for Windows on Mac guide with Tim to enable interim Mac usage** | 05-Areas/People/Internal/Tim.md 00-Inbox/Meetings/2026-11-18 - Sprint 11 Release Comms Wrap-Up.md ^task-20261118-060
+	- Pillar: Customer Experience | Priority: P2
+
+- [ ] **Prepare the targeted email with the dataset discovery widget survey in the body, with Aimee, and obtain user lists from Sharon and Jacques** | 05-Areas/People/Internal/Aimee_Malan.md 05-Areas/People/Internal/Sharon.md 05-Areas/People/Internal/Jacques-Phillip_Hechter.md 00-Inbox/Meetings/2026-11-18 - Sprint 11 Release Comms Wrap-Up.md ^task-20261118-059
+	- Pillar: Customer Experience | Priority: P2
+
+- [b] **Confirm whether Attribution Report subsequent months append or require a new report run, and capture process and trigger details in the SOP and feedback email** | 00-Inbox/Meetings/2026-11-18 - Sprint 11 Release Comms Wrap-Up.md ^task-20261118-058
+	- Pillar: Customer Experience | Priority: P2
+
+- [b] **Publish internal SOP comms for Neutral Projects and Attribution Report productisation, clarifying refresh versus append and CS intake triggers** | 00-Inbox/Meetings/2026-11-18 - Sprint 11 Release Comms Wrap-Up.md ^task-20261118-057
+	- Pillar: Customer Experience | Priority: P2
+
 - [ ] **Make the internal article in Intercom non-visible externally and move internal documentation to ClickUp** | 00-Inbox/Meetings/2026-11-10 - Aimee Chess Check-in.md ^task-20261110-053
 	- Pillar: Customer Experience | Priority: P2
 
@@ -47,14 +68,40 @@ Your task backlog organized by priority.
 	- Pillar: Customer Experience | Priority: P2
 
 -
-- [ ] **Schedule the Jupyter on Spark user feedback session with Jacques and Jürgens for end of November** | 05-Areas/People/Internal/Jacques-Phillip_Hechter.md 00-Inbox/Meetings/2026-11-10 - Aimee Chess Check-in.md ^task-20261110-048
+- [x] **Schedule the Jupyter on Spark user feedback session with Jacques and Jürgens for end of November** | 05-Areas/People/Internal/Jacques-Phillip_Hechter.md 00-Inbox/Meetings/2026-11-10 - Aimee Chess Check-in.md 00-Inbox/Meetings/2026-12-01 - Jupyter on Spark VoC - Jurgens (Shoprite).md ^task-20261110-048 ✅ 2026-12-01
 	- Pillar: Customer Experience | Priority: P2
+	- Session ran 1 December with Jürgens, Sharon and Jacques.
 
-- [ ] **Consult Karabo on Spark setup pitfalls before finalising the VOC questions for Jürgens** | 05-Areas/People/Internal/Karabo_Choma.md 00-Inbox/Meetings/2026-11-10 - Aimee Chess Check-in.md ^task-20261110-047
+- [x] **Consult Karabo on Spark setup pitfalls before finalising the VOC questions for Jürgens** | 05-Areas/People/Internal/Karabo_Choma.md 00-Inbox/Meetings/2026-11-10 - Aimee Chess Check-in.md 00-Inbox/Meetings/2026-11-19 - Jupyter Spark Experience - Karabo.md ^task-20261110-047 ✅ 2026-11-19
 	- Pillar: Customer Experience | Priority: P2
+	- Done in the 19 Nov session. Pitfall captured: an initialisation pattern that specifies memory explicitly, which Wiehan said not to use.
 
-- [ ] **Draft the Jupyter on Spark VOC survey from Aimee's background and questionnaire** | 05-Areas/People/Internal/Aimee_Malan.md 00-Inbox/Meetings/2026-11-10 - Aimee Chess Check-in.md ^task-20261110-046
+- [ ] **Review the ClickUp chat screenshot from Tim showing the mid-October Spark setup errors** | 05-Areas/People/Internal/Tim.md 00-Inbox/Meetings/2026-11-25 - Spark on Jupyter - Tim.md ^task-20261125-001
 	- Pillar: Customer Experience | Priority: P2
+	- Tim sent it during the 25 Nov call. Same front-end setup failure Karabo hit; Wiehan fixed it but it took a few days.
+
+- [ ] **Take the full Spark VoC findings back to the product team across all three sessions** | 00-Inbox/Meetings/2026-11-19 - Jupyter Spark Experience - Karabo.md 00-Inbox/Meetings/2026-11-25 - Spark on Jupyter - Tim.md 00-Inbox/Meetings/2026-12-01 - Jupyter on Spark VoC - Jurgens (Shoprite).md ^task-20261125-002
+	- Pillar: Product Maturity | Priority: P2
+	- Internal (Oct): Karabo and Tim both blocked for days on initialisation from the OmniHelper. Tim: Spark in OmniHelper "definitely not as intuitive" as Databricks.
+	- Client (1 Dec): Jürgens's setup ran clean, so the October failure looks resolved rather than systemic. His blocker was documentation — the guide's examples omit the schema, which is always required.
+	- The product evidence Wiehan asked for: features_current (~25M rows, 578 cols) went from unusable in a notebook to under 10 minutes.
+
+- [ ] **Review prior support emails to confirm whether Jürgens's write-back issues were permissions-related, and summarise to the team** | 05-Areas/People/External/Johannes_Jurgens.md 00-Inbox/Meetings/2026-12-01 - Jupyter on Spark VoC - Jurgens (Shoprite).md ^task-20261201-001
+	- Pillar: Customer Experience | Priority: P2
+	- Neither Jürgens nor Sharon could recall. He leaned towards it not being permissions.
+
+- [ ] **Update the Spark user guide: require schema specification for read/write, clarify limit behaviour, expand setup and troubleshooting** | 00-Inbox/Meetings/2026-12-01 - Jupyter on Spark VoC - Jurgens (Shoprite).md ^task-20261201-004
+	- Pillar: Product Maturity | Priority: P2
+	- The single biggest friction point Jürgens hit. Guide was written by the head of integrations; Chess to review the next draft.
+	- Waiting on Jürgens's bullet-point list of issues with exact example references.
+
+- [ ] **Evaluate feasibility of a notebook-level/global schema configuration for Spark** | 00-Inbox/Meetings/2026-12-01 - Jupyter on Spark VoC - Jurgens (Shoprite).md ^task-20261201-005
+	- Pillar: Product Maturity | Priority: P2
+	- Jürgens's suggestion: declare schema once at notebook start rather than per read/write. Needs cross-project IO and permission implications documented.
+
+- [x] **Draft the Jupyter on Spark VOC survey from Aimee's background and questionnaire** | 05-Areas/People/Internal/Aimee_Malan.md 00-Inbox/Meetings/2026-11-10 - Aimee Chess Check-in.md ^task-20261110-046 ✅ 2026-12-01
+	- Pillar: Customer Experience | Priority: P2
+	- Interview guide and the pre-sent questions both live in the ClickUp VoC doc; used in the 1 Dec session.
 
 - [ ] **Configure and validate Intercom regional routing using deterministic rules on sender and domain with correct SLAs, as the interim solution** | 00-Inbox/Meetings/2026-11-10 - Aimee Chess Check-in.md ^task-20261110-044
 	- Pillar: Customer Experience | Priority: P2
@@ -85,7 +132,7 @@ Your task backlog organized by priority.
 
 
 - [ ] **Own the VOC analytics tooling evaluation: Hotjar vs Pendo vs alternatives, with stage-gated review** | 00-Inbox/Meetings/2026-10-20 - Aimee Chess Check-in.md ^task-20261020-011 [CU](https://app.clickup.com/t/1amhxucn4e4)
-	- Context 2026-10-26: AM tooling like HubSpot or Gong would give a sentiment trail, but adoption and InfoSec rule it out for now. Interim VoC source is notes from the monthly Shoprite prioritisation sessions.
+	- Context 2026-10-26: AM tooling like HubSpot or Gong would give a sentiment trail, but adoption and InfoSec rule it out for now. Interim VoC source is notes from the monthly Shoprite prioritization sessions.
 	- Pillar: Customer Experience | Priority: P2
 
 - [ ] **Identify who requested the Financial Inclusion and Marketing use case docs, then move both to backlog** | 00-Inbox/Meetings/2026-10-20 - Aimee Chess Check-in.md ^task-20261020-012 [CU](https://app.clickup.com/t/869fj3qgd)

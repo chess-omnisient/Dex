@@ -397,7 +397,7 @@ Format:
 ### Technical
 - Use product and domain terminology without defining it
 - Shorter explanations — assume familiarity with the product
-- Can reference configuration, API behaviour, or data structures where relevant
+- Can reference configuration, API behavior, or data structures where relevant
 - Focus on precision over hand-holding
 - Skip analogies
 

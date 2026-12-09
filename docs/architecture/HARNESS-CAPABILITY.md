@@ -99,7 +99,7 @@ OS timer cannot substitute without changing the product.
 
 This is the genuinely host-specific remainder. Reimplementing an item on
 another harness requires a real equivalent lifecycle event and a conformance
-test, not a renamed cron job or an optimistic registry row.
+test, not a renamed cron job or an optimiztic registry row.
 
 ### Session-bound (tied to chat lifecycle, not a clock)
 
@@ -134,7 +134,7 @@ session-end writers left out of those buckets, is in
 Two in-turn context payloads now live in `core/context/`, and the destructive
 command/path decision lives in `core/gates/`. They are exposed as Work MCP
 tools (**Tier 1 Core**). Claude Code hooks are thin wrappers over the same
-functions — no behaviour fork.
+functions — no behavior fork.
 
 | Guarantee | Shared module | MCP tool | Claude Code hook |
 | --- | --- | --- | --- |

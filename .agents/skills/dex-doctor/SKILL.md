@@ -138,7 +138,7 @@ If yes: run with `--deep` and merge results.
 ### Step 3: Render the report
 
 Order: **instruments first if anything failed**, then BROKEN, then UNKNOWN, then OFF
-(one compact line each, labelled "off — that's fine"), then healthy collapsed to a single
+(one compact line each, labeled "off — that's fine"), then healthy collapsed to a single
 line ("✓ N checks healthy"). Fill every displayed count from the collector JSON — use
 the current report's `summary` values and `checks` array rather than a hardcoded quick or
 deep total, because the check registry can change.

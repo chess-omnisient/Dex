@@ -88,7 +88,7 @@ Written after every run: `System/.doctor-last-run.json` (same JSON) — so futur
 
 Runs the collector, then:
 1. Renders the report grouped by verdict — broken first, unknown second, off last
-   (labelled "off — that's fine"), healthy collapsed to one line.
+   (labeled "off — that's fine"), healthy collapsed to one line.
 2. Reports T1 heals already applied ("Fixed automatically: …").
 3. Proposes T2 heals one at a time, applying each only on explicit yes.
 4. For T3, gives the exact guided steps / setup skill per feature.
