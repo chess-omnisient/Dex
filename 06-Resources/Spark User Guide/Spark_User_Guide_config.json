@@ -1,0 +1,535 @@
+{
+  "output": "Spark_User_Guide_v1.pdf",
+  "images_dir": "images",
+  "cover_pdf": "cover.pdf",
+  "title": "Working with Spark in Notebooks",
+  "header_title": "Working with Spark in Notebooks",
+  "copyright": "© 2014-2026. Omnisient (Pty) Ltd. All rights reserved.",
+  "website": "www.omnisient.com",
+  "author": "Omnisient",
+  "chapters": [
+    {
+      "key": "introduction",
+      "title": "1. Introduction",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "1.1 Purpose"
+        },
+        {
+          "type": "p",
+          "text": "This guide describes how to use Apache Spark from within Jupyter notebooks on the platform. It covers session initialisation, reading from and writing to the Data Warehouse, exporting results to files, and session management."
+        },
+        {
+          "type": "h2",
+          "text": "1.2 Scope and audience"
+        },
+        {
+          "type": "p",
+          "text": "This document is intended for analysts and data practitioners who use notebooks to process datasets that exceed the capacity of single-machine tools such as pandas. Spark distributes processing across a cluster, returning only results to the notebook. No knowledge of the underlying cluster infrastructure is required."
+        },
+        {
+          "type": "p",
+          "text": "Platform administration, cluster configuration, and capacity management are outside the scope of this document."
+        },
+        {
+          "type": "h2",
+          "text": "1.3 Command syntax"
+        },
+        {
+          "type": "p",
+          "text": "All functionality is accessed through %omni_helper commands. These are Jupyter line magics and must be entered on a single line within a notebook cell."
+        },
+        {
+          "type": "note",
+          "text": "Specify --schema on every read and write. Although the command falls back to the project schema when --schema is omitted, naming the schema explicitly makes the target unambiguous and prevents a command from acting on the wrong table. Every example in this guide specifies it."
+        }
+      ]
+    },
+    {
+      "key": "getting-started",
+      "title": "2. Getting started",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "2.1 Load the extension"
+        },
+        {
+          "type": "p",
+          "text": "The helper extension must be loaded once per notebook session:"
+        },
+        {
+          "type": "code",
+          "text": "%load_ext omni_helper"
+        },
+        {
+          "type": "h2",
+          "text": "2.2 Start a Spark session"
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-setup"
+        },
+        {
+          "type": "p",
+          "text": "This command establishes a Spark session and exposes it in the notebook as the variable spark. Cluster resources are provisioned automatically according to platform policy; no configuration is required."
+        },
+        {
+          "type": "p",
+          "text": "If a session is already active, spark-setup reuses it rather than creating an additional session."
+        },
+        {
+          "type": "h2",
+          "text": "2.3 Verify the session"
+        },
+        {
+          "type": "code",
+          "text": "spark.range(10).show()"
+        },
+        {
+          "type": "p",
+          "text": "A successful result confirms that the session is active and able to execute work on the cluster."
+        }
+      ]
+    },
+    {
+      "key": "command-reference",
+      "title": "3. Command reference",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Command",
+            "Function"
+          ],
+          "col_widths": [
+            32,
+            68
+          ],
+          "rows": [
+            [
+              "spark-setup",
+              "Establishes or reuses a Spark session"
+            ],
+            [
+              "spark-read-dw",
+              "Reads a Data Warehouse table into a Spark DataFrame"
+            ],
+            [
+              "spark-upload-dw",
+              "Writes a Spark DataFrame to the Data Warehouse"
+            ],
+            [
+              "spark-save",
+              "Writes a Spark DataFrame to files in the user's home directory"
+            ],
+            [
+              "spark-sessions",
+              "Lists active and recent sessions"
+            ],
+            [
+              "spark-stop",
+              "Terminates the current session"
+            ]
+          ]
+        },
+        {
+          "type": "note",
+          "text": "An active session is a prerequisite for all commands other than spark-setup and spark-sessions."
+        }
+      ]
+    },
+    {
+      "key": "reading-data",
+      "title": "4. Reading data from the Data Warehouse",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The spark-read-dw command loads a Data Warehouse table into a Spark DataFrame. Data is transferred directly into the cluster and is not buffered in notebook memory, so table size is not constrained by the resources of the notebook itself."
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-read-dw --schema dbo --table MyTable"
+        },
+        {
+          "type": "p",
+          "text": "The resulting DataFrame is assigned to the variable df unless an alternative name is specified. The schema containing the table is specified with --schema."
+        },
+        {
+          "type": "h2",
+          "text": "4.1 Parameters"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Default",
+            "Description"
+          ],
+          "col_widths": [
+            24,
+            24,
+            52
+          ],
+          "rows": [
+            [
+              "--table",
+              "Required",
+              "Name of the source table"
+            ],
+            [
+              "--schema",
+              "Project schema",
+              "Schema containing the source table"
+            ],
+            [
+              "--var",
+              "df",
+              "Variable name assigned to the resulting DataFrame"
+            ],
+            [
+              "--limit",
+              "None",
+              "Maximum number of rows to read"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "4.2 Examples"
+        },
+        {
+          "type": "code",
+          "text": "# Read into the default variable\n%omni_helper spark-read-dw --schema dbo --table MyTable\n\n# Assign the result to a named variable\n%omni_helper spark-read-dw --schema dbo --table MyTable --var sales_df\n\n# Read a limited number of rows\n%omni_helper spark-read-dw --schema dbo --table LargeTable --limit 10000"
+        },
+        {
+          "type": "h2",
+          "text": "4.3 Recommended practice"
+        },
+        {
+          "type": "p",
+          "text": "During development, the --limit parameter should be used to restrict the volume of data read. Transformation logic can be validated against a representative subset before the command is re-run without a limit for the full dataset."
+        }
+      ]
+    },
+    {
+      "key": "transforming-data",
+      "title": "5. Transforming data",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Transformations are performed using standard PySpark operations. The spark session and any DataFrames created behave as they would in any PySpark environment."
+        },
+        {
+          "type": "code",
+          "text": "from pyspark.sql.functions import col, sum as _sum\n\ndf = df.filter(col(\"amount\") > 0)\nsummary = df.groupBy(\"region\").agg(_sum(\"amount\").alias(\"total_amount\"))\n\nsummary.show(20)\nsummary.printSchema()"
+        },
+        {
+          "type": "p",
+          "text": "Spark evaluates transformations lazily. Operations are not executed until an action is requested, such as show(), count(), or one of the save and upload commands described in Sections 6 and 7."
+        }
+      ]
+    },
+    {
+      "key": "writing-data",
+      "title": "6. Writing data to the Data Warehouse",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The spark-upload-dw command writes a Spark DataFrame to a Data Warehouse table. Where the target table does not exist, it is created from the schema of the source DataFrame. Existing platform credentials are used; no additional authentication is required."
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-upload-dw --schema dbo --table MyTable"
+        },
+        {
+          "type": "h2",
+          "text": "6.1 Parameters"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Default",
+            "Description"
+          ],
+          "col_widths": [
+            30,
+            22,
+            48
+          ],
+          "rows": [
+            [
+              "--table",
+              "Required",
+              "Name of the target table"
+            ],
+            [
+              "--schema",
+              "Project schema",
+              "Schema containing the target table"
+            ],
+            [
+              "--var",
+              "df",
+              "Variable holding the DataFrame to be written"
+            ],
+            [
+              "--mode",
+              "overwrite",
+              "Write behaviour. See Section 6.2"
+            ],
+            [
+              "--batch_size",
+              "10000",
+              "Number of rows per insert batch"
+            ],
+            [
+              "--upload_chunk_size",
+              "10000",
+              "Number of rows processed per chunk during upload"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "6.2 Write modes"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Mode",
+            "Behaviour"
+          ],
+          "col_widths": [
+            24,
+            76
+          ],
+          "rows": [
+            [
+              "overwrite",
+              "Replaces the existing contents of the target table. Should be applied with caution to shared tables."
+            ],
+            [
+              "append",
+              "Adds rows to the existing contents of the target table."
+            ],
+            [
+              "errorifexists",
+              "Terminates with an error if the target table already exists. Recommended where the operation is expected to create a new table."
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "6.3 Examples"
+        },
+        {
+          "type": "code",
+          "text": "# Write to a table\n%omni_helper spark-upload-dw --schema dbo --table RandomDataset10k\n\n# Write a named DataFrame\n%omni_helper spark-upload-dw --schema dbo --table MyTable --var sales_df\n\n# Append to an existing table\n%omni_helper spark-upload-dw --schema dbo --table MyTable --mode append\n\n# Prevent modification of an existing table\n%omni_helper spark-upload-dw --schema dbo --table MyTable --mode errorifexists"
+        }
+      ]
+    },
+    {
+      "key": "saving-files",
+      "title": "7. Saving data to files",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The spark-save command writes a Spark DataFrame to files in the user's home directory. Output is divided into chunked files within a timestamped subfolder, ensuring that the results of each run are retained separately."
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-save"
+        },
+        {
+          "type": "h2",
+          "text": "7.1 Parameters"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Parameter",
+            "Default",
+            "Description"
+          ],
+          "col_widths": [
+            24,
+            30,
+            46
+          ],
+          "rows": [
+            [
+              "--output_dir",
+              "/home/jovyan/SparkData",
+              "Destination directory for output files"
+            ],
+            [
+              "--chunk_size",
+              "100000",
+              "Number of rows per output file"
+            ],
+            [
+              "--format",
+              "parquet",
+              "Output format: parquet, csv, or json"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "7.2 Examples"
+        },
+        {
+          "type": "code",
+          "text": "# Default output: parquet, 100,000 rows per file\n%omni_helper spark-save\n\n# CSV output with 50,000 rows per file\n%omni_helper spark-save --format csv --chunk_size 50000\n\n# Specified output directory\n%omni_helper spark-save --output_dir /home/jovyan/my_exports"
+        },
+        {
+          "type": "h2",
+          "text": "7.3 Variable requirement"
+        },
+        {
+          "type": "p",
+          "text": "The spark-save command operates exclusively on the variable df. Where data is held under an alternative name, it must be assigned to df before the command is issued:"
+        },
+        {
+          "type": "code",
+          "text": "df = sales_df\n%omni_helper spark-save --format csv"
+        },
+        {
+          "type": "h2",
+          "text": "7.4 Format selection"
+        },
+        {
+          "type": "p",
+          "text": "The parquet format is recommended for data that will subsequently be read back into Spark or pandas, as it produces smaller files and preserves column data types. The csv format should be selected where output is intended for use in spreadsheet applications."
+        }
+      ]
+    },
+    {
+      "key": "session-management",
+      "title": "8. Session management",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "8.1 Listing sessions"
+        },
+        {
+          "type": "p",
+          "text": "Active and recent sessions can be listed as follows:"
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-sessions"
+        },
+        {
+          "type": "h2",
+          "text": "8.2 Terminating a session"
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-stop"
+        },
+        {
+          "type": "p",
+          "text": "Terminating a session releases the cluster resources allocated to it. Sessions should be terminated on completion of work in order to make capacity available to other users. Where no session is active, the command reports this and takes no further action."
+        }
+      ]
+    },
+    {
+      "key": "worked-examples",
+      "title": "9. Worked examples",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "9.1 Read, filter, and export to file"
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-setup\n%omni_helper spark-read-dw --schema dbo --table SourceTable --var df\n\nfrom pyspark.sql.functions import col\ndf = df.filter(col(\"amount\") > 0)\n\n%omni_helper spark-save --format parquet\n%omni_helper spark-stop"
+        },
+        {
+          "type": "h2",
+          "text": "9.2 Aggregate one table into another"
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-setup\n%omni_helper spark-read-dw --schema dbo --table Transactions --var tx\n\nfrom pyspark.sql.functions import col, sum as _sum\nsummary = (\n    tx.filter(col(\"status\") == \"complete\")\n      .groupBy(\"region\", \"product\")\n      .agg(_sum(\"amount\").alias(\"total_amount\"))\n)\n\n%omni_helper spark-upload-dw --schema dbo --table RegionProductSummary --var summary --mode overwrite\n%omni_helper spark-stop"
+        },
+        {
+          "type": "h2",
+          "text": "9.3 Construct a dataset and publish it"
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-setup\n\nfrom pyspark.sql.functions import rand, col, concat, lit\ndf = (\n    spark.range(10_000)\n    .withColumn(\"col1_int\", (rand(1) * 1000).cast(\"int\"))\n    .withColumn(\"col2_double\", rand(2) * 100)\n    .withColumn(\"col3_str\", concat(lit(\"row_\"), col(\"id\").cast(\"string\")))\n)\n\n%omni_helper spark-upload-dw --schema dbo --table RandomDataset10k\n%omni_helper spark-stop"
+        },
+        {
+          "type": "h2",
+          "text": "9.4 Validate against a sample before full execution"
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-setup\n\n# Validate transformation logic against a subset\n%omni_helper spark-read-dw --schema dbo --table BigTable --limit 5000 --var sample_df\nsample_df.show(10)\n\n# Execute against the full dataset\n%omni_helper spark-read-dw --schema dbo --table BigTable --var df"
+        }
+      ]
+    },
+    {
+      "key": "troubleshooting",
+      "title": "10. Troubleshooting",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Condition",
+            "Resolution"
+          ],
+          "col_widths": [
+            30,
+            70
+          ],
+          "rows": [
+            [
+              "A command reports that no Spark session is available",
+              "Issue %omni_helper spark-setup before running read, write, or save commands."
+            ],
+            [
+              "A command operates on the wrong data",
+              "Confirm the variable name in use. spark-read-dw and spark-upload-dw default to df and accept --var; spark-save operates only on df."
+            ],
+            [
+              "A table cannot be located",
+              "Confirm the schema. Specify --schema to target the schema containing the table. Where --schema is omitted, the project schema is applied, which may not be the intended target."
+            ],
+            [
+              "A Java heap error occurs during upload",
+              "Reduce the value of --upload_chunk_size so that a smaller volume of data is processed at one time. A value of 2000 is supported. Smaller chunks increase upload duration but reduce memory consumption. See Section 10.1."
+            ],
+            [
+              "Read operations are slower than expected",
+              "Apply --limit during development, and perform filtering and aggregation within Spark before saving or uploading. Reducing the volume of data transferred out of the cluster is the most effective optimisation."
+            ],
+            [
+              "A session appears unresponsive",
+              "Issue %omni_helper spark-stop followed by %omni_helper spark-setup. Where the condition persists, restart the notebook kernel."
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "10.1 Reducing upload memory consumption"
+        },
+        {
+          "type": "p",
+          "text": "Where an upload of a large or wide DataFrame fails with a Java heap error, the chunk size should be reduced:"
+        },
+        {
+          "type": "code",
+          "text": "%omni_helper spark-upload-dw --schema dbo --table MyTable --upload_chunk_size 5000"
+        }
+      ]
+    }
+  ],
+  "footer_toc_link": false,
+  "footer_legal": false
+}

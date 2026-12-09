@@ -121,11 +121,15 @@ class GuidePDF(FPDF):
         self.set_font("Body", "", 7.2)
         toc_link = self.toc_links.get("__toc__")
         left = "Table of Contents"
+        prefix_tail = "  -  " if self.cfg.get("footer_legal", True) else ""
         prefix = sanitize(
-            f"{self.cfg.get('copyright', '')}  -  {self.cfg.get('website', '')}  -  "
+            f"{self.cfg.get('copyright', '')}  -  {self.cfg.get('website', '')}{prefix_tail}"
         )
-        legal_text = "Legal Policies"
-        legal_url = self.cfg.get("legal_url", DEFAULT_LEGAL_URL)
+        # The "Legal Policies" link can be dropped entirely with
+        # "footer_legal": false; the trailing separator goes with it.
+        show_legal = self.cfg.get("footer_legal", True)
+        legal_text = "Legal Policies" if show_legal else ""
+        legal_url = self.cfg.get("legal_url", DEFAULT_LEGAL_URL) if show_legal else None
         show_breadcrumb = self.page_no() > 1 and self.cfg.get("include_toc", True)
         right = self.cfg.get("breadcrumb", "") if show_breadcrumb else ""
         w = self.w - 36
@@ -185,11 +189,12 @@ class GuidePDF(FPDF):
         self.set_xy(start_x, y)
         self.set_text_color(*self.c_gray_muted)
         self.cell(prefix_w, 5, prefix)
-        if legal_url:
-            self.set_text_color(*self.c_blue)
-            self.cell(legal_w, 5, legal_text, link=legal_url)
-        else:
-            self.cell(legal_w, 5, legal_text)
+        if legal_text:
+            if legal_url:
+                self.set_text_color(*self.c_blue)
+                self.cell(legal_w, 5, legal_text, link=legal_url)
+            else:
+                self.cell(legal_w, 5, legal_text)
         self.set_text_color(*self.c_gray_muted)
         self.set_xy(18, y)
         self.cell(w, 5, right, align="R")
