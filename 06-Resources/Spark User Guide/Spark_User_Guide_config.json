@@ -79,6 +79,16 @@
           "text": "If a session is already active, spark-setup reuses it rather than creating an additional session."
         },
         {
+          "type": "image",
+          "file": "spark-setup-output.png",
+          "caption": "Loading the extension and starting a Spark session in a notebook.",
+          "max_w_ratio": 0.95
+        },
+        {
+          "type": "note",
+          "text": "The warnings shown in red are expected and can be ignored. They are standard Spark start-up messages confirming that Spark has initiated. The session is ready when the final line reads \"Spark session is ready. Use the variable spark in your notebook.\""
+        },
+        {
           "type": "h2",
           "text": "2.3 Verify the session"
         },
